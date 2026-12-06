@@ -1,9 +1,17 @@
 import './styles/base.css';
 import { lireParametres } from './moteur/parametres';
-import { afficherEcranPrincipal } from './ecrans/ecranPrincipal';
+import { donneesDuJeu } from './moteur/donnees';
+import { verifierDonnees } from './moteur/verifierDonnees';
+import { lancerJeu } from './ecrans/jeu';
 
 const parametres = lireParametres(window.location.search);
 if (parametres.rapide) document.documentElement.classList.add('rapide');
 
+const problemes = verifierDonnees(donneesDuJeu);
+if (problemes.length > 0) {
+  // Données incohérentes : on le signale clairement (les tests échouent sur toute erreur console).
+  console.error(`Données du jeu incohérentes :\n${problemes.join('\n')}`);
+}
+
 const racine = document.getElementById('jeu');
-if (racine) afficherEcranPrincipal(racine);
+if (racine) lancerJeu(racine, donneesDuJeu);

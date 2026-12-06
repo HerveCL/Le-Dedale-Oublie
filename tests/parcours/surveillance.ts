@@ -15,6 +15,7 @@ export function surveiller(page: Page): { verifier: () => void } {
 }
 
 export async function capturer(page: Page, nom: string): Promise<void> {
+  await page.mouse.move(1430, 890); // pas de survol sur les captures
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `tests/captures/${nom}.png` });
 }

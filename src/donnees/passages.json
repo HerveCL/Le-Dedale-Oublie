@@ -1,0 +1,15 @@
+{
+  "_note": "Plan du labyrinthe validé (bible). Un passage se prend dans les deux sens. Conditions : libre, cle-bronze (énigme 1), enigme-2, enigme-3, enigme-4, cocarde.",
+  "passages": [
+    { "id": "eveil-hypostyle", "entre": ["eveil", "hypostyle"], "tours": 2, "condition": "libre" },
+    { "id": "hypostyle-zodiaque", "entre": ["hypostyle", "zodiaque"], "tours": 1, "condition": "libre" },
+    { "id": "zodiaque-scribes", "entre": ["zodiaque", "scribes"], "tours": 1, "condition": "libre" },
+    { "id": "zodiaque-offrandes", "entre": ["zodiaque", "offrandes"], "tours": 1, "condition": "cle-bronze" },
+    { "id": "hypostyle-hathor", "entre": ["hypostyle", "hathor"], "tours": 2, "condition": "libre" },
+    { "id": "hathor-sortie", "entre": ["hathor", "sortie"], "tours": 2, "condition": "enigme-2" },
+    { "id": "hypostyle-marais", "entre": ["hypostyle", "marais"], "tours": 2, "condition": "cocarde" },
+    { "id": "marais-tente", "entre": ["marais", "tente"], "tours": 1, "condition": "libre" },
+    { "id": "tente-pont", "entre": ["tente", "pont"], "tours": 2, "condition": "enigme-3" },
+    { "id": "pont-sortie", "entre": ["pont", "sortie"], "tours": 2, "condition": "enigme-4" }
+  ]
+}

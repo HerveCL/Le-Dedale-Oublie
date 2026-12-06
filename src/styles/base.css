@@ -16,7 +16,8 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 }
 
 /* Barre du haut */
-.barre { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+.barre { display: grid; grid-template-columns: 634px auto 1fr; align-items: center; height: 44px; }
+.barre > :last-child { justify-self: end; }
 .barre-titre { display: flex; align-items: baseline; gap: 16px; }
 .barre-titre .titre-jeu { font-family: var(--police-titre); font-size: 24px; color: #F0E4C8; }
 .barre-titre .lieu { font-size: 16px; color: var(--parchemin-doux); }
@@ -58,3 +59,49 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 .signet { font-family: var(--police-titre); font-size: 17px; min-height: 48px; width: 104px;
   text-align: left; padding: 0 14px; background: var(--papier-filet); color: var(--encre); border: 0; }
 .signet.actif { background: var(--papier); width: 112px; }
+
+/* Récit */
+.liste-choix { display: flex; flex-direction: column; gap: 6px; }
+.choix { font-family: var(--police-recit); font-size: 18px; text-align: left; padding: 12px 4px;
+  min-height: 48px; background: transparent; color: var(--lapis); border: 0;
+  border-bottom: 1px solid var(--lapis); }
+.choix:hover, .choix:focus-visible { background: rgba(31, 58, 107, 0.06); outline: none; }
+.choix .cout { color: var(--encre-douce); }
+.pied-page { margin-top: auto; display: flex; align-items: baseline; gap: 12px;
+  border-top: 1px solid var(--papier-filet); padding-top: 14px; font-size: 16px; }
+.pied-page .chiffre { font-family: var(--police-titre); font-size: 36px; line-height: 1; }
+.rubrique { margin: 0; font-size: 15px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--encre-douce); }
+
+/* Carte */
+.carnet-carte { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 22px 28px; min-height: 0; }
+.carnet-carte::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+  background: var(--papier-filet); opacity: 0.6; }
+.carte-entete { position: relative; display: flex; align-items: baseline; gap: 18px; }
+.carte-titre { font-size: 30px; }
+.carte-legende { margin-left: auto; font-size: 16px; color: var(--encre-douce); }
+.point-position { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--sang);
+  margin-right: 6px; }
+.carte-cadre { position: relative; align-self: center; width: 1066px; height: 600px; flex: none;
+  box-shadow: var(--ombre-planche); outline: 1px solid var(--encre); background: var(--papier-clair); }
+.carte-cadre img { display: block; width: 100%; height: 100%; }
+.carte-calque { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carte-zone { fill: transparent; cursor: pointer; }
+.carte-zone:hover, .carte-zone:focus-visible { fill: rgba(31, 58, 107, 0.08); outline: none; }
+.carte-choix { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 20px; }
+.carte-choix .choix { padding: 10px 4px; min-height: 46px; }
+
+/* Fins */
+.ecran-fin { width: 1440px; height: 900px; overflow: hidden; display: flex; align-items: center;
+  justify-content: center; padding: 60px; font-family: var(--police-recit); }
+.fin-noir { background: #0B0908; color: #8F846F; }
+.fin-nuit { background: radial-gradient(ellipse at 50% 40%, var(--nuit-relief) 0%, var(--nuit) 75%); color: var(--parchemin); }
+.fin-bloc { width: 760px; display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center; }
+.fin-surtitre { font-size: 16px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.8; }
+.fin-titre { margin: 0; font-family: var(--police-titre); font-weight: 400; font-size: 66px; line-height: 1.05; }
+.fin-avertissement { margin: 0; font-size: 17px; color: var(--parchemin-doux); border: 1px solid var(--nuit-filet);
+  padding: 10px 16px; }
+.fin-texte { margin: 0; font-size: 21px; line-height: 1.55; }
+.fin-ecriture { margin: 0; font-style: italic; font-size: 23px; line-height: 1.4; color: var(--parchemin-doux); }
+.fin-boutons { display: flex; gap: 14px; margin-top: 10px; }
+.bouton-nuit.grand { font-size: 18px; min-height: 48px; padding: 0 22px; }

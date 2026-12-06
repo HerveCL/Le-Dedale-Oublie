@@ -1,0 +1,118 @@
+// Règles de déplacement, de temps et de torche. Aucun texte affiché ici.
+import type { Donnees, Etat, Passage } from './types';
+
+export function nouvellePartie(d: Donnees): Etat {
+  return {
+    salle: d.depart,
+    tour: 0,
+    torche: d.reglages.torche.departTours,
+    visitees: [d.depart],
+    dernierTrajet: 0,
+    fin: null,
+  };
+}
+
+/** Un passage est-il praticable ? (énigmes, clé et cocarde arrivent plus tard) */
+export function passageOuvert(p: Passage, d: Donnees): boolean {
+  if (p.condition === 'libre') return true;
+  return d.reglages.provisoire.passagesFermesOuverts;
+}
+
+export interface Voisin {
+  salle: string;
+  tours: number;
+  passage: string;
+}
+
+/** Salles qu'on peut rejoindre directement depuis une salle donnée. */
+export function voisins(salle: string, d: Donnees): Voisin[] {
+  const liste: Voisin[] = [];
+  for (const p of d.passages) {
+    if (!passageOuvert(p, d)) continue;
+    const [a, b] = p.entre;
+    if (a === salle) liste.push({ salle: b, tours: p.tours, passage: p.id });
+    else if (b === salle) liste.push({ salle: a, tours: p.tours, passage: p.id });
+  }
+  return liste;
+}
+
+/** Salles connues : visitées, ou vues depuis une salle visitée (au bout d'un passage ouvert). */
+export function sallesConnues(etat: Etat, d: Donnees): string[] {
+  const connues = new Set(etat.visitees);
+  for (const s of etat.visitees) for (const v of voisins(s, d)) connues.add(v.salle);
+  return [...connues];
+}
+
+export interface Chemin {
+  etapes: string[]; // salles traversées, sans la salle de départ, jusqu'à la cible incluse
+  tours: number;
+}
+
+/**
+ * Chemin le plus court (en tours) vers une salle connue, en ne passant que par des salles
+ * déjà visitées. Renvoie null si la salle n'est pas joignable.
+ */
+export function chemin(etat: Etat, cible: string, d: Donnees): Chemin | null {
+  if (cible === etat.salle) return null;
+  if (!sallesConnues(etat, d).includes(cible)) return null;
+  const visitees = new Set(etat.visitees);
+  const distance = new Map<string, number>([[etat.salle, 0]]);
+  const precedent = new Map<string, string>();
+  const aTraiter = new Set<string>([etat.salle]);
+  while (aTraiter.size > 0) {
+    let courant = '';
+    let meilleure = Infinity;
+    for (const s of aTraiter) {
+      const dist = distance.get(s) ?? Infinity;
+      if (dist < meilleure) {
+        meilleure = dist;
+        courant = s;
+      }
+    }
+    aTraiter.delete(courant);
+    if (courant === cible) break;
+    if (courant !== etat.salle && !visitees.has(courant)) continue; // on ne traverse que du connu
+    for (const v of voisins(courant, d)) {
+      const nouvelle = meilleure + v.tours;
+      if (nouvelle < (distance.get(v.salle) ?? Infinity)) {
+        distance.set(v.salle, nouvelle);
+        precedent.set(v.salle, courant);
+        aTraiter.add(v.salle);
+      }
+    }
+  }
+  if (!distance.has(cible)) return null;
+  const etapes: string[] = [];
+  for (let s = cible; s !== etat.salle; s = precedent.get(s) as string) etapes.unshift(s);
+  return { etapes, tours: distance.get(cible) as number };
+}
+
+/** Fait passer un tour : le temps avance, la torche baisse. */
+export function passerUnTour(etat: Etat, d: Donnees): Etat {
+  const torche = Math.max(0, etat.torche - d.reglages.torche.parTour);
+  return { ...etat, tour: etat.tour + 1, torche, fin: torche === 0 ? 'abandon' : etat.fin };
+}
+
+/**
+ * Le lieutenant se rend seul dans la salle choisie, passage après passage.
+ * Chaque tour de marche consomme la torche ; si elle s'éteint en chemin, il s'arrête : fin « L'abandon ».
+ * S'il atteint la sortie, la partie se termine (sans les indices clés : « Sortir ignorant »).
+ */
+export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
+  if (etat.fin) return etat;
+  const trajet = chemin(etat, cible, d);
+  if (!trajet) return etat;
+  let e: Etat = { ...etat, dernierTrajet: 0 };
+  for (const salle of trajet.etapes) {
+    const pas = voisins(e.salle, d).find((v) => v.salle === salle) as Voisin;
+    for (let t = 0; t < pas.tours; t++) {
+      e = passerUnTour(e, d);
+      e.dernierTrajet += 1;
+      if (e.fin) return e;
+    }
+    e.salle = salle;
+    if (!e.visitees.includes(salle)) e.visitees = [...e.visitees, salle];
+    if (d.salles.find((s) => s.id === salle)?.sortie) return { ...e, fin: 'sortir-ignorant' };
+  }
+  return e;
+}

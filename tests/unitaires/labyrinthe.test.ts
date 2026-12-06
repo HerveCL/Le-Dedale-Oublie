@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest';
+import { donneesDuJeu } from '../../src/moteur/donnees';
+import { allerVers, chemin, nouvellePartie, passerUnTour, sallesConnues, voisins } from '../../src/moteur/labyrinthe';
+import type { Donnees } from '../../src/moteur/types';
+
+const d = donneesDuJeu;
+const fermes: Donnees = { ...d, reglages: { ...d.reglages, provisoire: { passagesFermesOuverts: false } } };
+
+describe('début de partie', () => {
+  it("commence à l'éveil, tour 0, torche à 30 tours", () => {
+    const e = nouvellePartie(d);
+    expect(e).toMatchObject({ salle: 'eveil', tour: 0, torche: 30, visitees: ['eveil'], fin: null });
+  });
+});
+
+describe('plan du labyrinthe (bible)', () => {
+  it('compte 10 salles et 10 passages', () => {
+    expect(d.salles).toHaveLength(10);
+    expect(d.passages).toHaveLength(10);
+  });
+  it("depuis l'hypostyle : éveil 2, zodiaque 1, Hathor 2, marais 2", () => {
+    const v = Object.fromEntries(voisins('hypostyle', d).map((x) => [x.salle, x.tours]));
+    expect(v).toEqual({ eveil: 2, zodiaque: 1, hathor: 2, marais: 2 });
+  });
+  it('les scribes ne se rejoignent que par le zodiaque', () => {
+    expect(voisins('scribes', d).map((x) => x.salle)).toEqual(['zodiaque']);
+  });
+  it("les passages fermés (bronze, faille, pont, sorties) restent fermés quand l'option provisoire est coupée", () => {
+    expect(voisins('hypostyle', fermes).map((x) => x.salle).sort()).toEqual(['eveil', 'hathor', 'zodiaque']);
+    expect(voisins('hathor', fermes).map((x) => x.salle)).toEqual(['hypostyle']);
+    expect(voisins('zodiaque', fermes).map((x) => x.salle).sort()).toEqual(['hypostyle', 'scribes']);
+    expect(voisins('tente', fermes).map((x) => x.salle)).toEqual(['marais']);
+  });
+});
+
+describe('déplacement et temps', () => {
+  it("aller à l'hypostyle coûte 2 tours de marche et 2 tours de torche", () => {
+    const e = allerVers(nouvellePartie(d), 'hypostyle', d);
+    expect(e).toMatchObject({ salle: 'hypostyle', tour: 2, torche: 28, dernierTrajet: 2, fin: null });
+    expect(e.visitees).toEqual(['eveil', 'hypostyle']);
+  });
+  it('on ne connaît que les salles visitées et celles au bout de leurs passages', () => {
+    const e = nouvellePartie(d);
+    expect(sallesConnues(e, d).sort()).toEqual(['eveil', 'hypostyle']);
+    expect(chemin(e, 'zodiaque', d)).toBeNull();
+  });
+  it('le déplacement automatique prend le plus court chemin par les salles visitées', () => {
+    let e = nouvellePartie(d);
+    e = allerVers(e, 'hypostyle', d);
+    e = allerVers(e, 'zodiaque', d);
+    e = allerVers(e, 'scribes', d);
+    expect(e.tour).toBe(4);
+    const c = chemin(e, 'eveil', d);
+    expect(c).toEqual({ etapes: ['zodiaque', 'hypostyle', 'eveil'], tours: 4 });
+    e = allerVers(e, 'eveil', d);
+    expect(e).toMatchObject({ salle: 'eveil', tour: 8, torche: 22, dernierTrajet: 4 });
+  });
+  it('on ne traverse pas une salle jamais visitée pour aller plus loin', () => {
+    let e = allerVers(nouvellePartie(d), 'hypostyle', d);
+    expect(chemin(e, 'scribes', d)).toBeNull(); // il faut d'abord passer par le zodiaque
+    e = allerVers(e, 'hathor', d);
+    expect(chemin(e, 'sortie', d)).toEqual({ etapes: ['sortie'], tours: 2 });
+  });
+  it('rien ne se passe si la salle est inconnue ou si on y est déjà', () => {
+    const e = nouvellePartie(d);
+    expect(allerVers(e, 'pont', d)).toBe(e);
+    expect(allerVers(e, 'eveil', d)).toBe(e);
+  });
+});
+
+describe('torche et fin « L’abandon »', () => {
+  it('la torche baisse d’un cran par tour', () => {
+    const e = passerUnTour(nouvellePartie(d), d);
+    expect(e.torche).toBe(29);
+    expect(e.tour).toBe(1);
+  });
+  it('torche éteinte : fin « L’abandon », le lieutenant s’arrête en chemin', () => {
+    let e = { ...nouvellePartie(d), torche: 1 };
+    e = allerVers(e, 'hypostyle', d);
+    expect(e.fin).toBe('abandon');
+    expect(e.torche).toBe(0);
+    expect(e.salle).toBe('eveil'); // il n'est pas arrivé
+  });
+  it('la torche ne descend jamais sous zéro et plus rien ne bouge après la fin', () => {
+    let e = { ...nouvellePartie(d), torche: 1 };
+    e = allerVers(e, 'hypostyle', d);
+    const apres = allerVers(e, 'hypostyle', d);
+    expect(apres).toBe(e);
+    expect(passerUnTour(e, d).torche).toBe(0);
+  });
+  it('allers-retours éveil – hypostyle : la torche s’éteint au tour 30', () => {
+    let e = nouvellePartie(d);
+    let cible = 'hypostyle';
+    while (!e.fin) {
+      e = allerVers(e, cible, d);
+      cible = cible === 'hypostyle' ? 'eveil' : 'hypostyle';
+    }
+    expect(e.fin).toBe('abandon');
+    expect(e.tour).toBe(30);
+  });
+});
+
+describe('sortie', () => {
+  it('atteindre la sortie sans indices clés : fin « Sortir ignorant »', () => {
+    let e = nouvellePartie(d);
+    for (const s of ['hypostyle', 'hathor', 'sortie']) e = allerVers(e, s, d);
+    expect(e.fin).toBe('sortir-ignorant');
+    expect(e.tour).toBe(6);
+    expect(e.torche).toBe(24);
+  });
+  it('si la torche s’éteint au dernier pas avant la sortie, c’est l’abandon', () => {
+    let e = nouvellePartie(d);
+    for (const s of ['hypostyle', 'hathor']) e = allerVers(e, s, d);
+    e = { ...e, torche: 2 };
+    e = allerVers(e, 'sortie', d);
+    expect(e.fin).toBe('abandon');
+  });
+});
