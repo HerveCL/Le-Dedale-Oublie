@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carnet – Inventaire</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Bodoni+Moda:ital,opsz@1,6..96&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E0A040}a:hover{color:#E8DCC2}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 50%, #2A221B 0%, #14110F 70%); color: #E8DCC2; font-family: 'EB Garamond', Georgia, serif; overflow: hidden; padding: 20px 56px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'IM Fell English', serif; font-size: 24px; color: #F0E4C8">Le Dédale oublié</span><span style="font-size: 16px; color: #B8AC94">Crypte des offrandes · tour 27</span></div>
+<div role="group" aria-label="État du lieutenant" style="display: flex; gap: 28px; align-items: center"><div style="display: flex; flex-direction: column; gap: 5px; width: 160px"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>Esprit</span><span style="color: #B8AC94">52 %</span></div><div style="height: 6px; border: 1px solid #B8AC94"><div style="width: 52%; height: 100%; background: #E8DCC2"></div></div></div><div style="display: flex; flex-direction: column; gap: 5px; width: 160px"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>Torche</span><span style="color: #B8AC94">55 %</span></div><div style="height: 6px; border: 1px solid #B8AC94"><div style="width: 55%; height: 100%; background: #E8DCC2"></div></div></div></div>
+<div style="display: flex; gap: 8px"><button style="font-family: 'EB Garamond', serif; font-size: 16px; min-height: 44px; padding: 0 16px; background: transparent; color: #E8DCC2; border: 1px solid #5A4A38; cursor: pointer">Options</button></div>
+</div>
+<div style="flex: 1; display: flex; min-height: 0">
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #EDE0C4; color: #3B2A1A; box-shadow: 0 0 60px rgba(224,160,64,0.25), 0 10px 30px rgba(0,0,0,0.6)">
+<div style="padding: 32px 40px; border-right: 1px solid #C9B48C; display: flex; flex-direction: column; gap: 16px; min-height: 0">
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 15px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: #5C4630">Carnet · inventaire</p>
+<h1 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 34px; line-height: 1.15; color: #3B2A1A">Paquetage</h1>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<button aria-pressed="true" style="font-family: 'EB Garamond', serif; text-align: left; background: #F4EEDF; border: 2px solid #1F3A6B; min-height: 214px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; cursor: pointer; color: #3B2A1A"><span aria-hidden="true" style="height: 132px; width: 100%; background: url('img/objet-amulette.png') center / contain no-repeat; display: block; filter: drop-shadow(1px 2px 2px rgba(40,25,10,0.25))"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Amulette d'Hathor</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.4; color: #4E2A12">objet rituel</span></button>
+<button style="font-family: 'EB Garamond', serif; text-align: left; background: #F4EEDF; border: 1px solid #3B2A1A; min-height: 214px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; cursor: pointer; color: #3B2A1A"><span aria-hidden="true" style="height: 132px; width: 100%; background: url('img/objet-huile.png') center / contain no-repeat; display: block; filter: drop-shadow(1px 2px 2px rgba(40,25,10,0.25))"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Huile de torche</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.4; color: #4E2A12">+12 tours</span></button>
+<button style="font-family: 'EB Garamond', serif; text-align: left; background: #F4EEDF; border: 1px solid #3B2A1A; min-height: 214px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; cursor: pointer; color: #3B2A1A"><span aria-hidden="true" style="height: 132px; width: 100%; background: url('img/objet-lettre-mere.png') center / contain no-repeat; display: block; filter: drop-shadow(1px 2px 2px rgba(40,25,10,0.25))"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Lettre de sa mère</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.4; color: #4E2A12">réconfort</span></button>
+<button style="font-family: 'EB Garamond', serif; text-align: left; background: #F4EEDF; border: 1px solid #3B2A1A; min-height: 214px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; cursor: pointer; color: #3B2A1A"><span aria-hidden="true" style="height: 132px; width: 100%; background: url('img/objet-cle.png') center / contain no-repeat; display: block; filter: drop-shadow(1px 2px 2px rgba(40,25,10,0.25))"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Clé de bronze</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.4; color: #4E2A12">ouvre une porte</span></button>
+<button style="font-family: 'EB Garamond', serif; text-align: left; background: #F4EEDF; border: 1px solid #3B2A1A; min-height: 214px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; cursor: pointer; color: #3B2A1A"><span aria-hidden="true" style="height: 132px; width: 100%; background: url('img/objet-cocarde.png') center / contain no-repeat; display: block; filter: drop-shadow(1px 2px 2px rgba(40,25,10,0.25))"></span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Cocarde</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.4; color: #4E2A12">trace humaine</span></button>
+<div style="border: 1px dashed #C9B48C; min-height: 214px; display: flex; align-items: center; justify-content: center; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 17px; color: #4E2A12">place libre</div>
+</div>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.4; color: #5C4630">Cinq places sur six. Pour prendre autre chose, il faudra laisser quelque chose.</p>
+</div>
+<div style="padding: 32px 40px; display: flex; flex-direction: column; gap: 14px; min-height: 0">
+<img src="img/objet-amulette.png" alt="Amulette d'Hathor en faïence bleue" style="display: block; width: 260px; height: 260px; margin: 0 auto 4px; filter: drop-shadow(2px 4px 4px rgba(40,25,10,0.3))">
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #3B2A1A">Amulette d'Hathor</h2>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.4; color: #3B2A1A">Faïence bleue, froide malgré la torche. Brandie face à une créature, elle la repousse, mais l'occulte abîme aussi l'esprit.</p>
+<div style="display: flex; flex-direction: column; gap: 4px"><button style="font-family: 'EB Garamond', serif; font-size: 18px; text-align: left; padding: 10px 4px; min-height: 46px; background: transparent; color: #1F3A6B; border: 0; border-bottom: 1px solid #1F3A6B; cursor: pointer">I. Brandir l'amulette <span style="color: #5C4630">· −5 Esprit</span></button><button style="font-family: 'EB Garamond', serif; font-size: 18px; text-align: left; padding: 10px 4px; min-height: 46px; background: transparent; color: #1F3A6B; border: 0; border-bottom: 1px solid #1F3A6B; cursor: pointer">II. Laisser l'objet ici</button></div>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Je ne sais pas pourquoi je la garde. Elle me regarde, elle aussi.</p>
+</div>
+</div>
+<nav aria-label="Sections du carnet" style="display: flex; flex-direction: column; gap: 10px; padding-top: 48px"><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Récit</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Carte</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Indices</button><button aria-current="page" style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 112px; text-align: left; padding: 0 14px; background: #EDE0C4; color: #3B2A1A; border: 0; cursor: pointer">Inventaire</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Profil</button></nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

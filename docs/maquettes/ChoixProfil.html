@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Choix du profil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Bodoni+Moda:ital,opsz@1,6..96&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E0A040}a:hover{color:#E8DCC2}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 50%, #2A221B 0%, #14110F 70%); color: #E8DCC2; font-family: 'EB Garamond', Georgia, serif; overflow: hidden; padding: 40px 56px 36px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center">
+<span style="font-size: 16px; color: #B8AC94; letter-spacing: 2px; text-transform: uppercase">Charenton, an XIV · Le lieutenant ne parle plus</span>
+<h1 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 52px; line-height: 1.05; color: #F0E4C8">Qui étiez-vous avant la guerre ?</h1>
+<p style="margin: 0; font-size: 19px; color: #B8AC94">Votre ancien métier fixe vos forces et votre faiblesse. L'histoire du soldat reste la même.</p>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; min-height: 0">
+<div style="background: #EDE0C4; color: #3B2A1A; border: 2px solid #E0A040; box-shadow: 0 0 40px rgba(224,160,64,0.35); display: flex; flex-direction: column">
+<div style="height: 318px; margin: 12px 12px 0; background: #EEE4CC url('img/metier-antiquaire.jpg') center 8px / calc(100% - 16px) auto no-repeat; outline: 1px solid #1E1B16; outline-offset: -5px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 13px; background: #F4EEDF; padding: 4px 8px; color: #1E1B16">Pl. III – Antiquaire</span></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'IM Fell English', serif; font-size: 26px; line-height: 1.1">Antiquaire</span><span style="font-size: 15px; color: #5C4630">L'archéologue de l'époque</span></div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Forts</strong> · Occultisme, Force</div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Faible</strong> · Discrétion</div>
+<div style="flex: 1"></div>
+<button aria-pressed="true" style="font-family: 'EB Garamond', serif; font-size: 18px; min-height: 46px; background: #1F3A6B; color: #F4EEDF; border: 1px solid #1F3A6B; cursor: pointer">Choisi</button>
+</div>
+</div><div style="background: #EDE0C4; color: #3B2A1A; border: 1px solid #5A4A38;  display: flex; flex-direction: column">
+<div style="height: 318px; margin: 12px 12px 0; background: #EEE4CC url('img/metier-agent.jpg') center 8px / calc(100% - 16px) auto no-repeat; outline: 1px solid #1E1B16; outline-offset: -5px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 13px; background: #F4EEDF; padding: 4px 8px; color: #1E1B16">Pl. IV – Agent de police</span></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'IM Fell English', serif; font-size: 26px; line-height: 1.1">Agent de police</span><span style="font-size: 15px; color: #5C4630">&#160;</span></div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Forts</strong> · Intelligence, Discrétion</div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Faible</strong> · Occultisme</div>
+<div style="flex: 1"></div>
+<button style="font-family: 'EB Garamond', serif; font-size: 18px; min-height: 46px; background: transparent; color: #1F3A6B; border: 1px solid #1F3A6B; cursor: pointer">Choisir</button>
+</div>
+</div><div style="background: #EDE0C4; color: #3B2A1A; border: 1px solid #5A4A38;  display: flex; flex-direction: column">
+<div style="height: 318px; margin: 12px 12px 0; background: #EEE4CC url('img/metier-chirurgien.jpg') center 8px / calc(100% - 16px) auto no-repeat; outline: 1px solid #1E1B16; outline-offset: -5px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 13px; background: #F4EEDF; padding: 4px 8px; color: #1E1B16">Pl. V – Chirurgien</span></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'IM Fell English', serif; font-size: 26px; line-height: 1.1">Chirurgien</span><span style="font-size: 15px; color: #5C4630">&#160;</span></div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Forts</strong> · Sang-froid</div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Faible</strong> · Force</div>
+<div style="flex: 1"></div>
+<button style="font-family: 'EB Garamond', serif; font-size: 18px; min-height: 46px; background: transparent; color: #1F3A6B; border: 1px solid #1F3A6B; cursor: pointer">Choisir</button>
+</div>
+</div><div style="background: #EDE0C4; color: #3B2A1A; border: 1px solid #5A4A38;  display: flex; flex-direction: column">
+<div style="height: 318px; margin: 12px 12px 0; background: #EEE4CC url('img/metier-serrurier.jpg') center 8px / calc(100% - 16px) auto no-repeat; outline: 1px solid #1E1B16; outline-offset: -5px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 13px; background: #F4EEDF; padding: 4px 8px; color: #1E1B16">Pl. VI – Serrurier</span></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'IM Fell English', serif; font-size: 26px; line-height: 1.1">Serrurier</span><span style="font-size: 15px; color: #5C4630">&#160;</span></div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Forts</strong> · Habileté, Discrétion</div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Faible</strong> · Intelligence</div>
+<div style="flex: 1"></div>
+<button style="font-family: 'EB Garamond', serif; font-size: 18px; min-height: 46px; background: transparent; color: #1F3A6B; border: 1px solid #1F3A6B; cursor: pointer">Choisir</button>
+</div>
+</div><div style="background: #EDE0C4; color: #3B2A1A; border: 1px solid #5A4A38;  display: flex; flex-direction: column">
+<div style="height: 318px; margin: 12px 12px 0; background: #EEE4CC url('img/metier-copiste.jpg') center 8px / calc(100% - 16px) auto no-repeat; outline: 1px solid #1E1B16; outline-offset: -5px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 13px; background: #F4EEDF; padding: 4px 8px; color: #1E1B16">Pl. VII – Copiste</span></div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'IM Fell English', serif; font-size: 26px; line-height: 1.1">Copiste</span><span style="font-size: 15px; color: #5C4630">D'une bibliothèque</span></div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Forts</strong> · Occultisme très élevé</div>
+<div style="font-size: 16px; line-height: 1.4"><strong>Faible</strong> · Force, Sang-froid</div>
+<div style="flex: 1"></div>
+<button style="font-family: 'EB Garamond', serif; font-size: 18px; min-height: 46px; background: transparent; color: #1F3A6B; border: 1px solid #1F3A6B; cursor: pointer">Choisir</button>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: center"><a href="Carte.dc.html" style="font-family: 'IM Fell English', serif; font-size: 22px; min-height: 52px; padding: 0 40px; display: inline-flex; align-items: center; background: #E0A040; color: #14110F; text-decoration: none">Descendre dans les cryptes</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

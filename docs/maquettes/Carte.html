@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carnet – Carte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Bodoni+Moda:ital,opsz@1,6..96&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E0A040}a:hover{color:#E8DCC2}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 50%, #2A221B 0%, #14110F 70%); color: #E8DCC2; font-family: 'EB Garamond', Georgia, serif; overflow: hidden; padding: 20px 56px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'IM Fell English', serif; font-size: 24px; color: #F0E4C8">Le Dédale oublié</span><span style="font-size: 16px; color: #B8AC94">Cryptes de Dendérah · tour 14</span></div>
+<div role="group" aria-label="État du lieutenant" style="display: flex; gap: 28px; align-items: center"><div style="display: flex; flex-direction: column; gap: 5px; width: 160px"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>Esprit</span><span style="color: #B8AC94">45 %</span></div><div style="height: 6px; border: 1px solid #B8AC94"><div style="width: 45%; height: 100%; background: #E8DCC2"></div></div></div><div style="display: flex; flex-direction: column; gap: 5px; width: 160px"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>Torche</span><span style="color: #B8AC94">60 %</span></div><div style="height: 6px; border: 1px solid #B8AC94"><div style="width: 60%; height: 100%; background: #E8DCC2"></div></div></div></div>
+<div style="display: flex; gap: 8px"><button style="font-family: 'EB Garamond', serif; font-size: 16px; min-height: 44px; padding: 0 16px; background: transparent; color: #E8DCC2; border: 1px solid #5A4A38; cursor: pointer">Options</button></div>
+</div>
+<div style="flex: 1; display: flex; min-height: 0">
+<div style="flex: 1; position: relative; display: flex; flex-direction: column; gap: 12px; padding: 22px 28px; background: #EDE0C4; color: #3B2A1A; box-shadow: 0 0 60px rgba(224,160,64,0.25), 0 10px 30px rgba(0,0,0,0.6); min-height: 0">
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #C9B48C; opacity: 0.6"></span>
+<div style="position: relative; display: flex; align-items: baseline; gap: 18px">
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 15px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: #5C4630">Carnet · carte</p>
+<h1 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 30px; line-height: 1.15; color: #3B2A1A">Les cryptes relevées</h1>
+<span style="margin-left: auto; font-family: 'EB Garamond', Georgia, serif; font-size: 16px; color: #5C4630"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #7A1E14; margin-right: 6px"></span>ma position · zones voilées : pas encore relevées</span>
+</div>
+<div style="position: relative; align-self: center; width: 1066px; height: 600px; box-shadow: 2px 3px 0 #C9B48C; outline: 1px solid #3B2A1A">
+<img src="img/carte-dedale.jpg" alt="Plan du temple dessiné par le lieutenant" style="display: block; width: 100%; height: 100%">
+<svg viewBox="0 0 1344 756" style="position: absolute; inset: 0; width: 100%; height: 100%" role="img" aria-label="Salles relevées : éveil, salle hypostyle, zodiaque, scribes ; zones encore voilées à l'est, au nord-est et à l'ouest">
+<defs><filter id="fogb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter><filter id="foggrain" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="m"/><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.78  0 0 0 0 0.70  0 0 0 0 0.55  0 0 0 0.35 0" result="c"/><feComposite in="c" in2="m" operator="in"/></filter></defs>
+<g fill="#EEE4CC" filter="url(#fogb)"><rect x="770" y="60" width="210" height="170" rx="24"/><rect x="862" y="290" width="440" height="210" rx="24"/><rect x="20" y="110" width="470" height="630" rx="24"/></g><g fill="#EEE4CC" filter="url(#foggrain)"><rect x="770" y="60" width="210" height="170" rx="24"/><rect x="862" y="290" width="440" height="210" rx="24"/><rect x="20" y="110" width="470" height="630" rx="24"/></g>
+<g font-family="'EB Garamond', Georgia, serif" font-style="italic" font-size="44" fill="#5C4630" opacity=".7"><text x="870" y="150" text-anchor="middle">?</text><text x="1070" y="400" text-anchor="middle">?</text><text x="250" y="420" text-anchor="middle">?</text></g>
+<g font-family="'EB Garamond', Georgia, serif" font-style="italic" font-size="26" fill="#4E2A12" stroke="#F3E9D2" stroke-width="5" stroke-linejoin="round" paint-order="stroke"><text x="670" y="402" text-anchor="middle">Salle hypostyle</text><text x="670" y="664" text-anchor="middle">L'éveil</text><text x="440" y="96" text-anchor="middle">Les scribes</text><text x="670" y="30" text-anchor="middle">Le zodiaque</text><path d="M500 90 Q515 116 530 110" fill="none" stroke="#4E2A12" stroke-width="1.4" opacity=".8"/></g>
+<circle cx="610" cy="372" r="9" fill="#7A1E14" stroke="#F3E9D2" stroke-width="2"/>
+</svg>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 20px"><button style="font-family: 'EB Garamond', serif; font-size: 18px; text-align: left; padding: 10px 4px; min-height: 46px; background: transparent; color: #1F3A6B; border: 0; border-bottom: 1px solid #1F3A6B; cursor: pointer">I. Aller au zodiaque <span style="color: #5C4630">· 1 tour</span></button><button style="font-family: 'EB Garamond', serif; font-size: 18px; text-align: left; padding: 10px 4px; min-height: 46px; background: transparent; color: #1F3A6B; border: 0; border-bottom: 1px solid #1F3A6B; cursor: pointer">II. Aller au couloir des scribes <span style="color: #5C4630">· 2 tours</span></button><button style="font-family: 'EB Garamond', serif; font-size: 18px; text-align: left; padding: 10px 4px; min-height: 46px; background: transparent; color: #1F3A6B; border: 0; border-bottom: 1px solid #1F3A6B; cursor: pointer">III. Retourner à l'éveil <span style="color: #5C4630">· 2 tours</span></button><button style="font-family: 'EB Garamond', serif; font-size: 18px; text-align: left; padding: 10px 4px; min-height: 46px; background: transparent; color: #1F3A6B; border: 0; border-bottom: 1px solid #1F3A6B; cursor: pointer">IV. Explorer la porte de l'est <span style="color: #5C4630">· inconnu</span></button></div>
+</div>
+<nav aria-label="Sections du carnet" style="display: flex; flex-direction: column; gap: 10px; padding-top: 48px"><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Récit</button><button aria-current="page" style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 112px; text-align: left; padding: 0 14px; background: #EDE0C4; color: #3B2A1A; border: 0; cursor: pointer">Carte</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Indices</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Inventaire</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Profil</button></nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

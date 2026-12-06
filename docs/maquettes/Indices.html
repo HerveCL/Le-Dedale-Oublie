@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carnet – Indices</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Bodoni+Moda:ital,opsz@1,6..96&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#E0A040}a:hover{color:#E8DCC2}
+.nb .pan{display:none!important}
+.nb:has(.r-date:checked) .pan-date,.nb:has(.r-cocarde:checked) .pan-cocarde,.nb:has(.r-bouche:checked) .pan-bouche,.nb:has(.r-initiales:checked) .pan-initiales,.nb:has(.r-tambour:checked) .pan-tambour{display:flex!important;grid-column:2;grid-row:1}
+.nb .lab:has(input:checked):not(.lab-tambour){border-left-color:#1F3A6B!important;background:rgba(196,170,120,0.22)!important}
+.nb .lab-tambour:has(input:checked){filter:drop-shadow(3px 6px 6px rgba(40,25,10,0.45))!important}
+.nb .lab:hover{background:rgba(196,170,120,0.14)}
+.nb .lab:has(input:focus-visible){outline:2px solid #1F3A6B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 50%, #2A221B 0%, #14110F 70%); color: #E8DCC2; font-family: 'EB Garamond', Georgia, serif; overflow: hidden; padding: 20px 56px 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'IM Fell English', serif; font-size: 24px; color: #F0E4C8">Le Dédale oublié</span><span style="font-size: 16px; color: #B8AC94">Cryptes de Dendérah · tour 31</span></div>
+<div role="group" aria-label="État du lieutenant" style="display: flex; gap: 28px; align-items: center"><div style="display: flex; flex-direction: column; gap: 5px; width: 160px"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>Esprit</span><span style="color: #B8AC94">38 %</span></div><div style="height: 6px; border: 1px solid #B8AC94"><div style="width: 38%; height: 100%; background: #E8DCC2"></div></div></div><div style="display: flex; flex-direction: column; gap: 5px; width: 160px"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>Torche</span><span style="color: #B8AC94">47 %</span></div><div style="height: 6px; border: 1px solid #B8AC94"><div style="width: 47%; height: 100%; background: #E8DCC2"></div></div></div></div>
+<div style="display: flex; gap: 8px"><button style="font-family: 'EB Garamond', serif; font-size: 16px; min-height: 44px; padding: 0 16px; background: transparent; color: #E8DCC2; border: 1px solid #5A4A38; cursor: pointer">Options</button></div>
+</div>
+<div style="flex: 1; display: flex; min-height: 0">
+<div class="nb" style="flex: 1; display: grid; grid-template-columns: 606px minmax(0, 1fr); background: #2A1E14 url('img/carnet-ouvert.jpg') 0 0 / 100% 100% no-repeat; color: #3B2A1A; box-shadow: 0 0 60px rgba(224,160,64,0.18), 0 10px 30px rgba(0,0,0,0.6)">
+<div style="padding: 60px 44px 50px 104px; display: flex; flex-direction: column; gap: 12px; min-height: 0">
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 15px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: #5C4630">Carnet · indices</p>
+<h1 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 34px; line-height: 1.15; color: #3B2A1A">Notes</h1>
+<div style="display: flex; flex-direction: column">
+<label class="lab lab-date" style="position: relative; display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%; padding: 6px 8px 6px 0; border: 0; border-bottom: 1px solid rgba(140,110,70,0.35); border-left: 3px solid transparent; background: transparent; padding-left: 11px; cursor: pointer; font: inherit; color: inherit"><input type="radio" name="indice" class="r-date" style="position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none"><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4; color: #4E2A12">La date</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.4; color: #4E2A12">Le zodiaque marque la nuit du 4 pluviôse an VII : « nous sommes descendus ».</span></label>
+<label class="lab lab-cocarde" style="position: relative; display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%; padding: 6px 8px 6px 0; border: 0; border-bottom: 1px solid rgba(140,110,70,0.35); border-left: 3px solid transparent; background: transparent; padding-left: 11px; cursor: pointer; font: inherit; color: inherit"><input type="radio" name="indice" class="r-cocarde" checked style="position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none"><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4; color: #4E2A12">La cocarde</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.4; color: #4E2A12">Trouvée dans la crypte des offrandes. Au revers, brodé : « À mon Lucien ».</span></label>
+<label class="lab lab-bouche" style="position: relative; display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%; padding: 6px 8px 6px 0; border: 0; border-bottom: 1px solid rgba(140,110,70,0.35); border-left: 3px solid transparent; background: transparent; padding-left: 11px; cursor: pointer; font: inherit; color: inherit"><input type="radio" name="indice" class="r-bouche" style="position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none"><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4; color: #4E2A12">Fragment de la bouche</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.4; color: #4E2A12">Couloir des scribes. Un prêtre appelle.</span></label>
+<label class="lab lab-initiales" style="position: relative; display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%; padding: 6px 8px 6px 0; border: 0; border-bottom: 1px solid rgba(140,110,70,0.35); border-left: 3px solid transparent; background: transparent; padding-left: 11px; cursor: pointer; font: inherit; color: inherit"><input type="radio" name="indice" class="r-initiales" style="position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none"><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4; color: #4E2A12">Initiales L. M.</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.4; color: #4E2A12">Gravées sur une colonne, à hauteur d'homme.</span></label>
+<label class="lab lab-tambour" style="position: relative; display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 104%; min-height: 168px; box-sizing: border-box; padding: 30px 34px 26px 40px; margin: 14px 0 0 -8px; border: 0; background: url('img/feuillet-tache.png') 0 0 / 100% 100% no-repeat; filter: drop-shadow(2px 4px 4px rgba(40,25,10,0.35)); transform: rotate(-1.6deg); cursor: pointer; font: inherit; color: inherit"><input type="radio" name="indice" class="r-tambour" style="position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none"><span style="position: relative; flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4; color: #4E2A12">Le rythme du tambour</span><span style="font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.4; color: #4E2A12">Le tambour bat : coup, roulement, coup, coup.</span></span><span style="position: relative; width: 120px; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.3; color: #4E2A12">Ai-je vraiment entendu cela ?</span></label>
+</div>
+</div>
+<div class="pan pan-date" style="padding: 60px 96px 50px 84px; flex-direction: column; gap: 12px; min-height: 0">
+<div>
+<img src="img/planche-date.png" alt="Planche gravée : segment du zodiaque de Dendérah" style="display: block; width: 100%; height: auto; filter: drop-shadow(1px 3px 3px rgba(40,25,10,0.3)); transform: rotate(-0.6deg)">
+<p style="margin: 6px 0 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; text-align: center; color: #1E1B16">Pl. VII, fig. 3 – Zodiaque de Dendérah, segment du Capricorne.</p>
+</div>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #3B2A1A">La date</h2>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.4; color: #3B2A1A">Segment du zodiaque relevé dans les cryptes. Entre le Capricorne et le Verseau, le ciel d'une nuit d'hiver : celle du 4 pluviôse an VII.</p>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Nous sommes descendus cette nuit-là. Nous étions deux.</p>
+</div>
+<div class="pan pan-cocarde" style="padding: 60px 96px 50px 84px; flex-direction: column; gap: 12px; min-height: 0">
+<div>
+<img src="img/planche-cocarde.png" alt="Planche gravée : cocarde tricolore" style="display: block; width: 100%; height: auto; filter: drop-shadow(1px 3px 3px rgba(40,25,10,0.3)); transform: rotate(0.7deg)">
+<p style="margin: 6px 0 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; text-align: center; color: #1E1B16">Pl. XII, fig. 1 – Cocarde tricolore, brodée au revers.</p>
+</div>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #3B2A1A">La cocarde</h2>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.4; color: #3B2A1A">Cocarde de laine aux trois couleurs, usée par la poussière. Trouvée dans la crypte des offrandes, sous un vase renversé. Au revers, brodé : « À mon Lucien ».</p>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Lucien. Ce nom-là, je le connais. Je ne veux pas savoir d'où.</p>
+</div>
+<div class="pan pan-bouche" style="padding: 60px 96px 50px 84px; flex-direction: column; gap: 12px; min-height: 0">
+<div>
+<img src="img/planche-bouche.png" alt="Planche gravée : fragment de relief, prêtre de profil" style="display: block; width: 100%; height: auto; filter: drop-shadow(1px 3px 3px rgba(40,25,10,0.3)); transform: rotate(-0.6deg)">
+<p style="margin: 6px 0 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; text-align: center; color: #1E1B16">Pl. IX, fig. 2 – Prêtre de profil, relief peint.</p>
+</div>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #3B2A1A">Fragment de la bouche</h2>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.4; color: #3B2A1A">Éclat de relief tombé dans le couloir des scribes. Un prêtre de profil ; autour de lui, les signes de l'appel.</p>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Il appelle quelqu'un. J'ai cru entendre mon nom.</p>
+</div>
+<div class="pan pan-initiales" style="padding: 60px 96px 50px 84px; flex-direction: column; gap: 12px; min-height: 0">
+<div>
+<img src="img/planche-initiales.png" alt="Planche gravée : base de colonne portant les initiales L. M." style="display: block; width: 100%; height: auto; filter: drop-shadow(1px 3px 3px rgba(40,25,10,0.3)); transform: rotate(0.7deg)">
+<p style="margin: 6px 0 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; text-align: center; color: #1E1B16">Pl. IV, fig. 5 – Base de colonne, salle hypostyle.</p>
+</div>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #3B2A1A">Initiales L. M.</h2>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.4; color: #3B2A1A">Sur une colonne de la salle hypostyle, à hauteur d'homme, deux lettres grattées au couteau dans la pierre peinte.</p>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Une main française. Je connais cette façon de tracer le M.</p>
+</div>
+<div class="pan pan-tambour" style="padding: 60px 96px 50px 84px; flex-direction: column; gap: 12px; min-height: 0">
+<div>
+<img src="img/planche-tambour.png" alt="Planche gravée : caisse d'infanterie et baguettes" style="display: block; width: 100%; height: auto; filter: drop-shadow(1px 3px 3px rgba(40,25,10,0.3)); opacity: 0.82; transform: rotate(-0.6deg)">
+<p style="margin: 6px 0 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; text-align: center; color: #1E1B16">Pl. ? – Caisse d'infanterie.</p>
+</div>
+<h2 style="margin: 0; font-family: 'IM Fell English', serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #3B2A1A">Le rythme du tambour</h2>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 19px; line-height: 1.4; color: #3B2A1A">Le tambour bat : coup, roulement, coup, coup. Le son vient d'en bas, puis de partout.</p>
+<p style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.4; color: #4E2A12">Ai-je vraiment entendu cela ?</p>
+</div>
+</div>
+<nav aria-label="Sections du carnet" style="display: flex; flex-direction: column; gap: 10px; padding-top: 48px"><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Récit</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Carte</button><button aria-current="page" style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 112px; text-align: left; padding: 0 14px; background: #EDE0C4; color: #3B2A1A; border: 0; cursor: pointer">Indices</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Inventaire</button><button style="font-family: 'IM Fell English', serif; font-size: 17px; min-height: 48px; width: 104px; text-align: left; padding: 0 14px; background: #C9B48C; color: #3B2A1A; border: 0; cursor: pointer">Profil</button></nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
