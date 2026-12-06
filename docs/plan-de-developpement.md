@@ -5,8 +5,9 @@ en 8 étapes ; chaque étape se termine par une version jouable mise en ligne.
 
 ## Décisions
 
-- Dépôt privé `HerveCL/Le-Dedale-Oublie`. Mise en ligne sur **Netlify** (gratuit avec un dépôt
-  privé), publiée par GitHub Actions après les tests.
+- Dépôt `HerveCL/Le-Dedale-Oublie`, à rendre public. Mise en ligne sur **GitHub Pages** (gratuit,
+  sans autre compte), publiée par GitHub Actions après les tests. Netlify reste possible si le
+  dépôt devait rester privé.
 - Ordinateur uniquement (1440 × 900), pas de sauvegarde en v1.
 - Hervé n'est pas développeur : il joue, juge et signale ; Claude Code code, teste et corrige.
 
@@ -19,7 +20,7 @@ en 8 étapes ; chaque étape se termine par une version jouable mise en ligne.
 | Construction | Vite |
 | Données | JSON dans `src/donnees/` |
 | Tests | Vitest (règles), simulateur de parties (Node), Playwright (navigateur) |
-| Mise en ligne | Netlify, via GitHub Actions (secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`) |
+| Mise en ligne | GitHub Pages, via GitHub Actions (Settings → Pages → Source : GitHub Actions) |
 | Polices | IM Fell English, EB Garamond, Bodoni Moda (Google Fonts) |
 
 ## Structure du dépôt
@@ -33,7 +34,7 @@ src/moteur/      règles (aucun texte)
 src/ecrans/      affichage
 src/styles/      variables CSS du design system
 tests/           Vitest, simulation/, parcours/ (Playwright), captures/
-.github/workflows/  tests + mise en ligne Netlify
+.github/workflows/  tests + mise en ligne GitHub Pages
 ```
 
 ## Données du jeu
@@ -57,7 +58,7 @@ Une vérification au lancement signale tout identifiant cité qui n'existe pas.
 
 | Étape | Ce qui s'ajoute | Fini quand… |
 | --- | --- | --- |
-| 0 · Mise en place | Vite, variables CSS, polices, écran principal vide (maquette `EcranPrincipal.html`), Vitest + Playwright, `npm run verifier`, GitHub Actions, mise en ligne Netlify | Le lien Netlify affiche le carnet vide sur fond de nuit, et un premier test Playwright en prend une capture sans erreur |
+| 0 · Mise en place | Vite, variables CSS, polices, écran principal vide (maquette `EcranPrincipal.html`), Vitest + Playwright, `npm run verifier`, GitHub Actions, mise en ligne GitHub Pages | Le lien GitHub Pages affiche le carnet vide sur fond de nuit, et un premier test Playwright en prend une capture sans erreur |
 | 1 · Carte et torche | 10 salles et passages depuis les données, déplacement au clic, tours, torche, carte avec zones non visitées masquées, fin « L'abandon » | On traverse de l'Éveil à la Sortie, les tours suivent le plan, la torche peut s'éteindre |
 | 2 · Profils et dé | Choix du profil, 6 caractéristiques, d100 animé, risque affiché, critiques et échecs graves, examiner/fouiller | Chaque profil change les chances, chaque jet est lisible |
 | 3 · Jauges, folie et fins | Esprit, Isolement caché, alerte sous 20 %, 3 états de folie, fins « Folie » et « Sortir ignorant » | 3 fins sur 4 obtenues exprès, l'écran se dégrade avec l'Esprit |

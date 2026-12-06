@@ -1,0 +1,60 @@
+@import '@fontsource/im-fell-english/400.css';
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/400-italic.css';
+@import '@fontsource/bodoni-moda/400-italic.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--nuit); }
+button { font: inherit; cursor: pointer; border-radius: 0; }
+
+.ecran {
+  width: 1440px; height: 900px; padding: 20px 56px 24px;
+  background: radial-gradient(ellipse at 50% 50%, var(--nuit-relief) 0%, var(--nuit) 70%);
+  color: var(--parchemin); font-family: var(--police-recit);
+  display: flex; flex-direction: column; gap: 18px; overflow: hidden;
+}
+
+/* Barre du haut */
+.barre { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+.barre-titre { display: flex; align-items: baseline; gap: 16px; }
+.barre-titre .titre-jeu { font-family: var(--police-titre); font-size: 24px; color: #F0E4C8; }
+.barre-titre .lieu { font-size: 16px; color: var(--parchemin-doux); }
+.jauges { display: flex; gap: 28px; align-items: center; }
+.jauge { display: flex; flex-direction: column; gap: 5px; }
+.jauge-ligne { display: flex; justify-content: space-between; font-size: 15px; }
+.jauge-valeur { color: var(--parchemin-doux); }
+.jauge-barre { height: 6px; border: 1px solid var(--parchemin-doux); }
+.jauge-remplissage { height: 100%; background: var(--parchemin); }
+.jauge.alerte .jauge-valeur { color: var(--alerte); }
+.jauge.alerte .jauge-barre { border-color: var(--alerte); }
+.jauge.alerte .jauge-remplissage { background: var(--alerte); }
+.bouton-nuit { font-size: 16px; min-height: 44px; padding: 0 16px; background: transparent;
+  color: var(--parchemin); border: 1px solid var(--nuit-filet); }
+
+/* Carnet */
+.carnet-zone { flex: 1; display: flex; min-height: 0; }
+.carnet { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--papier); color: var(--encre); box-shadow: var(--halo-torche), var(--ombre-page); }
+.page { padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.page-gauche { border-right: 1px solid var(--papier-filet); gap: 18px; }
+.ecriture { margin: 0; font-style: italic; font-size: 20px; line-height: 1.4; color: var(--encre-carnet); }
+.ecriture.petite { font-size: 17px; }
+.titre-page { margin: 0; font-family: var(--police-titre); font-weight: 400; font-size: 34px;
+  line-height: 1.15; color: var(--encre); }
+.indication { margin: 0; font-size: 18px; color: var(--encre-douce); }
+
+/* Planche (cadre d'illustration) */
+.planche { background: var(--papier-clair); padding: 14px; border: 1px solid var(--encre);
+  box-shadow: var(--ombre-planche); }
+.planche-image { height: 380px; outline: 1px solid var(--encre-gravure); outline-offset: -6px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.planche-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.legende { margin: 10px 0 0; font-family: var(--police-legende); font-style: italic; font-size: 15px;
+  text-align: center; color: var(--encre-gravure); }
+
+/* Signets */
+.signets { display: flex; flex-direction: column; gap: 10px; padding-top: 48px; }
+.signet { font-family: var(--police-titre); font-size: 17px; min-height: 48px; width: 104px;
+  text-align: left; padding: 0 14px; background: var(--papier-filet); color: var(--encre); border: 0; }
+.signet.actif { background: var(--papier); width: 112px; }

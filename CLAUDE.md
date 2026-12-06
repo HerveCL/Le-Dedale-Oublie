@@ -67,8 +67,7 @@ Détails :
   faire passer : corrige le jeu, ou demande à Hervé si c'est la règle qui doit changer.
 - Un bug signalé par Hervé devient d'abord un test qui échoue, puis on le corrige.
 - GitHub Actions lance `npm run verifier` à chaque envoi et sur chaque pull request. La mise en
-  ligne sur Netlify (dépôt privé, donc pas GitHub Pages) se fait depuis `main`, seulement si tout
-  passe. Si le contrôle échoue, lis le journal et corrige.
+  ligne sur GitHub Pages (dépôt public) se fait depuis `main`, seulement si tout passe. Si le contrôle échoue, lis le journal et corrige.
 
 ## Méthode
 - Travaille étape par étape (voir `docs/plan-de-developpement.md`). Une étape = une branche
