@@ -3,6 +3,7 @@ import { lireParametres } from './moteur/parametres';
 import { donneesDuJeu } from './moteur/donnees';
 import { verifierDonnees } from './moteur/verifierDonnees';
 import { lancerJeu } from './ecrans/jeu';
+import { creerHasard } from './moteur/hasard';
 
 const parametres = lireParametres(window.location.search);
 if (parametres.rapide) document.documentElement.classList.add('rapide');
@@ -14,4 +15,4 @@ if (problemes.length > 0) {
 }
 
 const racine = document.getElementById('jeu');
-if (racine) lancerJeu(racine, donneesDuJeu);
+if (racine) lancerJeu(racine, donneesDuJeu, creerHasard(parametres.graine), parametres.rapide);

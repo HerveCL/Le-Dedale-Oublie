@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { capturer, surveiller } from './surveillance';
+import { commencer } from './aides';
 
 test("l'écran principal s'ouvre à l'éveil, sans erreur, comme la maquette", async ({ page }) => {
   const surveillance = surveiller(page);
-  await page.goto('/?graine=1&rapide');
+  await commencer(page, '/?graine=1&rapide');
 
   await expect(page.getByTestId('ecran-principal')).toBeVisible();
   await expect(page.getByTestId('titre-salle')).toHaveText("La salle de l'éveil");

@@ -1,13 +1,18 @@
 // Règles de déplacement, de temps et de torche. Aucun texte affiché ici.
 import type { Donnees, Etat, Passage } from './types';
+import { lancerD100, type Hasard } from './hasard';
+import { resoudreJet } from './de';
 
-export function nouvellePartie(d: Donnees): Etat {
+export function nouvellePartie(d: Donnees, profil: string): Etat {
   return {
+    profil,
     salle: d.depart,
     tour: 0,
     torche: d.reglages.torche.departTours,
     visitees: [d.depart],
     dernierTrajet: 0,
+    dernierJet: null,
+    faites: [],
     fin: null,
   };
 }
@@ -102,7 +107,7 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
   if (etat.fin) return etat;
   const trajet = chemin(etat, cible, d);
   if (!trajet) return etat;
-  let e: Etat = { ...etat, dernierTrajet: 0 };
+  let e: Etat = { ...etat, dernierTrajet: 0, dernierJet: null };
   for (const salle of trajet.etapes) {
     const pas = voisins(e.salle, d).find((v) => v.salle === salle) as Voisin;
     for (let t = 0; t < pas.tours; t++) {
@@ -113,6 +118,39 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
     e.salle = salle;
     if (!e.visitees.includes(salle)) e.visitees = [...e.visitees, salle];
     if (d.salles.find((s) => s.id === salle)?.sortie) return { ...e, fin: 'sortir-ignorant' };
+  }
+  return e;
+}
+
+/** Actions d'enquête encore possibles dans la salle actuelle (chacune une seule fois par salle). */
+export function actionsPossibles(etat: Etat, d: Donnees): string[] {
+  const salle = d.salles.find((s) => s.id === etat.salle);
+  if (!salle || etat.fin) return [];
+  return salle.actions.filter((a) => !etat.faites.includes(`${etat.salle}:${a}`));
+}
+
+/** Valeur (en %) de la caractéristique du profil choisi. */
+export function valeurCaracteristique(etat: Etat, carac: string, d: Donnees): number {
+  return d.profils.find((p) => p.id === etat.profil)?.valeurs[carac] ?? 0;
+}
+
+/**
+ * Tente une action d'enquête : coûte un tour (la torche baisse), lance le d100 contre la
+ * caractéristique du profil. Échec grave : la torche faiblit en plus.
+ */
+export function agir(etat: Etat, actionId: string, d: Donnees, hasard: Hasard): Etat {
+  if (!actionsPossibles(etat, d).includes(actionId)) return etat;
+  const action = d.actions.find((a) => a.id === actionId);
+  if (!action) return etat;
+  let e: Etat = { ...etat, dernierTrajet: 0, faites: [...etat.faites, `${etat.salle}:${actionId}`] };
+  for (let t = 0; t < d.reglages.actions.tours; t++) e = passerUnTour(e, d);
+  const valeur = valeurCaracteristique(etat, action.caracteristique, d);
+  const de = lancerD100(hasard);
+  const resultat = resoudreJet(valeur, de, d.reglages);
+  e.dernierJet = { action: actionId, caracteristique: action.caracteristique, valeur, de, resultat };
+  if (resultat === 'grave' && !e.fin) {
+    const torche = Math.max(0, e.torche - d.reglages.de.echecGraveTorche);
+    e = { ...e, torche, fin: torche === 0 ? 'abandon' : e.fin };
   }
   return e;
 }

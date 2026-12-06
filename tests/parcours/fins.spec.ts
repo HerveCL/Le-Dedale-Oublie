@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { capturer, surveiller } from './surveillance';
-import { aller, verifierMiseEnPage } from './aides';
+import { aller, commencer, verifierMiseEnPage } from './aides';
 
 test('parcours vers la sortie : fin « Sortir ignorant »', async ({ page }) => {
   const surveillance = surveiller(page);
-  await page.goto('/?graine=1&rapide');
+  await commencer(page, '/?graine=1&rapide');
 
   await aller(page, 'hypostyle');
   await expect(page.getByTestId('titre-salle')).toHaveText('La salle hypostyle');
@@ -25,6 +25,9 @@ test('parcours vers la sortie : fin « Sortir ignorant »', async ({ page }) => 
   await capturer(page, '04-fin-sortir-ignorant');
 
   await page.getByTestId('rejouer').click();
+  await expect(page.getByTestId('choix-profil')).toBeVisible();
+  await page.getByTestId('choisir-chirurgien').click();
+  await page.getByTestId('descendre').click();
   await expect(page.getByTestId('titre-salle')).toHaveText("La salle de l'éveil");
   await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 0');
   surveillance.verifier();
@@ -32,7 +35,7 @@ test('parcours vers la sortie : fin « Sortir ignorant »', async ({ page }) => 
 
 test('la torche baisse puis s’éteint : fin « L’abandon »', async ({ page }) => {
   const surveillance = surveiller(page);
-  await page.goto('/?graine=2&rapide');
+  await commencer(page, '/?graine=2&rapide');
 
   // 12 allers-retours de 2 tours = 24 tours : il reste 6 tours de torche (20 %)
   for (let i = 0; i < 6; i++) {
