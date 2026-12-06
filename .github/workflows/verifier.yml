@@ -1,0 +1,57 @@
+# À chaque envoi et à chaque pull request : on vérifie tout le jeu (build, règles,
+# parties simulées, parcours dans le navigateur). Depuis main, si tout passe,
+# le jeu est mis en ligne sur GitHub Pages.
+name: Vérifier et mettre en ligne
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verifier
+      - name: Garder les captures d'écran
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures
+          path: tests/captures/
+          if-no-files-found: ignore
+      - name: Préparer la mise en ligne
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  mettre-en-ligne:
+    # Seulement depuis main, seulement si toutes les vérifications passent,
+    # et seulement quand le dépôt est public (GitHub Pages gratuit).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    needs: verifier
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

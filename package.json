@@ -1,0 +1,29 @@
+{
+  "name": "le-dedale-oublie",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "styles": "node scripts/tokens-vers-css.mjs",
+    "test": "vitest run",
+    "simulation": "tsx tests/simulation/simuler.ts",
+    "parcours": "playwright test",
+    "verifier": "npm run build && npm test && npm run simulation && npm run parcours"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/im-fell-english": "^5.3.1"
+  }
+}

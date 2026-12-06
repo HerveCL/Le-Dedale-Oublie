@@ -1,0 +1,6 @@
+{
+  "esprit": { "depart": 100, "maximum": 100 },
+  "torche": { "departTours": 30, "huileTours": 12 },
+  "seuilAlertePourcent": 20,
+  "motsAlerte": { "esprit": "presque brisé", "torche": "presque éteinte" }
+}

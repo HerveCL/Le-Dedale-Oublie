@@ -1,0 +1,41 @@
+/* Fichier généré par scripts/tokens-vers-css.mjs à partir de docs/tokens.json. Ne pas modifier à la main. */
+:root {
+  --nuit: #14110F;
+  --nuit-relief: #2A221B;
+  --nuit-filet: #5A4A38;
+  --parchemin: #E8DCC2;
+  --parchemin-doux: #B8AC94;
+  --papier: #EDE0C4;
+  --papier-clair: #F4EEDF;
+  --papier-filet: #C9B48C;
+  --encre: #3B2A1A;
+  --encre-douce: #5C4630;
+  --encre-gravure: #1E1B16;
+  --flamme: #E0A040;
+  --lapis: #1F3A6B;
+  --sable: #C99A4A;
+  --sang: #7A1E14;
+  --alerte: #D0574A;
+  --abime: #5B3A63;
+  --fumee: #6B6A63;
+  --marais: #4F5A3C;
+  --hallucination-jaune: #E8B92E;
+  --hallucination-bleu: #2E4F9E;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 36px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --radius-0: 0px;
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --halo-torche: 0 0 60px rgba(224,160,64,0.25);
+  --ombre-page: 0 10px 30px rgba(0,0,0,0.6);
+  --ombre-planche: 2px 3px 0 #C9B48C;
+  --police-titre: "IM Fell English", Georgia, serif;
+  --police-recit: "EB Garamond", Georgia, serif;
+  --police-legende: "Bodoni Moda", Didot, serif;
+  --encre-carnet: #4E2A12;
+}
