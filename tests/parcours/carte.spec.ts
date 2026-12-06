@@ -32,10 +32,16 @@ test('la carte voile les salles non visitées et emmène le lieutenant au clic',
   await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 8');
   await expect(page.getByTestId('dernier-trajet')).toContainText('4 tours de marche');
 
-  // La strate Italie (sous la faille)
+  // La strate Italie (sous la faille) : il faut d'abord trouver la cocarde
+  await aller(page, 'hypostyle');
+  await expect(page.getByTestId('aller-marais')).toHaveCount(0);
+  await aller(page, 'zodiaque');
+  await aller(page, 'offrandes');
+  while (await page.getByTestId('agir-fouiller').count()) await page.getByTestId('agir-fouiller').click();
+  await aller(page, 'zodiaque');
   await aller(page, 'hypostyle');
   await aller(page, 'marais');
-  await expect(page.getByTestId('lieu')).toHaveText('Sous la faille · tour 12');
+  await expect(page.getByTestId('lieu')).toHaveText(/^Sous la faille · tour \d+$/);
   // Les jauges ne bougent pas quand le nom du lieu change de longueur
   expect((await page.getByTestId('jauge-esprit').boundingBox())?.x).toBe(jaugeDepart?.x);
   await verifierMiseEnPage(page);

@@ -1,0 +1,102 @@
+{
+  "_note": "Indices notés dans le carnet. Textes des maquettes quand ils existent (date, cocarde, bouche, initiales, tambour) ; les autres sont un premier jet. Les indices V1 à V4 (énigmes) arrivent à l'étape 5. « faux » : indice de la folie, ne compte jamais, s'efface quand l'Esprit remonte.",
+  "indices": [
+    {
+      "id": "note-datee",
+      "titre": "La note datée",
+      "resume": "Une feuille de ma main, datée du 4 pluviôse an VII.",
+      "legende": "Pl. I, fig. 2 – Feuillet manuscrit, salle de l'éveil.",
+      "description": "Une feuille arrachée à ce carnet, trouvée près de la torche. Une seule date, soulignée deux fois : 4 pluviôse an VII.",
+      "note": "C'est ma main. Je ne me rappelle pas avoir écrit ces lignes."
+    },
+    {
+      "id": "fragment-autre",
+      "titre": "Fragment de l'autre",
+      "resume": "Salle hypostyle. Deux silhouettes, l'une effacée.",
+      "legende": "Pl. IV, fig. 2 – Deux figures, dont l'une effacée.",
+      "description": "Relief d'une colonne de la salle hypostyle : deux silhouettes côte à côte. L'une a été grattée, il n'en reste que le contour.",
+      "note": "L'autre. Celui qu'on a effacé. Pourquoi cela me serre-t-il le cœur ?"
+    },
+    {
+      "id": "initiales",
+      "titre": "Initiales L. M.",
+      "resume": "Gravées sur une colonne, à hauteur d'homme.",
+      "image": "img/planche-initiales.png",
+      "legende": "Pl. IV, fig. 5 – Base de colonne, salle hypostyle.",
+      "description": "Sur une colonne de la salle hypostyle, à hauteur d'homme, deux lettres grattées au couteau dans la pierre peinte.",
+      "note": "Une main française. Je connais cette façon de tracer le M."
+    },
+    {
+      "id": "fragment-bouche",
+      "titre": "Fragment de la bouche",
+      "resume": "Couloir des scribes. Un prêtre appelle.",
+      "image": "img/planche-bouche.png",
+      "legende": "Pl. IX, fig. 2 – Prêtre de profil, relief peint.",
+      "description": "Éclat de relief tombé dans le couloir des scribes. Un prêtre de profil ; autour de lui, les signes de l'appel.",
+      "note": "Il appelle quelqu'un. J'ai cru entendre mon nom."
+    },
+    {
+      "id": "almanach",
+      "titre": "La page d'almanach",
+      "resume": "Couloir des scribes. « Pluviôse : le Soleil entre dans le Verseau. »",
+      "image": "img/objet-almanach.png",
+      "legende": "Pl. III, fig. 4 – Almanach républicain, an VII.",
+      "description": "Une page d'almanach républicain, pliée en quatre : « Pluviôse : le Soleil entre dans le Verseau. Chaque mois a trois décades, chaque signe trois décans. »",
+      "note": "Un savant de l'expédition a dû la perdre ici. Ou moi."
+    },
+    {
+      "id": "fragment-oreille",
+      "titre": "Fragment de l'oreille",
+      "resume": "Crypte des offrandes. Un homme écoute, immobile.",
+      "legende": "Pl. XI, fig. 1 – Homme qui écoute, crypte des offrandes.",
+      "description": "Gravé sous une table d'offrandes : un homme debout, la main à l'oreille, qui ne bouge plus.",
+      "note": "Il écoute. Il est resté. Je ne veux pas rester."
+    },
+    {
+      "id": "cocarde",
+      "titre": "La cocarde",
+      "resume": "Trouvée dans la crypte des offrandes. Au revers, brodé : « À mon Lucien ».",
+      "image": "img/planche-cocarde.png",
+      "legende": "Pl. XII, fig. 1 – Cocarde tricolore, brodée au revers.",
+      "description": "Cocarde de laine aux trois couleurs, usée par la poussière. Trouvée dans la crypte des offrandes, sous un vase renversé. Au revers, brodé : « À mon Lucien ».",
+      "note": "Lucien. Ce nom-là, je le connais. Je ne veux pas savoir d'où."
+    },
+    {
+      "id": "plaque",
+      "titre": "La plaque de giberne",
+      "resume": "Dans la boue du marais. On ne lit plus que « …ADIER ».",
+      "image": "img/objet-plaque.png",
+      "legende": "Pl. XIV, fig. 2 – Plaque de giberne gravée.",
+      "description": "Plaque de cuivre arrachée à une giberne, tordue, à moitié rongée. Le nom gravé s'est effacé ; on ne lit plus que « …ADIER ».",
+      "note": "Une giberne de notre demi-brigade. J'ai porté la même."
+    },
+    {
+      "id": "tambour",
+      "titre": "Le rythme du tambour",
+      "resume": "Le tambour bat : coup, coup, roulement, coup.",
+      "image": "img/planche-tambour.png",
+      "legende": "Pl. XV – Caisse d'infanterie.",
+      "description": "Le tambour bat : coup, coup, roulement, coup. Le son vient d'en bas, puis de partout.",
+      "note": "Je connais ce rythme. C'est la charge."
+    },
+    {
+      "id": "tambour-faux",
+      "faux": true,
+      "titre": "Le rythme du tambour",
+      "resume": "Le tambour bat : coup, roulement, coup, coup.",
+      "marge": "Ai-je vraiment entendu cela ?",
+      "image": "img/planche-tambour.png",
+      "legende": "Pl. ? – Caisse d'infanterie.",
+      "description": "Le tambour bat : coup, roulement, coup, coup. Le son vient d'en bas, puis de partout.",
+      "note": "Ai-je vraiment entendu cela ?"
+    },
+    {
+      "id": "lettre-lucien",
+      "titre": "La lettre jamais envoyée",
+      "resume": "Dans la tente. Une lettre pliée, adressée à une mère.",
+      "legende": "Pl. XVI – Lettre pliée, tente du campement.",
+      "description": "Une lettre de ma main, jamais cachetée, adressée à la mère d'un camarade : « Il battait encore la charge, deux coups, le roulement, un coup… »",
+      "note": "Je ne l'ai jamais envoyée. Je n'ai jamais su quoi lui dire."
+    }
+  ]
+}

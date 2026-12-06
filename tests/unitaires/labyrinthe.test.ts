@@ -4,6 +4,8 @@ import { allerVers, chemin, ecrire, nouvellePartie, passerUnTour, sallesConnues,
 import type { Donnees } from '../../src/moteur/types';
 
 const d = donneesDuJeu;
+const sansCocarde = nouvellePartie(d, 'antiquaire');
+const avecCocarde = { ...sansCocarde, inventaire: ['cocarde'] };
 const fermes: Donnees = { ...d, reglages: { ...d.reglages, provisoire: { passagesFermesOuverts: false } } };
 
 describe('début de partie', () => {
@@ -19,17 +21,21 @@ describe('plan du labyrinthe (bible)', () => {
     expect(d.passages).toHaveLength(10);
   });
   it("depuis l'hypostyle : éveil 2, zodiaque 1, Hathor 2, marais 2", () => {
-    const v = Object.fromEntries(voisins('hypostyle', d).map((x) => [x.salle, x.tours]));
+    const v = Object.fromEntries(voisins('hypostyle', d, avecCocarde).map((x) => [x.salle, x.tours]));
     expect(v).toEqual({ eveil: 2, zodiaque: 1, hathor: 2, marais: 2 });
   });
   it('les scribes ne se rejoignent que par le zodiaque', () => {
-    expect(voisins('scribes', d).map((x) => x.salle)).toEqual(['zodiaque']);
+    expect(voisins('scribes', d, avecCocarde).map((x) => x.salle)).toEqual(['zodiaque']);
   });
   it("les passages fermés (bronze, faille, pont, sorties) restent fermés quand l'option provisoire est coupée", () => {
-    expect(voisins('hypostyle', fermes).map((x) => x.salle).sort()).toEqual(['eveil', 'hathor', 'zodiaque']);
-    expect(voisins('hathor', fermes).map((x) => x.salle)).toEqual(['hypostyle']);
-    expect(voisins('zodiaque', fermes).map((x) => x.salle).sort()).toEqual(['hypostyle', 'scribes']);
-    expect(voisins('tente', fermes).map((x) => x.salle)).toEqual(['marais']);
+    expect(voisins('hypostyle', fermes, sansCocarde).map((x) => x.salle).sort()).toEqual(['eveil', 'hathor', 'zodiaque']);
+    expect(voisins('hathor', fermes, avecCocarde).map((x) => x.salle)).toEqual(['hypostyle']);
+    expect(voisins('zodiaque', fermes, avecCocarde).map((x) => x.salle).sort()).toEqual(['hypostyle', 'scribes']);
+    expect(voisins('tente', fermes, avecCocarde).map((x) => x.salle)).toEqual(['marais']);
+  });
+  it('la faille vers le marais ne s\'ouvre que si le lieutenant porte la cocarde', () => {
+    expect(voisins('hypostyle', d, sansCocarde).map((x) => x.salle)).not.toContain('marais');
+    expect(voisins('hypostyle', d, avecCocarde).map((x) => x.salle)).toContain('marais');
   });
 });
 

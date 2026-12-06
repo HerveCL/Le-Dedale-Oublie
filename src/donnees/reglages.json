@@ -16,7 +16,8 @@
   "torche": {
     "departTours": 30,
     "huileTours": 12,
-    "parTour": 1
+    "parTour": 1,
+    "maximum": 30
   },
   "seuilAlertePourcent": 20,
   "motsAlerte": {
@@ -28,7 +29,7 @@
     "sortieVerite": 51
   },
   "provisoire": {
-    "_note": "Étape 1 : les énigmes, la clé et la cocarde n'existent pas encore, donc tous les passages fermés sont ouverts. Repasser à false à l'étape 4-5.",
+    "_note": "Les énigmes et la clé de bronze arrivent à l'étape 5 : en attendant, les passages qu'elles ferment sont ouverts. La faille (cocarde) est déjà réelle depuis l'étape 4.",
     "passagesFermesOuverts": true
   },
   "de": {
@@ -45,11 +46,28 @@
     "palier": 4,
     "ecrire": 10,
     "seuilHallucinations": 12,
-    "_note": "Caché. +1 par tour sans trace humaine. Chaque tour, l'Esprit perd isolement ÷ palier (arrondi en dessous). Écrire dans le carnet retire 10. Hallucinations à partir de 12."
+    "_note": "Caché. +1 par tour sans trace humaine. Chaque tour, l'Esprit perd isolement ÷ palier (arrondi en dessous). Écrire dans le carnet retire 10. Hallucinations à partir de 12. Une trace humaine trouvée retire 15.",
+    "trace": 15
   },
   "folie": {
     "troubleSous": 60,
     "delirantSous": 30,
     "_note": "Esprit ≥ 60 : lucide ; 30 à 59 : troublé ; sous 30 : délirant."
+  },
+  "inventaire": {
+    "places": 6
+  },
+  "objets": {
+    "toursUtiliser": 1,
+    "_note": "Utiliser un objet coûte un tour ; le prendre ou le laisser est gratuit."
+  },
+  "reconfort": {
+    "esprit": 15,
+    "bonusChirurgien": 10,
+    "_note": "Chaque objet réconfortant apaise une seule fois (il reste ensuite comme souvenir). Atout caché du Chirurgien : +10."
+  },
+  "indices": {
+    "fauxSous": 60,
+    "_note": "Sous cet Esprit, le tambour donne le faux rythme. Les faux indices s'effacent dès que l'Esprit remonte au-dessus."
   }
 }

@@ -82,7 +82,7 @@ Il n'y a que deux jauges visibles, Esprit et Torche, plus un Isolement caché : 
 
 | Jauge | Ce qu'elle représente | Ce qui la fait baisser | Ce qui la fait remonter | À zéro |
 | --- | --- | --- | --- | --- |
-| Esprit | Sa santé mentale, seule jauge « de vie » | L'impossible, le noir, les créatures, l'occulte, l'Isolement élevé | Objets réconfortants (lettre de sa mère, tabac, prière, air de chanson) | Fin « Folie » |
+| Esprit | Sa santé mentale, seule jauge « de vie » | L'impossible, le noir, les créatures, l'occulte, l'Isolement élevé | Objets réconfortants (lettre de sa mère, blague à tabac et pipe, chapelet, feuille de chanson) | Fin « Folie » |
 | Torche | La lumière et, symboliquement, l'espoir | Chaque tour ; certains échecs graves | Huile de torche | Fin « L'abandon » |
 | Isolement (caché) | Le poids de la solitude | Chaque tour sans trace humaine | Traces humaines ; écrire dans le carnet | Pas de fin propre : accélère la perte d'esprit |
 
@@ -112,8 +112,8 @@ Les créatures sont ses peurs et ses camarades abandonnés : chaque rencontre co
 
 Le carnet du lieutenant est le cœur du jeu : il rassemble ce qu'on trouve et reconstitue peu à peu la vérité.
 
-- **Objets** : clés, huile de torche, objets réconfortants, un objet rituel. L'inventaire est limité et oblige à faire des choix.
-- **Traces humaines** : lettres du front, lettres de proches, cocarde d'un camarade, plaque d'identité, journal d'un ancien prisonnier, initiales gravées. Elles apaisent l'Isolement et servent d'indices.
+- **Objets** : clés, huile de torche, objets réconfortants, un objet rituel. L'inventaire est limité et oblige à faire des choix. Objets réconfortants du MVP (décidé le 6 déc.) : lettre de sa mère, blague à tabac et pipe, chapelet, feuille de chanson.
+- **Traces humaines** : lettres du front, lettres de proches, cocarde d'un camarade, plaque de giberne gravée (les plaques d'identité n'existaient pas en 1799), journal d'un ancien prisonnier, initiales gravées. Elles apaisent l'Isolement et servent d'indices.
 - **Indices** : notés automatiquement dans le carnet. Recoupés, ils révèlent la vérité et décident de la fin (sortie ignorante ou avec la vérité). Aucune marque ne distingue les indices clés : c'est au joueur de les recouper, de tête. La rubrique Indices liste les indices à gauche et montre à droite le détail de celui qu'on choisit (planche, description, note du lieutenant). Pas de page de recoupements automatiques dans le MVP ; relier soi-même deux indices reste une idée pour la v2. Les faux indices de la folie ne comptent jamais et s'effacent quand l'Esprit remonte.
 - **Notes du lieutenant** : écrites à la main, datées au calendrier républicain, elles racontent son état (« Les têtes d'Hathor me regardent… ») et se dérèglent avec la folie (mots barrés, écriture de travers).
 - **Rubriques du carnet** : Récit, Carte, Indices, Inventaire, Profil, accessibles par des marque-pages.

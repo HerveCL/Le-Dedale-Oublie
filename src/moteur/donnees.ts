@@ -4,6 +4,8 @@ import finsJson from '../donnees/fins.json';
 import reglagesJson from '../donnees/reglages.json';
 import profilsJson from '../donnees/profils.json';
 import actionsJson from '../donnees/actions.json';
+import objetsJson from '../donnees/objets.json';
+import indicesJson from '../donnees/indices.json';
 import type { Donnees } from './types';
 
 /** Toutes les données du jeu, telles qu'écrites dans src/donnees/. */
@@ -15,6 +17,8 @@ export const donneesDuJeu: Donnees = {
   caracteristiques: profilsJson.caracteristiques,
   profils: profilsJson.profils as Donnees['profils'],
   actions: actionsJson.actions as Donnees['actions'],
+  objets: objetsJson.objets as Donnees['objets'],
+  indices: indicesJson.indices as Donnees['indices'],
   textes: {
     ecrire: actionsJson.ecrire,
     regle: actionsJson.regle,

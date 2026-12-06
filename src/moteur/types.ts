@@ -13,7 +13,47 @@ export interface Salle {
   recit: string;
   actions: string[];
   sortie?: boolean;
+  trouvailles: Trouvaille[];
   carte: { zone: number[]; etiquette: number[] };
+}
+
+/** Ce qu'on peut trouver dans une salle, en réussissant une action (ou en arrivant). */
+export interface Trouvaille {
+  id: string;
+  action: string; // examiner, fouiller, dechiffrer… ou « arrivee »
+  objets?: string[];
+  indices?: string[];
+  fauxIndice?: string; // noté à la place de l'indice quand l'Esprit est bas
+  apaise?: boolean; // trace humaine : l'Isolement baisse
+  profil?: string; // réservé à un profil (atout caché)
+  texte: string;
+}
+
+export type CategorieObjet = 'huile' | 'reconfort' | 'cle' | 'rituel' | 'trace';
+
+export interface Objet {
+  id: string;
+  nom: string;
+  categorie: CategorieObjet;
+  etiquette: string;
+  image?: string;
+  garde?: boolean; // ne peut pas être laissé
+  description: string;
+  note: string;
+  utiliser?: string;
+  texteUtilise?: string;
+}
+
+export interface Indice {
+  id: string;
+  titre: string;
+  resume: string;
+  image?: string;
+  legende: string;
+  description: string;
+  note: string;
+  faux?: boolean;
+  marge?: string;
 }
 
 export interface Passage {
@@ -43,9 +83,13 @@ export interface Reglages {
     echecGrave: number;
     dechiffrer: Record<Resultat, number>;
   };
-  isolement: { parTour: number; palier: number; ecrire: number; seuilHallucinations: number };
+  isolement: { parTour: number; palier: number; ecrire: number; trace: number; seuilHallucinations: number };
   folie: { troubleSous: number; delirantSous: number };
-  torche: { departTours: number; huileTours: number; parTour: number };
+  torche: { departTours: number; maximum: number; huileTours: number; parTour: number };
+  inventaire: { places: number };
+  objets: { toursUtiliser: number };
+  reconfort: { esprit: number; bonusChirurgien: number };
+  indices: { fauxSous: number };
   seuilAlertePourcent: number;
   motsAlerte: { esprit: string; torche: string };
   dureesReperes: { sortieIgnorant: number; sortieVerite: number };
@@ -98,6 +142,8 @@ export interface Donnees {
   caracteristiques: Caracteristique[];
   profils: Profil[];
   actions: Action[];
+  objets: Objet[];
+  indices: Indice[];
   textes: TextesDuJeu;
   reglages: Reglages;
 }
@@ -126,4 +172,12 @@ export interface Etat {
   aEcrit: boolean; // la dernière action était « écrire dans le carnet »
   faites: string[]; // actions déjà tentées, sous la forme « salle:action »
   fin: IdFin | null;
+  inventaire: string[]; // objets portés (l'huile peut y être plusieurs fois)
+  sol: Record<string, string[]>; // objets laissés (ou pas pris faute de place), par salle
+  indices: string[]; // indices notés dans le carnet, dans l'ordre
+  trouvees: string[]; // trouvailles déjà faites
+  utilises: string[]; // objets réconfortants déjà utilisés (ils restent comme souvenirs)
+  nouvelles: string[]; // trouvailles de la dernière action (pour le récit)
+  restesAuSol: string[]; // objets trouvés à la dernière action mais laissés faute de place
+  objetUtilise: string | null; // objet utilisé à la dernière action
 }
