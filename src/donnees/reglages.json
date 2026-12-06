@@ -1,6 +1,11 @@
 {
   "esprit": { "depart": 100, "maximum": 100 },
-  "torche": { "departTours": 30, "huileTours": 12 },
+  "torche": { "departTours": 30, "huileTours": 12, "parTour": 1 },
   "seuilAlertePourcent": 20,
-  "motsAlerte": { "esprit": "presque brisé", "torche": "presque éteinte" }
+  "motsAlerte": { "esprit": "presque brisé", "torche": "presque éteinte" },
+  "dureesReperes": { "sortieIgnorant": 30, "sortieVerite": 51 },
+  "provisoire": {
+    "_note": "Étape 1 : les énigmes, la clé et la cocarde n'existent pas encore, donc tous les passages fermés sont ouverts. Repasser à false à l'étape 4-5.",
+    "passagesFermesOuverts": true
+  }
 }

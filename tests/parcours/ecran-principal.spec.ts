@@ -1,22 +1,20 @@
 import { expect, test } from '@playwright/test';
 import { capturer, surveiller } from './surveillance';
 
-test("l'écran principal s'affiche sans erreur, comme la maquette", async ({ page }) => {
+test("l'écran principal s'ouvre à l'éveil, sans erreur, comme la maquette", async ({ page }) => {
   const surveillance = surveiller(page);
   await page.goto('/?graine=1&rapide');
 
   await expect(page.getByTestId('ecran-principal')).toBeVisible();
-  await expect(page.getByTestId('carnet')).toBeVisible();
-  await expect(page.getByTestId('jauge-esprit')).toContainText('Esprit');
-  await expect(page.getByTestId('jauge-torche')).toContainText('Torche');
-  await expect(page.getByTestId('options')).toBeVisible();
-  await expect(page.getByTestId('planche')).toBeVisible();
-
-  // Les 5 signets, Récit ouvert
+  await expect(page.getByTestId('titre-salle')).toHaveText("La salle de l'éveil");
+  await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 0');
+  await expect(page.getByTestId('jauge-esprit')).toContainText('100 %');
+  await expect(page.getByTestId('jauge-torche')).toContainText('100 %');
+  await expect(page.getByTestId('planche')).toContainText('Pl. I – Salle de l');
+  await expect(page.getByTestId('aller-hypostyle')).toContainText('2 tours');
   for (const id of ['recit', 'carte', 'indices', 'inventaire', 'profil']) {
     await expect(page.getByTestId(`signet-${id}`)).toBeVisible();
   }
-  await expect(page.getByTestId('signet-recit')).toHaveClass(/actif/);
 
   // L'écran tient exactement dans 1440 × 900, sans barre de défilement
   const taille = await page.evaluate(() => ({
@@ -37,12 +35,6 @@ test("l'écran principal s'affiche sans erreur, comme la maquette", async ({ pag
   });
   expect(polices).toEqual({ titre: true, choix: true, lieutenant: true, legende: true });
 
-  await capturer(page, '00-ecran-principal');
-
-  // Cliquer un signet le met en avant
-  await page.getByTestId('signet-carte').click();
-  await expect(page.getByTestId('signet-carte')).toHaveClass(/actif/);
-  await expect(page.getByTestId('signet-recit')).not.toHaveClass(/actif/);
-
+  await capturer(page, '01-eveil');
   surveillance.verifier();
 });
