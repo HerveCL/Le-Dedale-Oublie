@@ -1,5 +1,6 @@
 import type { Donnees, Etat } from '../moteur/types';
 import { creerPlanche } from './planche';
+import { etatFolie } from '../moteur/labyrinthe';
 import { el } from './outils';
 
 /** Rubrique Profil : le métier et les six caractéristiques (jamais l'atout). */
@@ -25,7 +26,7 @@ export function creerPageProfil(etat: Etat, d: Donnees): HTMLElement {
     el('section', { class: 'page page-droite page-profil' }, [
       el('p', { class: 'rubrique' }, ['Carnet · profil']),
       el('h1', { class: 'titre-page', 'data-test': 'nom-profil' }, [p.nom]),
-      el('p', { class: 'ecriture petite' }, [[p.sousTitre, 'je suis encore lucide'].filter(Boolean).join(' · ')]),
+      el('p', { class: 'ecriture petite', 'data-test': 'etat-profil' }, [[p.sousTitre, d.textes.etatsProfil[etatFolie(etat, d)]].filter(Boolean).join(' · ')]),
       el('div', { class: 'caracs' }, lignes),
       el('p', { class: 'ecriture petite' }, ['✶ ce que je fais bien · ▾ ce que je fais mal']),
     ]),

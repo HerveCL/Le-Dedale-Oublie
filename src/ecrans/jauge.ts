@@ -11,7 +11,8 @@ export function creerJauge(options: {
   largeur: number;
 }): HTMLElement {
   const etat = etatJauge(options.valeur, options.maximum, options.seuilPourcent);
-  const texte = etat.alerte ? options.motAlerte : `${etat.pourcent} %`;
+  // Pas de chiffre (décision d'Hervé) : seulement le mot d'alerte sous 20 %.
+  const texte = etat.alerte ? options.motAlerte : '';
   return el(
     'div',
     {

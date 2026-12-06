@@ -1,5 +1,5 @@
 import type { Donnees, Etat } from '../moteur/types';
-import { actionsPossibles, valeurCaracteristique, voisins } from '../moteur/labyrinthe';
+import { actionsPossibles, etatFolie, hallucine, peutEcrire, torcheBasse, valeurCaracteristique, voisins } from '../moteur/labyrinthe';
 import { creerPageProfil } from './profil';
 import { creerJauge } from './jauge';
 import { creerPlanche } from './planche';
@@ -21,6 +21,7 @@ const CHIFFRES_ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'
 export interface Actions {
   allerVers: (salle: string) => void;
   agir: (action: string) => void;
+  ecrire: () => void;
   ouvrirRubrique: (rubrique: Rubrique) => void;
 }
 
@@ -96,7 +97,7 @@ function barreDuHaut(etat: Etat, d: Donnees): HTMLElement {
     ]),
     el('div', { class: 'jauges', role: 'group', 'aria-label': 'État du lieutenant' }, [
       creerJauge({
-        nom: 'Esprit', test: 'jauge-esprit', valeur: r.esprit.depart, maximum: r.esprit.maximum,
+        nom: 'Esprit', test: 'jauge-esprit', valeur: etat.esprit, maximum: r.esprit.maximum,
         seuilPourcent: r.seuilAlertePourcent, motAlerte: r.motsAlerte.esprit, largeur: 150,
       }),
       creerJauge({
@@ -119,11 +120,22 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
     const texte = d.actions.find((a) => a.id === jet.action)?.textes[jet.resultat];
     if (texte) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-jet' }, [texte]));
   }
+  if (etat.aEcrit) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-ecrit' }, [d.textes.ecrire.texte]));
+  if (hallucine(etat, d) && !etat.aEcrit) {
+    const h = d.textes.hallucinations[etat.tour % d.textes.hallucinations.length];
+    gauche.append(el('p', { class: 'ecriture note-hallucination', 'data-test': 'hallucination' }, [h]));
+  }
   const choixActions = choixDAction(etat, d, actions);
+  if (peutEcrire(etat)) {
+    choixActions.push(
+      boutonChoix(choixActions.length, d.textes.ecrire.libelle, tours(d.reglages.actions.tours), 'ecrire', actions.ecrire),
+    );
+  }
   const droite = el('section', { class: 'page page-droite', 'data-test': 'page-droite' }, [
     el('p', { class: 'ecriture petite' }, [salle.lieu]),
     el('h1', { class: 'titre-page', 'data-test': 'titre-salle' }, [salle.titre]),
     el('p', { class: 'ecriture', 'data-test': 'recit' }, [salle.recit]),
+    ...(etat.tour === 0 ? [el('p', { class: 'indication regle', 'data-test': 'regle' }, [d.textes.regle])] : []),
     el('div', { class: 'liste-choix' }, [...choixActions, ...choixDePassage(etat, d, actions, choixActions.length)]),
   ]);
   const blocJet = blocDernierJet(etat, d, animer);
@@ -163,6 +175,8 @@ export function afficherEcranPrincipal(
     : rubrique === 'carte' ? creerCarte(etat, d, actions)
     : rubrique === 'profil' ? creerPageProfil(etat, d)
     : pageVide(rubrique);
+  // La lumière de la torche et l'état de folie se voient sur le carnet.
+  contenu.style.setProperty('--lumiere', String(Math.max(0, Math.min(1, etat.torche / d.reglages.torche.departTours))));
 
   const signets = el('nav', { class: 'signets', 'aria-label': 'Sections du carnet' });
   for (const r of RUBRIQUES) {
@@ -175,7 +189,11 @@ export function afficherEcranPrincipal(
   }
 
   racine.replaceChildren(
-    el('main', { class: 'ecran', 'data-test': 'ecran-principal' }, [
+    el('main', {
+      class: `ecran folie-${etatFolie(etat, d)}${torcheBasse(etat, d) ? ' torche-basse' : ''}`,
+      'data-test': 'ecran-principal',
+      'data-folie': etatFolie(etat, d),
+    }, [
       barreDuHaut(etat, d),
       el('div', { class: 'carnet-zone' }, [contenu, signets]),
     ]),

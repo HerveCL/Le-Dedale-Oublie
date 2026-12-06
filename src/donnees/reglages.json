@@ -1,7 +1,17 @@
 {
   "esprit": {
     "depart": 100,
-    "maximum": 100
+    "maximum": 100,
+    "impossible": 5,
+    "noirParTour": 1,
+    "echecGrave": 5,
+    "dechiffrer": {
+      "critique": 0,
+      "reussite": 2,
+      "echec": 4,
+      "grave": 8
+    },
+    "_note": "Pertes d'Esprit : l'impossible (première entrée sous la faille), le noir (chaque tour avec la torche presque éteinte), l'occulte (déchiffrer), les échecs graves, l'Isolement (voir isolement). À équilibrer."
   },
   "torche": {
     "departTours": 30,
@@ -29,5 +39,17 @@
   },
   "actions": {
     "tours": 1
+  },
+  "isolement": {
+    "parTour": 1,
+    "palier": 4,
+    "ecrire": 10,
+    "seuilHallucinations": 12,
+    "_note": "Caché. +1 par tour sans trace humaine. Chaque tour, l'Esprit perd isolement ÷ palier (arrondi en dessous). Écrire dans le carnet retire 10. Hallucinations à partir de 12."
+  },
+  "folie": {
+    "troubleSous": 60,
+    "delirantSous": 30,
+    "_note": "Esprit ≥ 60 : lucide ; 30 à 59 : troublé ; sous 30 : délirant."
   }
 }

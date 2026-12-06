@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { donneesDuJeu } from '../../src/moteur/donnees';
-import { allerVers, chemin, nouvellePartie, passerUnTour, sallesConnues, voisins } from '../../src/moteur/labyrinthe';
+import { allerVers, chemin, ecrire, nouvellePartie, passerUnTour, sallesConnues, voisins } from '../../src/moteur/labyrinthe';
 import type { Donnees } from '../../src/moteur/types';
 
 const d = donneesDuJeu;
@@ -88,15 +88,18 @@ describe('torche et fin « L’abandon »', () => {
     expect(apres).toBe(e);
     expect(passerUnTour(e, d).torche).toBe(0);
   });
-  it('allers-retours éveil – hypostyle : la torche s’éteint au tour 30', () => {
-    let e = nouvellePartie(d, 'antiquaire');
-    let cible = 'hypostyle';
-    while (!e.fin) {
-      e = allerVers(e, cible, d);
-      cible = cible === 'hypostyle' ? 'eveil' : 'hypostyle';
+  it('en écrivant dans le carnet à chaque salle, la torche s’éteint au tour 30 : « L’abandon »', () => {
+    let e = ecrire(nouvellePartie(d, 'chirurgien'), d);
+    const route = ['hypostyle', 'zodiaque', 'scribes', 'zodiaque', 'offrandes', 'zodiaque', 'hypostyle', 'hathor',
+      'hypostyle', 'eveil', 'hypostyle', 'eveil', 'hypostyle', 'eveil', 'hypostyle'];
+    for (const s of route) {
+      if (e.fin) break;
+      e = allerVers(e, s, d);
+      if (!e.fin) e = ecrire(e, d);
     }
     expect(e.fin).toBe('abandon');
     expect(e.tour).toBe(30);
+    expect(e.esprit).toBeGreaterThan(0);
   });
 });
 

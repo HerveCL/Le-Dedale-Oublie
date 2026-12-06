@@ -35,8 +35,11 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 
 /* Carnet */
 .carnet-zone { flex: 1; display: flex; min-height: 0; }
-.carnet { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: var(--papier); color: var(--encre); box-shadow: var(--halo-torche), var(--ombre-page); }
+.carnet { --lumiere: 1; position: relative; flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--papier); color: var(--encre);
+  /* Le halo de la torche rétrécit avec la flamme */
+  box-shadow: 0 0 calc(12px + 48px * var(--lumiere)) rgba(224, 160, 64, calc(0.06 + 0.19 * var(--lumiere))), var(--ombre-page); }
+.carnet::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
 .page { padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
 .page-gauche { border-right: 1px solid var(--papier-filet); gap: 18px; }
 .ecriture { margin: 0; font-style: italic; font-size: 20px; line-height: 1.4; color: var(--encre-carnet); }
@@ -145,3 +148,24 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 .carac-barre { height: 8px; border: 1px solid var(--encre); }
 .carac-remplissage { height: 100%; background: var(--encre); }
 .carac-valeur { text-align: right; }
+
+/* Règle d'ouverture et hallucinations */
+.regle { font-size: 17px; border-left: 2px solid var(--papier-filet); padding-left: 12px; }
+.note-hallucination { margin-top: 4px; }
+
+/* Torche basse : le noir gagne les bords du carnet */
+.torche-basse .carnet::after { box-shadow: inset 0 0 90px rgba(20, 17, 15, 0.55); }
+
+/* Folie, état 2 « troublé » : le noir mange les bords, l'écriture se resserre */
+.folie-trouble .carnet::after { box-shadow: inset 0 0 70px rgba(20, 17, 15, 0.45); }
+.folie-trouble .torche-basse .carnet::after, .folie-trouble.torche-basse .carnet::after { box-shadow: inset 0 0 110px rgba(20, 17, 15, 0.65); }
+.folie-trouble .ecriture { letter-spacing: -0.01em; }
+
+/* Folie, état 3 « délirant » : l'encre bave, teinte violette (abîme) */
+.folie-delirant .carnet::after { background: rgba(91, 58, 99, 0.14); box-shadow: inset 0 0 120px rgba(46, 30, 51, 0.7); }
+.folie-delirant .ecriture { letter-spacing: -0.02em; text-shadow: 0 0 1.5px rgba(78, 42, 18, 0.75), 1px 0 2px rgba(91, 58, 99, 0.35); }
+.folie-delirant .note-hallucination { color: var(--abime); }
+
+/* Fin « Folie » */
+.fin-abime { background: radial-gradient(ellipse at 50% 50%, var(--abime) 0%, #2E1E33 45%, var(--nuit) 90%); color: var(--parchemin); }
+.fin-ecriture.hallucination { color: var(--hallucination-jaune); }

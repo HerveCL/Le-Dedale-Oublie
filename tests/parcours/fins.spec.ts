@@ -35,20 +35,24 @@ test('parcours vers la sortie : fin « Sortir ignorant »', async ({ page }) => 
 
 test('la torche baisse puis s’éteint : fin « L’abandon »', async ({ page }) => {
   const surveillance = surveiller(page);
-  await commencer(page, '/?graine=2&rapide');
+  await commencer(page, '/?graine=2&rapide', 'chirurgien');
 
-  // 12 allers-retours de 2 tours = 24 tours : il reste 6 tours de torche (20 %)
-  for (let i = 0; i < 6; i++) {
-    await aller(page, 'hypostyle');
-    await aller(page, 'eveil');
+  // En écrivant dans le carnet à chaque salle, l'Esprit tient : c'est la torche qui lâche.
+  await page.getByTestId('ecrire').click();
+  await expect(page.getByTestId('texte-ecrit')).toBeVisible();
+  const route = ['hypostyle', 'zodiaque', 'scribes', 'zodiaque', 'offrandes', 'zodiaque', 'hypostyle', 'hathor',
+    'hypostyle', 'eveil', 'hypostyle', 'eveil'];
+  for (const salle of route) {
+    await aller(page, salle);
+    if (await page.getByTestId('ecrire').count()) await page.getByTestId('ecrire').click();
   }
   await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 24');
-  await expect(page.getByTestId('jauge-torche')).toContainText('20 %');
   await expect(page.getByTestId('jauge-torche')).not.toHaveClass(/alerte/);
 
-  await aller(page, 'hypostyle'); // tour 26 : 4 tours restants, 13 %
+  await aller(page, 'hypostyle'); // tour 26 : 4 tours de torche (13 %)
   await expect(page.getByTestId('jauge-torche')).toHaveClass(/alerte/);
   await expect(page.getByTestId('jauge-torche')).toContainText('presque éteinte');
+  await expect(page.getByTestId('ecran-principal')).toHaveClass(/torche-basse/);
   await capturer(page, '05-torche-presque-eteinte');
 
   await aller(page, 'eveil'); // tour 28
@@ -57,5 +61,33 @@ test('la torche baisse puis s’éteint : fin « L’abandon »', async ({ page 
   await expect(page.getByTestId('titre-fin')).toHaveText("La torche s'est éteinte");
   await verifierMiseEnPage(page);
   await capturer(page, '06-fin-abandon');
+  surveillance.verifier();
+});
+
+test('sans jamais écrire, la folie gagne : troublé, délirant, puis fin « Folie »', async ({ page }) => {
+  const surveillance = surveiller(page);
+  await commencer(page, '/?graine=5&rapide', 'antiquaire');
+  const ecran = page.getByTestId('ecran-principal');
+  let cible = 'hypostyle';
+  const vus = new Set<string>();
+  for (let i = 0; i < 20; i++) {
+    if (await page.getByTestId('fin-folie').count()) break;
+    const etat = await ecran.getAttribute('data-folie');
+    if (etat && !vus.has(etat)) {
+      vus.add(etat);
+      if (etat !== 'lucide') {
+        await verifierMiseEnPage(page);
+        await capturer(page, `15-folie-${etat}`);
+      }
+    }
+    if (await page.getByTestId('hallucination').count()) vus.add('hallucination');
+    await aller(page, cible);
+    cible = cible === 'hypostyle' ? 'eveil' : 'hypostyle';
+  }
+  expect([...vus].sort()).toEqual(['delirant', 'hallucination', 'lucide', 'trouble']);
+  await expect(page.getByTestId('fin-folie')).toBeVisible();
+  await expect(page.getByTestId('titre-fin')).toHaveText("Le dédale l'a gardé");
+  await verifierMiseEnPage(page);
+  await capturer(page, '16-fin-folie');
   surveillance.verifier();
 });
