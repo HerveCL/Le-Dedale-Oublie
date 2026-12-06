@@ -1,0 +1,48 @@
+{
+  "_note": "Valeurs provisoires, à équilibrer en test (bible). Seules celles de l'Antiquaire viennent de la maquette ; les autres suivent ses forts et faibles. Notes du lieutenant : premier jet sauf l'Antiquaire. Les atouts ne s'affichent jamais.",
+  "caracteristiques": [
+    { "id": "force", "nom": "Force" },
+    { "id": "sang-froid", "nom": "Sang-froid" },
+    { "id": "habilete", "nom": "Habileté" },
+    { "id": "discretion", "nom": "Discrétion" },
+    { "id": "intelligence", "nom": "Intelligence" },
+    { "id": "occultisme", "nom": "Occultisme" }
+  ],
+  "profils": [
+    {
+      "id": "antiquaire", "nom": "Antiquaire", "sousTitre": "L'archéologue de l'époque",
+      "forts": ["occultisme", "force"], "faibles": ["discretion"], "atout": "dechiffrer-inscriptions",
+      "valeurs": { "occultisme": 65, "force": 60, "intelligence": 50, "sang-froid": 45, "habilete": 40, "discretion": 30 },
+      "image": "img/metier-antiquaire.jpg", "planche": "Pl. III – Antiquaire",
+      "note": "Avant la guerre, je classais des tessons et des médailles. Je savais encore lire les choses mortes sans trembler."
+    },
+    {
+      "id": "agent", "nom": "Agent de police", "sousTitre": "",
+      "forts": ["intelligence", "discretion"], "faibles": ["occultisme"], "atout": "reperer-indices",
+      "valeurs": { "intelligence": 65, "discretion": 60, "sang-froid": 50, "habilete": 45, "force": 40, "occultisme": 30 },
+      "image": "img/metier-agent.jpg", "planche": "Pl. IV – Agent de police",
+      "note": "Avant la guerre, je suivais des voleurs dans les ruelles. Je remarquais tout, même ce qu'on voulait me cacher."
+    },
+    {
+      "id": "chirurgien", "nom": "Chirurgien", "sousTitre": "",
+      "forts": ["sang-froid"], "faibles": ["force"], "atout": "reconfort-renforce",
+      "valeurs": { "sang-froid": 70, "habilete": 55, "intelligence": 50, "discretion": 45, "occultisme": 40, "force": 30 },
+      "image": "img/metier-chirurgien.jpg", "planche": "Pl. V – Chirurgien",
+      "note": "Avant la guerre, je recousais les blessés sans détourner les yeux. Mes mains ne tremblaient pas encore."
+    },
+    {
+      "id": "serrurier", "nom": "Serrurier", "sousTitre": "",
+      "forts": ["habilete", "discretion"], "faibles": ["intelligence"], "atout": "crocheter-portes",
+      "valeurs": { "habilete": 65, "discretion": 60, "force": 50, "sang-froid": 45, "occultisme": 40, "intelligence": 30 },
+      "image": "img/metier-serrurier.jpg", "planche": "Pl. VI – Serrurier",
+      "note": "Avant la guerre, aucune serrure ne me résistait. J'écoutais le métal comme on écoute un cœur."
+    },
+    {
+      "id": "copiste", "nom": "Copiste", "sousTitre": "D'une bibliothèque",
+      "forts": ["occultisme"], "faibles": ["force", "sang-froid"], "fortsTexte": "Occultisme très élevé", "atout": "textes-interdits",
+      "valeurs": { "occultisme": 80, "intelligence": 60, "discretion": 45, "habilete": 45, "sang-froid": 30, "force": 30 },
+      "image": "img/metier-copiste.jpg", "planche": "Pl. VII – Copiste",
+      "note": "Avant la guerre, je recopiais des livres que personne ne lisait plus. Certains m'ont appris des choses que j'aurais voulu oublier."
+    }
+  ]
+}

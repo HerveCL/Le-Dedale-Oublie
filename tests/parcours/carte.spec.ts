@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { capturer, surveiller } from './surveillance';
-import { aller, verifierMiseEnPage } from './aides';
+import { aller, commencer, verifierMiseEnPage } from './aides';
 
 test('la carte voile les salles non visitées et emmène le lieutenant au clic', async ({ page }) => {
   const surveillance = surveiller(page);
-  await page.goto('/?graine=3&rapide');
+  await commencer(page, '/?graine=3&rapide');
 
   const jaugeDepart = await page.getByTestId('jauge-esprit').boundingBox();
   await page.getByTestId('signet-carte').click();

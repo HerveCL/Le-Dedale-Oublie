@@ -7,6 +7,7 @@
       "lieu": "Cryptes, salle I", "aller": "à l'éveil",
       "legende": "Pl. I – Salle de l'éveil.",
       "recit": "Je m'éveille sur la pierre froide. Ma torche brûle encore, plantée dans une fente du mur. Près de ma main, une feuille couverte de mon écriture, datée du 4 pluviôse. Je n'ai aucun souvenir de l'avoir écrite.",
+      "actions": ["examiner", "fouiller"],
       "carte": { "zone": [596, 582, 150, 156], "etiquette": [670, 664] }
     },
     {
@@ -14,6 +15,7 @@
       "lieu": "Cryptes, salle II", "aller": "à la salle hypostyle",
       "legende": "Pl. II – Salle hypostyle de Dendérah.",
       "recit": "Des colonnes à tête d'Hathor soutiennent un plafond que ma torche n'atteint pas. Les têtes me regardent. Une odeur de poudre flotte, impossible ici.",
+      "actions": ["examiner", "fouiller", "dechiffrer"],
       "carte": { "zone": [440, 245, 465, 300], "etiquette": [670, 402] }
     },
     {
@@ -21,6 +23,7 @@
       "lieu": "Cryptes, salle III", "aller": "au couloir des scribes",
       "legende": "Pl. III – Couloir des scribes.",
       "recit": "Un couloir étroit, couvert de signes alignés comme des lignes d'écriture. Des scribes peints tendent leurs calames vers moi, comme s'ils attendaient que je dicte.",
+      "actions": ["examiner", "fouiller", "dechiffrer"],
       "carte": { "zone": [508, 40, 92, 168], "etiquette": [440, 96] }
     },
     {
@@ -28,6 +31,7 @@
       "lieu": "Cryptes, salle IV", "aller": "au zodiaque",
       "legende": "Pl. IV – Chapelle du zodiaque.",
       "recit": "Une chapelle basse. Au plafond, un grand cercle d'étoiles et de bêtes sculptées tourne autour d'un centre que je ne peux fixer longtemps. À l'est, une porte de bronze.",
+      "actions": ["examiner", "dechiffrer"],
       "carte": { "zone": [600, 40, 158, 168], "etiquette": [670, 30] }
     },
     {
@@ -35,6 +39,7 @@
       "lieu": "Cryptes, salle V", "aller": "aux offrandes",
       "legende": "Pl. V – Salle des offrandes.",
       "recit": "Des tables chargées d'offrandes desséchées : pains de pierre, jarres scellées, fleurs devenues poussière. Ici, rien ne bouge. Je peux enfin reprendre mon souffle.",
+      "actions": ["examiner", "fouiller"],
       "carte": { "zone": [782, 80, 170, 212], "etiquette": [1100, 130] }
     },
     {
@@ -42,6 +47,7 @@
       "lieu": "Cryptes, salle VI", "aller": "au sanctuaire d'Hathor",
       "legende": "Pl. VI – Sanctuaire d'Hathor.",
       "recit": "Le visage d'Hathor, immense, sourit dans la pénombre. Ses yeux suivent ma torche. Derrière elle, un escalier monte vers une lumière grise.",
+      "actions": ["examiner", "dechiffrer"],
       "carte": { "zone": [880, 300, 262, 166], "etiquette": [1010, 486] }
     },
     {
@@ -49,6 +55,7 @@
       "lieu": "Sous la faille", "aller": "au marais",
       "legende": "Pl. VII – Le marais.",
       "recit": "La pierre cède sous mes bottes et devient boue. L'air sent la poudre et l'eau croupie. Des roseaux, partout, et quelque part un tambour qui bat, très loin.",
+      "actions": ["examiner", "fouiller"],
       "carte": { "zone": [30, 100, 270, 320], "etiquette": [150, 248] }
     },
     {
@@ -56,6 +63,7 @@
       "lieu": "Sous la faille", "aller": "à la tente",
       "legende": "Pl. VIII – La tente.",
       "recit": "Une tente d'officier, plantée de travers dans la boue. Une lanterne éteinte, une table pliante, un coffre. J'ai déjà dormi ici. Je ne sais plus quand.",
+      "actions": ["examiner", "fouiller"],
       "carte": { "zone": [290, 200, 150, 330], "etiquette": [352, 300] }
     },
     {
@@ -63,6 +71,7 @@
       "lieu": "Sous la faille", "aller": "au pont",
       "legende": "Pl. IX – Le pont.",
       "recit": "Un pont de bois au-dessus d'un fossé noir. De l'autre côté, la fumée. Quelqu'un m'appelle, en bas, mais je ne distingue pas les mots.",
+      "actions": ["examiner"],
       "carte": { "zone": [30, 400, 310, 356], "etiquette": [220, 520] }
     },
     {
@@ -70,6 +79,7 @@
       "lieu": "La sortie", "aller": "vers la sortie", "sortie": true,
       "legende": "Pl. X – La sortie.",
       "recit": "",
+      "actions": [],
       "carte": { "zone": [1128, 296, 216, 176], "etiquette": [1190, 338] }
     }
   ]

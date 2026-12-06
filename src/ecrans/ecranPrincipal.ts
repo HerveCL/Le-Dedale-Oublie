@@ -1,5 +1,6 @@
 import type { Donnees, Etat } from '../moteur/types';
-import { voisins } from '../moteur/labyrinthe';
+import { actionsPossibles, valeurCaracteristique, voisins } from '../moteur/labyrinthe';
+import { creerPageProfil } from './profil';
 import { creerJauge } from './jauge';
 import { creerPlanche } from './planche';
 import { creerCarte } from './carte';
@@ -19,6 +20,7 @@ const CHIFFRES_ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'
 
 export interface Actions {
   allerVers: (salle: string) => void;
+  agir: (action: string) => void;
   ouvrirRubrique: (rubrique: Rubrique) => void;
 }
 
@@ -35,15 +37,52 @@ export function boutonChoix(numero: number, libelle: string, cout: string, test:
   return bouton;
 }
 
-/** Les choix de passage depuis la salle actuelle. */
-export function choixDePassage(etat: Etat, d: Donnees, actions: Actions): HTMLElement[] {
-  return voisins(etat.salle, d).map((v, i) => {
+/** Les choix de passage depuis la salle actuelle (numérotés à partir de « depuis »). */
+export function choixDePassage(etat: Etat, d: Donnees, actions: Actions, depuis = 0): HTMLElement[] {
+  return voisins(etat.salle, d).map((v, j) => {
+    const i = depuis + j;
     const salle = d.salles.find((s) => s.id === v.salle);
     const verbe = etat.visitees.includes(v.salle) ? 'Retourner' : 'Aller';
     return boutonChoix(i, `${verbe} ${salle?.aller ?? v.salle}`, tours(v.tours), `aller-${v.salle}`, () =>
       actions.allerVers(v.salle),
     );
   });
+}
+
+const NOMS_RESULTATS = { critique: 'Réussite critique', reussite: 'Réussite', echec: 'Échec', grave: 'Échec grave' };
+
+/** Les actions d'enquête de la salle, avec la caractéristique et sa valeur (le risque). */
+function choixDAction(etat: Etat, d: Donnees, actions: Actions): HTMLElement[] {
+  return actionsPossibles(etat, d).map((id, i) => {
+    const a = d.actions.find((x) => x.id === id);
+    if (!a) throw new Error(`Action inconnue : ${id}`);
+    const carac = d.caracteristiques.find((c) => c.id === a.caracteristique)?.nom ?? a.caracteristique;
+    const valeur = valeurCaracteristique(etat, a.caracteristique, d);
+    return boutonChoix(i, a.libelle, `${carac} ${valeur} %`, `agir-${id}`, () => actions.agir(id));
+  });
+}
+
+function blocDernierJet(etat: Etat, d: Donnees, animer: boolean): HTMLElement | null {
+  const jet = etat.dernierJet;
+  if (!jet) return null;
+  const carac = d.caracteristiques.find((c) => c.id === jet.caracteristique)?.nom ?? jet.caracteristique;
+  const chiffre = el('span', { class: 'chiffre', 'data-test': 'chiffre-de' }, [String(jet.de)]);
+  const resultat = el('strong', { 'data-test': 'resultat-jet' }, [NOMS_RESULTATS[jet.resultat]]);
+  const ligne = el('span', {}, [`Dernier jet · ${carac} ${jet.valeur} % · `, resultat]);
+  if (animer) {
+    // Le chiffre se trace : quelques valeurs défilent avant le résultat.
+    ligne.style.visibility = 'hidden';
+    let n = 0;
+    const minuteur = window.setInterval(() => {
+      chiffre.textContent = String(1 + ((jet.de * 37 + n * 53) % 100));
+      if (++n >= 8) {
+        window.clearInterval(minuteur);
+        chiffre.textContent = String(jet.de);
+        ligne.style.visibility = 'visible';
+      }
+    }, 60);
+  }
+  return el('div', { class: 'pied-page', 'data-test': 'dernier-jet' }, [chiffre, ligne]);
 }
 
 function barreDuHaut(etat: Etat, d: Donnees): HTMLElement {
@@ -69,18 +108,26 @@ function barreDuHaut(etat: Etat, d: Donnees): HTMLElement {
   ]);
 }
 
-function pagesRecit(etat: Etat, d: Donnees, actions: Actions): HTMLElement {
+function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): HTMLElement {
   const salle = d.salles.find((s) => s.id === etat.salle);
   if (!salle) throw new Error(`Salle inconnue : ${etat.salle}`);
   const gauche = el('section', { class: 'page page-gauche', 'data-test': 'page-gauche' }, [
     creerPlanche(salle.legende, salle.image),
   ]);
+  const jet = etat.dernierJet;
+  if (jet) {
+    const texte = d.actions.find((a) => a.id === jet.action)?.textes[jet.resultat];
+    if (texte) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-jet' }, [texte]));
+  }
+  const choixActions = choixDAction(etat, d, actions);
   const droite = el('section', { class: 'page page-droite', 'data-test': 'page-droite' }, [
     el('p', { class: 'ecriture petite' }, [salle.lieu]),
     el('h1', { class: 'titre-page', 'data-test': 'titre-salle' }, [salle.titre]),
     el('p', { class: 'ecriture', 'data-test': 'recit' }, [salle.recit]),
-    el('div', { class: 'liste-choix' }, choixDePassage(etat, d, actions)),
+    el('div', { class: 'liste-choix' }, [...choixActions, ...choixDePassage(etat, d, actions, choixActions.length)]),
   ]);
+  const blocJet = blocDernierJet(etat, d, animer);
+  if (blocJet) droite.append(blocJet);
   if (etat.dernierTrajet > 0) {
     droite.append(
       el('div', { class: 'pied-page', 'data-test': 'dernier-trajet' }, [
@@ -109,10 +156,12 @@ export function afficherEcranPrincipal(
   d: Donnees,
   rubrique: Rubrique,
   actions: Actions,
+  animerDe = false,
 ): void {
   const contenu =
-    rubrique === 'recit' ? pagesRecit(etat, d, actions)
+    rubrique === 'recit' ? pagesRecit(etat, d, actions, animerDe)
     : rubrique === 'carte' ? creerCarte(etat, d, actions)
+    : rubrique === 'profil' ? creerPageProfil(etat, d)
     : pageVide(rubrique);
 
   const signets = el('nav', { class: 'signets', 'aria-label': 'Sections du carnet' });

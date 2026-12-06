@@ -1,0 +1,32 @@
+{
+  "_note": "Actions d'enquête de l'étape 2. Ce qu'elles font trouver (objets, indices) arrive à l'étape 4. Textes : premier jet.",
+  "actions": [
+    {
+      "id": "examiner", "libelle": "Examiner la salle", "caracteristique": "intelligence",
+      "textes": {
+        "critique": "Mes yeux s'habituent à la pénombre : je vois tout, jusqu'aux plus petites marques sur la pierre.",
+        "reussite": "J'examine chaque recoin avec soin. Rien qui m'aide, pour l'instant.",
+        "echec": "Les ombres bougent avec la flamme. Je ne distingue rien.",
+        "grave": "Je m'approche trop du mur : ma torche heurte la pierre, la flamme vacille et faiblit."
+      }
+    },
+    {
+      "id": "fouiller", "libelle": "Fouiller", "caracteristique": "habilete",
+      "textes": {
+        "critique": "Mes mains trouvent d'elles-mêmes chaque fente, chaque pierre descellée.",
+        "reussite": "Je fouille la poussière et les gravats. Rien, cette fois.",
+        "echec": "Mes doigts tremblent. Je ne trouve que du sable.",
+        "grave": "Un éboulis de gravats tombe sur ma torche. Je la sauve de justesse, mais la flamme a faibli."
+      }
+    },
+    {
+      "id": "dechiffrer", "libelle": "Déchiffrer les inscriptions", "caracteristique": "occultisme",
+      "textes": {
+        "critique": "Les signes s'ordonnent sous mes yeux, comme si quelqu'un me les dictait.",
+        "reussite": "Je recopie quelques signes dans mon carnet. Leur sens m'échappe encore.",
+        "echec": "Les signes se brouillent. Plus je les regarde, moins je les comprends.",
+        "grave": "Un signe semble me regarder. Je recule et ma torche frôle la paroi humide : la flamme faiblit."
+      }
+    }
+  ]
+}

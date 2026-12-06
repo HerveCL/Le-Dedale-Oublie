@@ -32,6 +32,28 @@ export function verifierDonnees(d: Donnees): string[] {
       problemes.push(`Condition inconnue sur « ${p.id} » : « ${p.condition} »`);
     }
   }
+  const caracs = new Set(d.caracteristiques.map((c) => c.id));
+  const actions = new Set(d.actions.map((a) => a.id));
+  for (const a of d.actions) {
+    if (!IDENTIFIANT.test(a.id)) problemes.push(`Identifiant d'action mal formé : « ${a.id} »`);
+    if (!caracs.has(a.caracteristique)) problemes.push(`L'action « ${a.id} » cite une caractéristique inconnue : « ${a.caracteristique} »`);
+    for (const r of ['critique', 'reussite', 'echec', 'grave'] as const) {
+      if (!a.textes[r]) problemes.push(`L'action « ${a.id} » n'a pas de texte « ${r} »`);
+    }
+  }
+  for (const s of d.salles) {
+    for (const a of s.actions) if (!actions.has(a)) problemes.push(`La salle « ${s.id} » cite une action inconnue : « ${a} »`);
+  }
+  for (const p of d.profils) {
+    if (!IDENTIFIANT.test(p.id)) problemes.push(`Identifiant de profil mal formé : « ${p.id} »`);
+    for (const c of caracs) {
+      const v = p.valeurs[c];
+      if (!(v >= 1 && v <= 99)) problemes.push(`Le profil « ${p.id} » n'a pas de valeur valable pour « ${c} »`);
+    }
+    for (const c of [...p.forts, ...p.faibles, ...Object.keys(p.valeurs)]) {
+      if (!caracs.has(c)) problemes.push(`Le profil « ${p.id} » cite une caractéristique inconnue : « ${c} »`);
+    }
+  }
   for (const id of ['abandon', 'sortir-ignorant']) {
     if (!d.fins.some((f) => f.id === id)) problemes.push(`Fin manquante : « ${id} »`);
   }

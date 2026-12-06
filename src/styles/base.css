@@ -105,3 +105,43 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 .fin-ecriture { margin: 0; font-style: italic; font-size: 23px; line-height: 1.4; color: var(--parchemin-doux); }
 .fin-boutons { display: flex; gap: 14px; margin-top: 10px; }
 .bouton-nuit.grand { font-size: 18px; min-height: 48px; padding: 0 22px; }
+
+/* Jet de dé et note du lieutenant */
+.note-jet { margin-top: 4px; }
+
+/* Choix du profil */
+.ecran-profils { padding: 40px 56px 36px; gap: 26px; }
+.profils-entete { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+.profils-surtitre { font-size: 16px; color: var(--parchemin-doux); letter-spacing: 2px; text-transform: uppercase; }
+.profils-titre { margin: 0; font-family: var(--police-titre); font-weight: 400; font-size: 52px; line-height: 1.05; color: #F0E4C8; }
+.profils-intro { margin: 0; font-size: 19px; color: var(--parchemin-doux); }
+.profils-grille { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; min-height: 0; }
+.carte-profil { background: var(--papier); color: var(--encre); border: 1px solid var(--nuit-filet);
+  display: flex; flex-direction: column; margin: 1px; }
+.carte-profil.choisie { border: 2px solid var(--flamme); margin: 0; box-shadow: 0 0 40px rgba(224, 160, 64, 0.35); }
+.profil-vignette { height: 318px; margin: 12px 12px 0; background: #EEE4CC center 8px / calc(100% - 16px) auto no-repeat;
+  outline: 1px solid var(--encre-gravure); outline-offset: -5px; display: flex; align-items: flex-end;
+  justify-content: center; padding-bottom: 10px; }
+.profil-planche { font-family: var(--police-legende); font-style: italic; font-size: 13px; background: var(--papier-clair);
+  padding: 4px 8px; color: var(--encre-gravure); }
+.profil-corps { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.profil-noms { display: flex; flex-direction: column; gap: 2px; }
+.profil-nom { font-family: var(--police-titre); font-size: 26px; line-height: 1.1; }
+.profil-sous-titre { font-size: 15px; color: var(--encre-douce); }
+.profil-ligne { font-size: 16px; line-height: 1.4; }
+.profil-espace { flex: 1; }
+.bouton-profil { font-size: 18px; min-height: 46px; background: transparent; color: var(--lapis); border: 1px solid var(--lapis); }
+.bouton-profil[aria-pressed='true'] { background: var(--lapis); color: var(--papier-clair); }
+.profils-pied { display: flex; justify-content: center; }
+.bouton-flamme { font-family: var(--police-titre); font-size: 22px; min-height: 52px; padding: 0 40px;
+  background: var(--flamme); color: var(--nuit); border: 0; }
+.bouton-flamme:disabled { opacity: 0.35; cursor: default; }
+
+/* Rubrique Profil */
+.page-profil { padding: 32px 40px; gap: 14px; }
+.page-profil.page-gauche { gap: 16px; }
+.caracs { display: flex; flex-direction: column; gap: 10px; padding: 6px 0; }
+.carac { display: grid; grid-template-columns: 150px 1fr 52px; gap: 12px; align-items: center; }
+.carac-barre { height: 8px; border: 1px solid var(--encre); }
+.carac-remplissage { height: 100%; background: var(--encre); }
+.carac-valeur { text-align: right; }
