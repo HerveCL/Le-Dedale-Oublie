@@ -38,7 +38,8 @@ test('choisir un profil, voir ses chances, lancer le dé', async ({ page }) => {
   const attendu = de <= 5 ? 'Réussite critique' : de <= 65 ? 'Réussite' : de >= 96 ? 'Échec grave' : 'Échec';
   await expect(page.getByTestId('resultat-jet')).toHaveText(attendu);
   await expect(page.getByTestId('texte-jet')).not.toBeEmpty();
-  await expect(page.getByTestId('agir-examiner')).toHaveCount(0); // déjà tenté ici
+  // Réussi : la note datée est trouvée, l'action disparaît. Raté : on peut la retenter.
+  await expect(page.getByTestId('agir-examiner')).toHaveCount(de <= 65 ? 0 : 1);
   await expect(page.getByTestId('etat-profil')).toHaveCount(0);
   await verifierMiseEnPage(page);
   await capturer(page, '12-jet-de-de');
@@ -56,14 +57,14 @@ test('choisir un profil, voir ses chances, lancer le dé', async ({ page }) => {
   surveillance.verifier();
 });
 
-test('la même graine donne le même jet ; la salle hypostyle tient sur la page avec 8 choix', async ({ page }) => {
+test('la même graine donne le même jet ; la salle hypostyle tient sur la page avec 7 choix', async ({ page }) => {
   const jets: string[] = [];
   for (let i = 0; i < 2; i++) {
     await page.goto('/?graine=11&rapide');
     await page.getByTestId('choisir-copiste').click();
     await page.getByTestId('descendre').click();
     await page.getByTestId('aller-hypostyle').click();
-    await expect(page.locator('.liste-choix .choix')).toHaveCount(8); // 3 actions, écrire, 4 passages
+    await expect(page.locator('.liste-choix .choix')).toHaveCount(7); // 3 actions, écrire, 3 passages (la faille demande la cocarde)
     await verifierMiseEnPage(page);
     await page.getByTestId('agir-dechiffrer').click();
     jets.push((await page.getByTestId('dernier-jet').textContent()) ?? '');

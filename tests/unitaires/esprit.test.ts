@@ -58,7 +58,7 @@ describe('Esprit et Isolement', () => {
     expect(e.torche).toBeGreaterThan(0);
   });
   it("l'impossible : passer sous la faille la première fois coûte 5 d'Esprit, une seule fois", () => {
-    const base = allerVers(partie(), 'hypostyle', d);
+    const base = { ...allerVers(partie(), 'hypostyle', d), inventaire: ['cocarde'] };
     const versHathor = allerVers(base, 'hathor', d); // même durée (2 tours), sans faille
     const versMarais = allerVers(base, 'marais', d);
     expect(versHathor.esprit - versMarais.esprit).toBe(5);

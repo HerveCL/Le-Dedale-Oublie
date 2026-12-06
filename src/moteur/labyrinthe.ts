@@ -2,6 +2,7 @@
 import type { Donnees, EtatFolie, Etat, Passage } from './types';
 import { lancerD100, type Hasard } from './hasard';
 import { resoudreJet } from './de';
+import { apaisement, effacerFauxIndices, peutUtiliser, trouvaillesRestantes, trouver } from './objets';
 
 export function nouvellePartie(d: Donnees, profil: string): Etat {
   return {
@@ -17,12 +18,26 @@ export function nouvellePartie(d: Donnees, profil: string): Etat {
     aEcrit: false,
     faites: [],
     fin: null,
+    inventaire: [],
+    sol: {},
+    indices: [],
+    trouvees: [],
+    utilises: [],
+    nouvelles: [],
+    restesAuSol: [],
+    objetUtilise: null,
   };
 }
 
-/** Un passage est-il praticable ? (énigmes, clé et cocarde arrivent plus tard) */
-export function passageOuvert(p: Passage, d: Donnees): boolean {
+/** Au début de chaque action, on oublie ce que racontait la précédente. */
+function nouvelleAction(e: Etat): Etat {
+  return { ...e, dernierTrajet: 0, dernierJet: null, aEcrit: false, nouvelles: [], restesAuSol: [], objetUtilise: null };
+}
+
+/** Un passage est-il praticable ? La faille s'ouvre si le lieutenant porte la cocarde (énigmes et clé : étape 5). */
+export function passageOuvert(p: Passage, d: Donnees, e: Etat): boolean {
   if (p.condition === 'libre') return true;
+  if (p.condition === 'cocarde') return e.inventaire.includes('cocarde');
   return d.reglages.provisoire.passagesFermesOuverts;
 }
 
@@ -33,10 +48,10 @@ export interface Voisin {
 }
 
 /** Salles qu'on peut rejoindre directement depuis une salle donnée. */
-export function voisins(salle: string, d: Donnees): Voisin[] {
+export function voisins(salle: string, d: Donnees, e: Etat): Voisin[] {
   const liste: Voisin[] = [];
   for (const p of d.passages) {
-    if (!passageOuvert(p, d)) continue;
+    if (!passageOuvert(p, d, e)) continue;
     const [a, b] = p.entre;
     if (a === salle) liste.push({ salle: b, tours: p.tours, passage: p.id });
     else if (b === salle) liste.push({ salle: a, tours: p.tours, passage: p.id });
@@ -47,7 +62,7 @@ export function voisins(salle: string, d: Donnees): Voisin[] {
 /** Salles connues : visitées, ou vues depuis une salle visitée (au bout d'un passage ouvert). */
 export function sallesConnues(etat: Etat, d: Donnees): string[] {
   const connues = new Set(etat.visitees);
-  for (const s of etat.visitees) for (const v of voisins(s, d)) connues.add(v.salle);
+  for (const s of etat.visitees) for (const v of voisins(s, d, etat)) connues.add(v.salle);
   return [...connues];
 }
 
@@ -80,7 +95,7 @@ export function chemin(etat: Etat, cible: string, d: Donnees): Chemin | null {
     aTraiter.delete(courant);
     if (courant === cible) break;
     if (courant !== etat.salle && !visitees.has(courant)) continue; // on ne traverse que du connu
-    for (const v of voisins(courant, d)) {
+    for (const v of voisins(courant, d, etat)) {
       const nouvelle = meilleure + v.tours;
       if (nouvelle < (distance.get(v.salle) ?? Infinity)) {
         distance.set(v.salle, nouvelle);
@@ -145,10 +160,10 @@ export function hallucine(e: Etat, d: Donnees): boolean {
 /** Écrire dans le carnet : un tour, sans dé ; l'Isolement baisse. Une fois par salle. */
 export function ecrire(etat: Etat, d: Donnees): Etat {
   if (!peutEcrire(etat)) return etat;
-  let e: Etat = { ...etat, dernierTrajet: 0, dernierJet: null, faites: [...etat.faites, `${etat.salle}:ecrire`] };
+  let e: Etat = { ...nouvelleAction(etat), faites: [...etat.faites, `${etat.salle}:ecrire`] };
   e = passerUnTour(e, d);
   e = { ...e, isolement: Math.max(0, e.isolement - d.reglages.isolement.ecrire), aEcrit: true };
-  return e;
+  return effacerFauxIndices(e, d);
 }
 
 export function peutEcrire(etat: Etat): boolean {
@@ -164,9 +179,9 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
   if (etat.fin) return etat;
   const trajet = chemin(etat, cible, d);
   if (!trajet) return etat;
-  let e: Etat = { ...etat, dernierTrajet: 0, dernierJet: null, aEcrit: false };
+  let e: Etat = nouvelleAction(etat);
   for (const salle of trajet.etapes) {
-    const pas = voisins(e.salle, d).find((v) => v.salle === salle) as Voisin;
+    const pas = voisins(e.salle, d, e).find((v) => v.salle === salle) as Voisin;
     for (let t = 0; t < pas.tours; t++) {
       e = passerUnTour(e, d);
       e.dernierTrajet += 1;
@@ -181,15 +196,22 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
       if (e.fin) return e;
     }
     if (d.salles.find((s) => s.id === salle)?.sortie) return { ...e, fin: 'sortir-ignorant' };
+    // Ce qu'on entend ou voit en arrivant (le tambour du marais).
+    e = trouver(e, d, 'arrivee');
   }
-  return e;
+  return effacerFauxIndices(e, d);
 }
 
-/** Actions d'enquête encore possibles dans la salle actuelle (chacune une seule fois par salle). */
+/**
+ * Actions d'enquête encore possibles dans la salle actuelle. Une action se tente une fois ;
+ * ratée, on peut la retenter tant qu'il reste quelque chose à trouver.
+ */
 export function actionsPossibles(etat: Etat, d: Donnees): string[] {
   const salle = d.salles.find((s) => s.id === etat.salle);
   if (!salle || etat.fin) return [];
-  return salle.actions.filter((a) => !etat.faites.includes(`${etat.salle}:${a}`));
+  return salle.actions.filter(
+    (a) => !etat.faites.includes(`${etat.salle}:${a}`) || trouvaillesRestantes(etat, d, a).length > 0,
+  );
 }
 
 /** Valeur (en %) de la caractéristique du profil choisi. */
@@ -205,18 +227,47 @@ export function agir(etat: Etat, actionId: string, d: Donnees, hasard: Hasard): 
   if (!actionsPossibles(etat, d).includes(actionId)) return etat;
   const action = d.actions.find((a) => a.id === actionId);
   if (!action) return etat;
-  let e: Etat = { ...etat, dernierTrajet: 0, aEcrit: false, faites: [...etat.faites, `${etat.salle}:${actionId}`] };
+  const faites = etat.faites.includes(`${etat.salle}:${actionId}`) ? etat.faites : [...etat.faites, `${etat.salle}:${actionId}`];
+  let e: Etat = { ...nouvelleAction(etat), faites };
   for (let t = 0; t < d.reglages.actions.tours; t++) e = passerUnTour(e, d);
   const valeur = valeurCaracteristique(etat, action.caracteristique, d);
   const de = lancerD100(hasard);
   const resultat = resoudreJet(valeur, de, d.reglages);
   e.dernierJet = { action: actionId, caracteristique: action.caracteristique, valeur, de, resultat };
   if (e.fin) return e;
+  if (resultat === 'critique' || resultat === 'reussite') e = trouver(e, d, actionId);
   // L'occulte abîme toujours un peu ; un échec grave coûte de l'esprit et affaiblit la torche.
   let perte = actionId === 'dechiffrer' ? d.reglages.esprit.dechiffrer[resultat] : 0;
   if (resultat === 'grave') {
     perte = Math.max(perte, d.reglages.esprit.echecGrave);
     e = { ...e, torche: Math.max(0, e.torche - d.reglages.de.echecGraveTorche) };
   }
-  return perdreEsprit(e, perte);
+  return effacerFauxIndices(perdreEsprit(e, perte), d);
+}
+
+/**
+ * Utiliser un objet (un tour) : l'huile ranime la torche, un objet réconfortant apaise l'Esprit
+ * une fois (il reste ensuite comme souvenir).
+ */
+export function utiliser(etat: Etat, objet: string, d: Donnees): Etat {
+  if (!peutUtiliser(etat, d, objet)) return etat;
+  const o = d.objets.find((x) => x.id === objet);
+  let e: Etat = { ...nouvelleAction(etat), objetUtilise: objet };
+  for (let t = 0; t < d.reglages.objets.toursUtiliser; t++) e = passerUnTour(e, d);
+  if (e.fin) return e;
+  if (o?.categorie === 'huile') {
+    const i = e.inventaire.indexOf(objet);
+    e = {
+      ...e,
+      torche: Math.min(d.reglages.torche.maximum, e.torche + d.reglages.torche.huileTours),
+      inventaire: [...e.inventaire.slice(0, i), ...e.inventaire.slice(i + 1)],
+    };
+  } else {
+    e = {
+      ...e,
+      esprit: Math.min(d.reglages.esprit.maximum, e.esprit + apaisement(etat, d)),
+      utilises: [...e.utilises, objet],
+    };
+  }
+  return effacerFauxIndices(e, d);
 }

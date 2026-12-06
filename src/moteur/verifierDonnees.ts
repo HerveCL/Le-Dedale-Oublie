@@ -54,6 +54,39 @@ export function verifierDonnees(d: Donnees): string[] {
       if (!caracs.has(c)) problemes.push(`Le profil « ${p.id} » cite une caractéristique inconnue : « ${c} »`);
     }
   }
+  const objets = new Set<string>();
+  for (const o of d.objets) {
+    if (!IDENTIFIANT.test(o.id)) problemes.push(`Identifiant d'objet mal formé : « ${o.id} »`);
+    if (objets.has(o.id)) problemes.push(`Objet en double : « ${o.id} »`);
+    objets.add(o.id);
+    if ((o.categorie === 'huile' || o.categorie === 'reconfort') && !(o.utiliser && o.texteUtilise)) {
+      problemes.push(`L'objet « ${o.id} » doit dire comment on l'utilise`);
+    }
+  }
+  const indices = new Set<string>();
+  for (const i of d.indices) {
+    if (!IDENTIFIANT.test(i.id)) problemes.push(`Identifiant d'indice mal formé : « ${i.id} »`);
+    if (indices.has(i.id)) problemes.push(`Indice en double : « ${i.id} »`);
+    indices.add(i.id);
+  }
+  const profils = new Set(d.profils.map((p) => p.id));
+  const trouvailles = new Set<string>();
+  for (const s of d.salles) {
+    for (const t of s.trouvailles) {
+      if (!IDENTIFIANT.test(t.id)) problemes.push(`Identifiant de trouvaille mal formé : « ${t.id} »`);
+      if (trouvailles.has(t.id)) problemes.push(`Trouvaille en double : « ${t.id} »`);
+      trouvailles.add(t.id);
+      if (t.action !== 'arrivee' && !s.actions.includes(t.action)) {
+        problemes.push(`La trouvaille « ${t.id} » demande une action absente de la salle : « ${t.action} »`);
+      }
+      for (const o of t.objets ?? []) if (!objets.has(o)) problemes.push(`La trouvaille « ${t.id} » cite un objet inconnu : « ${o} »`);
+      for (const i of [...(t.indices ?? []), ...(t.fauxIndice ? [t.fauxIndice] : [])]) {
+        if (!indices.has(i)) problemes.push(`La trouvaille « ${t.id} » cite un indice inconnu : « ${i} »`);
+      }
+      if (t.profil && !profils.has(t.profil)) problemes.push(`La trouvaille « ${t.id} » cite un profil inconnu : « ${t.profil} »`);
+    }
+  }
+  if (!objets.has('cocarde')) problemes.push('Objet manquant : « cocarde » (ouvre la faille)');
   for (const id of ['folie', 'abandon', 'sortir-ignorant']) {
     if (!d.fins.some((f) => f.id === id)) problemes.push(`Fin manquante : « ${id} »`);
   }

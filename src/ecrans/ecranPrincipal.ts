@@ -5,6 +5,10 @@ import { creerJauge } from './jauge';
 import { creerPlanche } from './planche';
 import { creerCarte } from './carte';
 import { el } from './outils';
+import { boutonChoix, tours } from './choix';
+import { creerPageIndices } from './indices';
+import { creerPageInventaire } from './inventaire';
+import { placesLibres } from '../moteur/objets';
 
 export type Rubrique = 'recit' | 'carte' | 'indices' | 'inventaire' | 'profil';
 
@@ -16,31 +20,34 @@ const RUBRIQUES: { id: Rubrique; nom: string }[] = [
   { id: 'profil', nom: 'Profil' },
 ];
 
-const CHIFFRES_ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 export interface Actions {
   allerVers: (salle: string) => void;
   agir: (action: string) => void;
   ecrire: () => void;
   ouvrirRubrique: (rubrique: Rubrique) => void;
+  prendre: (objet: string) => void;
+  utiliser: (objet: string) => void;
+  laisser: (objet: string) => void;
+  choisirIndice: (id: string) => void;
+  choisirObjet: (position: number) => void;
 }
 
-export function tours(n: number): string {
-  return n > 1 ? `${n} tours` : `${n} tour`;
+/** Ce que l'interface retient entre deux dessins : l'indice et l'objet regardés. */
+export interface Selection {
+  indice: string | null;
+  objet: number;
 }
 
-export function boutonChoix(numero: number, libelle: string, cout: string, test: string, action: () => void) {
-  const bouton = el('button', { class: 'choix', 'data-test': test }, [
-    `${CHIFFRES_ROMAINS[numero] ?? numero + 1}. ${libelle} `,
-    el('span', { class: 'cout' }, [`· ${cout}`]),
-  ]);
-  bouton.addEventListener('click', action);
-  return bouton;
+function liste(noms: string[]): string {
+  return noms.length < 2 ? noms.join('') : `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
 }
+
+export { boutonChoix, tours };
 
 /** Les choix de passage depuis la salle actuelle (numérotés à partir de « depuis »). */
 export function choixDePassage(etat: Etat, d: Donnees, actions: Actions, depuis = 0): HTMLElement[] {
-  return voisins(etat.salle, d).map((v, j) => {
+  return voisins(etat.salle, d, etat).map((v, j) => {
     const i = depuis + j;
     const salle = d.salles.find((s) => s.id === v.salle);
     const verbe = etat.visitees.includes(v.salle) ? 'Retourner' : 'Aller';
@@ -116,10 +123,26 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
     creerPlanche(salle.legende, salle.image),
   ]);
   const jet = etat.dernierJet;
-  if (jet) {
+  const nouvelles = etat.nouvelles
+    .map((id) => salle.trouvailles.find((t) => t.id === id))
+    .filter((t) => t !== undefined);
+  if (jet && (nouvelles.length === 0 || jet.resultat === 'echec' || jet.resultat === 'grave')) {
     const texte = d.actions.find((a) => a.id === jet.action)?.textes[jet.resultat];
     if (texte) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-jet' }, [texte]));
   }
+  for (const t of nouvelles) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-trouvaille' }, [t.texte]));
+  const nomObjet = (id: string) => d.objets.find((o) => o.id === id)?.nom ?? id;
+  const notes = etat.indices.filter((i) => nouvelles.some((t) => t.indices?.includes(i) || t.fauxIndice === i));
+  const pris = nouvelles.flatMap((t) => (etat.trouvees.includes(t.id) ? t.objets ?? [] : []));
+  const gardes = [...pris];
+  for (const o of etat.restesAuSol) if (gardes.includes(o)) gardes.splice(gardes.indexOf(o), 1);
+  const lignes: string[] = [];
+  if (notes.length) lignes.push(`Noté dans le carnet : ${liste(notes.map((i) => d.indices.find((x) => x.id === i)?.titre ?? i))}.`);
+  if (gardes.length) lignes.push(`Dans le paquetage : ${liste(gardes.map(nomObjet))}.`);
+  if (etat.restesAuSol.length) lignes.push(`Paquetage plein : ${liste(etat.restesAuSol.map(nomObjet))} reste ici.`);
+  if (lignes.length) gauche.append(el('p', { class: 'indication trouvailles', 'data-test': 'trouvailles' }, [lignes.join(' ')]));
+  const utilise = d.objets.find((o) => o.id === etat.objetUtilise);
+  if (utilise?.texteUtilise) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-objet' }, [utilise.texteUtilise]));
   if (etat.aEcrit) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-ecrit' }, [d.textes.ecrire.texte]));
   if (hallucine(etat, d) && !etat.aEcrit) {
     const h = d.textes.hallucinations[etat.tour % d.textes.hallucinations.length];
@@ -131,6 +154,11 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
       boutonChoix(choixActions.length, d.textes.ecrire.libelle, tours(d.reglages.actions.tours), 'ecrire', actions.ecrire),
     );
   }
+  const auSol = etat.sol[etat.salle] ?? [];
+  const libre = placesLibres(etat, d) > 0;
+  for (const o of libre ? [...new Set(auSol)] : []) {
+    choixActions.push(boutonChoix(choixActions.length, `Prendre : ${nomObjet(o).toLowerCase()}`, 'aucun tour', `prendre-${o}`, () => actions.prendre(o)));
+  }
   const droite = el('section', { class: 'page page-droite', 'data-test': 'page-droite' }, [
     el('p', { class: 'ecriture petite' }, [salle.lieu]),
     el('h1', { class: 'titre-page', 'data-test': 'titre-salle' }, [salle.titre]),
@@ -138,6 +166,9 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
     ...(etat.tour === 0 ? [el('p', { class: 'indication regle', 'data-test': 'regle' }, [d.textes.regle])] : []),
     el('div', { class: 'liste-choix' }, [...choixActions, ...choixDePassage(etat, d, actions, choixActions.length)]),
   ]);
+  if (!libre && auSol.length) {
+    droite.append(el('p', { class: 'indication', 'data-test': 'au-sol' }, [`Ici : ${liste([...new Set(auSol)].map(nomObjet))}. Paquetage plein.`]));
+  }
   const blocJet = blocDernierJet(etat, d, animer);
   if (blocJet) droite.append(blocJet);
   if (etat.dernierTrajet > 0) {
@@ -151,17 +182,6 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
   return el('div', { class: 'carnet', 'data-test': 'carnet' }, [gauche, droite]);
 }
 
-function pageVide(rubrique: Rubrique): HTMLElement {
-  const nom = RUBRIQUES.find((r) => r.id === rubrique)?.nom ?? '';
-  return el('div', { class: 'carnet', 'data-test': 'carnet' }, [
-    el('section', { class: 'page page-gauche' }, [
-      el('p', { class: 'rubrique' }, [`Carnet · ${nom.toLowerCase()}`]),
-      el('p', { class: 'indication' }, ['Cette page du carnet se remplira à une prochaine étape.']),
-    ]),
-    el('section', { class: 'page page-droite' }),
-  ]);
-}
-
 export function afficherEcranPrincipal(
   racine: HTMLElement,
   etat: Etat,
@@ -169,12 +189,16 @@ export function afficherEcranPrincipal(
   rubrique: Rubrique,
   actions: Actions,
   animerDe = false,
+  selection: Selection = { indice: null, objet: 0 },
 ): void {
   const contenu =
     rubrique === 'recit' ? pagesRecit(etat, d, actions, animerDe)
     : rubrique === 'carte' ? creerCarte(etat, d, actions)
     : rubrique === 'profil' ? creerPageProfil(etat, d)
-    : pageVide(rubrique);
+    : rubrique === 'indices' ? creerPageIndices(etat, d, selection.indice, actions.choisirIndice)
+    : creerPageInventaire(etat, d, selection.objet, {
+        choisir: actions.choisirObjet, utiliser: actions.utiliser, laisser: actions.laisser,
+      });
   // La lumière de la torche et l'état de folie se voient sur le carnet.
   contenu.style.setProperty('--lumiere', String(Math.max(0, Math.min(1, etat.torche / d.reglages.torche.departTours))));
 

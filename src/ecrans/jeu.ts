@@ -1,7 +1,8 @@
 import type { Donnees, Etat } from '../moteur/types';
-import { agir, allerVers, ecrire, nouvellePartie } from '../moteur/labyrinthe';
+import { agir, allerVers, ecrire, nouvellePartie, utiliser } from '../moteur/labyrinthe';
+import { laisser, prendre } from '../moteur/objets';
 import type { Hasard } from '../moteur/hasard';
-import { afficherEcranPrincipal, type Rubrique } from './ecranPrincipal';
+import { afficherEcranPrincipal, type Rubrique, type Selection } from './ecranPrincipal';
 import { afficherEcranFin } from './ecranFin';
 import { afficherChoixProfil } from './choixProfil';
 
@@ -9,11 +10,13 @@ import { afficherChoixProfil } from './choixProfil';
 export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapide: boolean): void {
   let etat: Etat | null = null;
   let rubrique: Rubrique = 'recit';
+  let selection: Selection = { indice: null, objet: 0 };
 
   const choisirProfil = () =>
     afficherChoixProfil(racine, d, (profil) => {
       etat = nouvellePartie(d, profil);
       rubrique = 'recit';
+      selection = { indice: null, objet: 0 };
       dessiner();
     });
 
@@ -48,9 +51,34 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
       },
       ouvrirRubrique: (r) => {
         rubrique = r;
+        if (r === 'indices') selection.indice = null; // le plus récent d'abord
         dessiner();
       },
-    }, animerDe);
+      prendre: (objet) => {
+        if (!etat) return;
+        etat = prendre(etat, d, objet);
+        dessiner();
+      },
+      utiliser: (objet) => {
+        if (!etat) return;
+        etat = utiliser(etat, objet, d);
+        rubrique = 'recit';
+        dessiner();
+      },
+      laisser: (objet) => {
+        if (!etat) return;
+        etat = laisser(etat, d, objet);
+        dessiner();
+      },
+      choisirIndice: (id) => {
+        selection.indice = id;
+        dessiner();
+      },
+      choisirObjet: (position) => {
+        selection.objet = position;
+        dessiner();
+      },
+    }, animerDe, selection);
   };
   dessiner();
 }

@@ -1,0 +1,103 @@
+{
+  "_note": "Objets du MVP. Textes de description repris des maquettes quand ils existent ; les autres sont un premier jet. Placement : voir « trouvailles » dans salles.json. Chiffres (huile, réconfort) : reglages.json.",
+  "objets": [
+    {
+      "id": "huile",
+      "nom": "Huile de torche",
+      "categorie": "huile",
+      "etiquette": "+12 tours",
+      "image": "img/objet-huile.png",
+      "description": "Une fiole d'huile épaisse, bouchée à la cire. De quoi nourrir la flamme encore un moment.",
+      "note": "Tant que la flamme tient, je tiens.",
+      "utiliser": "Verser l'huile dans la torche",
+      "texteUtilise": "Je verse l'huile goutte à goutte. La flamme reprend, haute et claire."
+    },
+    {
+      "id": "lettre-mere",
+      "nom": "Lettre de sa mère",
+      "categorie": "reconfort",
+      "etiquette": "réconfort",
+      "image": "img/objet-lettre-mere.png",
+      "description": "La lettre de sa mère, cent fois relue, pliée dans la doublure de sa veste.",
+      "note": "« Reviens-nous entier. » Elle ne savait pas ce qu'elle demandait.",
+      "utiliser": "Relire la lettre",
+      "texteUtilise": "Je relis la lettre de ma mère, lentement. Sa voix revient avec les mots. Je respire mieux."
+    },
+    {
+      "id": "tabac",
+      "nom": "Blague à tabac et pipe",
+      "categorie": "reconfort",
+      "etiquette": "réconfort",
+      "image": "img/objet-tabac.png",
+      "description": "Une blague de cuir à moitié pleine et une pipe en terre, perdues dans les roseaux.",
+      "note": "L'odeur du tabac, celle des bivouacs.",
+      "utiliser": "Bourrer la pipe",
+      "texteUtilise": "Je bourre la pipe et l'allume à la torche. L'odeur des bivouacs. Un instant, je ne suis plus seul."
+    },
+    {
+      "id": "chapelet",
+      "nom": "Chapelet",
+      "categorie": "reconfort",
+      "etiquette": "réconfort",
+      "description": "Un chapelet de buis aux grains usés, oublié au pied de la grande statue.",
+      "note": "Je ne prie plus depuis longtemps. Mes doigts se souviennent quand même.",
+      "utiliser": "Égrener le chapelet",
+      "texteUtilise": "J'égrène le chapelet sans dire les mots. Le bois est tiède sous mes doigts. Le silence pèse moins."
+    },
+    {
+      "id": "chanson",
+      "nom": "Feuille de chanson",
+      "categorie": "reconfort",
+      "etiquette": "réconfort",
+      "description": "Une feuille imprimée, les couplets d'une chanson de marche, tachée de boue.",
+      "note": "Nous la chantions sur les routes, à pleine voix.",
+      "utiliser": "Fredonner l'air",
+      "texteUtilise": "Je fredonne l'air à mi-voix. Ma propre voix me fait du bien, même ici."
+    },
+    {
+      "id": "cle-bronze",
+      "nom": "Clé de bronze",
+      "categorie": "cle",
+      "etiquette": "ouvre une porte",
+      "image": "img/objet-cle.png",
+      "description": "Une lourde clé de bronze, verdie par les siècles. Elle ouvre une porte de ces cryptes.",
+      "note": "Elle est chaude, comme si quelqu'un venait de la lâcher."
+    },
+    {
+      "id": "amulette",
+      "nom": "Amulette d'Hathor",
+      "categorie": "rituel",
+      "etiquette": "objet rituel",
+      "image": "img/objet-amulette.png",
+      "description": "Faïence bleue, froide malgré la torche. Brandie face à une créature, elle la repousse, mais l'occulte abîme aussi l'esprit.",
+      "note": "Je ne sais pas pourquoi je la garde. Elle me regarde, elle aussi."
+    },
+    {
+      "id": "cocarde",
+      "nom": "Cocarde",
+      "categorie": "trace",
+      "etiquette": "trace humaine",
+      "image": "img/objet-cocarde.png",
+      "garde": true,
+      "description": "Cocarde de laine aux trois couleurs, usée par la poussière. Au revers, brodé : « À mon Lucien ».",
+      "note": "Je ne la laisserai pas ici."
+    },
+    {
+      "id": "plaque",
+      "nom": "Plaque de giberne",
+      "categorie": "trace",
+      "etiquette": "trace humaine",
+      "image": "img/objet-plaque.png",
+      "description": "Plaque de cuivre arrachée à une giberne, tordue, à moitié rongée. On ne lit plus que « …ADIER ».",
+      "note": "Une giberne de notre demi-brigade. J'ai porté la même."
+    },
+    {
+      "id": "lettre-lucien",
+      "nom": "Lettre jamais envoyée",
+      "categorie": "trace",
+      "etiquette": "trace humaine",
+      "description": "Une lettre de ma main, jamais cachetée, adressée à la mère d'un camarade. L'eau a effacé l'adresse.",
+      "note": "Je n'ai jamais su quoi lui dire."
+    }
+  ]
+}

@@ -3,84 +3,443 @@
   "depart": "eveil",
   "salles": [
     {
-      "id": "eveil", "numero": 1, "nom": "L'éveil", "titre": "La salle de l'éveil", "strate": "egypte",
-      "lieu": "Cryptes, salle I", "aller": "à l'éveil",
+      "id": "eveil",
+      "numero": 1,
+      "nom": "L'éveil",
+      "titre": "La salle de l'éveil",
+      "strate": "egypte",
+      "lieu": "Cryptes, salle I",
+      "aller": "à l'éveil",
       "legende": "Pl. I – Salle de l'éveil.",
       "recit": "Je m'éveille sur la pierre froide. Ma torche brûle encore, plantée dans une fente du mur. Près de ma main, une feuille couverte de mon écriture, datée du 4 pluviôse. Je n'ai aucun souvenir de l'avoir écrite.",
-      "actions": ["examiner", "fouiller"],
-      "carte": { "zone": [596, 582, 150, 156], "etiquette": [670, 664] }
+      "actions": [
+        "examiner",
+        "fouiller"
+      ],
+      "carte": {
+        "zone": [
+          596,
+          582,
+          150,
+          156
+        ],
+        "etiquette": [
+          670,
+          664
+        ]
+      },
+      "trouvailles": [
+        {
+          "id": "eveil-note",
+          "action": "examiner",
+          "indices": [
+            "note-datee"
+          ],
+          "texte": "La feuille près de ma main est couverte de mon écriture. Une seule date, soulignée deux fois : 4 pluviôse an VII."
+        },
+        {
+          "id": "eveil-lettre",
+          "action": "fouiller",
+          "objets": [
+            "lettre-mere"
+          ],
+          "texte": "Dans la doublure de ma veste, une lettre pliée. L'écriture de ma mère."
+        }
+      ]
     },
     {
-      "id": "hypostyle", "numero": 2, "nom": "Salle hypostyle", "titre": "La salle hypostyle", "strate": "egypte",
-      "lieu": "Cryptes, salle II", "aller": "à la salle hypostyle",
+      "id": "hypostyle",
+      "numero": 2,
+      "nom": "Salle hypostyle",
+      "titre": "La salle hypostyle",
+      "strate": "egypte",
+      "lieu": "Cryptes, salle II",
+      "aller": "à la salle hypostyle",
       "legende": "Pl. II – Salle hypostyle de Dendérah.",
       "recit": "Des colonnes à tête d'Hathor soutiennent un plafond que ma torche n'atteint pas. Les têtes me regardent. Une odeur de poudre flotte, impossible ici.",
-      "actions": ["examiner", "fouiller", "dechiffrer"],
-      "carte": { "zone": [440, 245, 465, 300], "etiquette": [670, 402] }
+      "actions": [
+        "examiner",
+        "fouiller",
+        "dechiffrer"
+      ],
+      "carte": {
+        "zone": [
+          440,
+          245,
+          465,
+          300
+        ],
+        "etiquette": [
+          670,
+          402
+        ]
+      },
+      "trouvailles": [
+        {
+          "id": "hypostyle-initiales",
+          "action": "examiner",
+          "indices": [
+            "initiales"
+          ],
+          "apaise": true,
+          "texte": "Sur une colonne, à hauteur d'homme, deux lettres grattées au couteau : L. M. Un homme est passé ici avant moi."
+        },
+        {
+          "id": "hypostyle-huile",
+          "action": "fouiller",
+          "objets": [
+            "huile"
+          ],
+          "texte": "Derrière une base de colonne, une fiole d'huile bouchée à la cire."
+        },
+        {
+          "id": "hypostyle-autre",
+          "action": "dechiffrer",
+          "indices": [
+            "fragment-autre"
+          ],
+          "texte": "Deux silhouettes côte à côte. L'une a été grattée, il n'en reste que le contour. Je recopie la scène."
+        }
+      ]
     },
     {
-      "id": "scribes", "numero": 3, "nom": "Les scribes", "titre": "Le couloir des scribes", "strate": "egypte",
-      "lieu": "Cryptes, salle III", "aller": "au couloir des scribes",
+      "id": "scribes",
+      "numero": 3,
+      "nom": "Les scribes",
+      "titre": "Le couloir des scribes",
+      "strate": "egypte",
+      "lieu": "Cryptes, salle III",
+      "aller": "au couloir des scribes",
       "legende": "Pl. III – Couloir des scribes.",
       "recit": "Un couloir étroit, couvert de signes alignés comme des lignes d'écriture. Des scribes peints tendent leurs calames vers moi, comme s'ils attendaient que je dicte.",
-      "actions": ["examiner", "fouiller", "dechiffrer"],
-      "carte": { "zone": [508, 40, 92, 168], "etiquette": [440, 96] }
+      "actions": [
+        "examiner",
+        "fouiller",
+        "dechiffrer"
+      ],
+      "carte": {
+        "zone": [
+          508,
+          40,
+          92,
+          168
+        ],
+        "etiquette": [
+          440,
+          96
+        ]
+      },
+      "trouvailles": [
+        {
+          "id": "scribes-almanach",
+          "action": "examiner",
+          "indices": [
+            "almanach"
+          ],
+          "texte": "Coincée entre deux pierres, une page d'almanach pliée en quatre. Le calendrier de la République, ici."
+        },
+        {
+          "id": "scribes-huile",
+          "action": "fouiller",
+          "objets": [
+            "huile"
+          ],
+          "texte": "Sous des tessons, une fiole d'huile intacte."
+        },
+        {
+          "id": "scribes-bouche",
+          "action": "dechiffrer",
+          "indices": [
+            "fragment-bouche"
+          ],
+          "texte": "Un éclat de relief tombé au sol : un prêtre de profil, la bouche ouverte. Il appelle."
+        }
+      ]
     },
     {
-      "id": "zodiaque", "numero": 4, "nom": "Le zodiaque", "titre": "La chapelle du zodiaque", "strate": "egypte",
-      "lieu": "Cryptes, salle IV", "aller": "au zodiaque",
+      "id": "zodiaque",
+      "numero": 4,
+      "nom": "Le zodiaque",
+      "titre": "La chapelle du zodiaque",
+      "strate": "egypte",
+      "lieu": "Cryptes, salle IV",
+      "aller": "au zodiaque",
       "legende": "Pl. IV – Chapelle du zodiaque.",
       "recit": "Une chapelle basse. Au plafond, un grand cercle d'étoiles et de bêtes sculptées tourne autour d'un centre que je ne peux fixer longtemps. À l'est, une porte de bronze.",
-      "actions": ["examiner", "dechiffrer"],
-      "carte": { "zone": [600, 40, 158, 168], "etiquette": [670, 30] }
+      "actions": [
+        "examiner",
+        "dechiffrer"
+      ],
+      "carte": {
+        "zone": [
+          600,
+          40,
+          158,
+          168
+        ],
+        "etiquette": [
+          670,
+          30
+        ]
+      },
+      "trouvailles": []
     },
     {
-      "id": "offrandes", "numero": 5, "nom": "Les offrandes", "titre": "La salle des offrandes", "strate": "egypte",
-      "lieu": "Cryptes, salle V", "aller": "aux offrandes",
+      "id": "offrandes",
+      "numero": 5,
+      "nom": "Les offrandes",
+      "titre": "La salle des offrandes",
+      "strate": "egypte",
+      "lieu": "Cryptes, salle V",
+      "aller": "aux offrandes",
       "legende": "Pl. V – Salle des offrandes.",
       "recit": "Des tables chargées d'offrandes desséchées : pains de pierre, jarres scellées, fleurs devenues poussière. Ici, rien ne bouge. Je peux enfin reprendre mon souffle.",
-      "actions": ["examiner", "fouiller"],
-      "carte": { "zone": [782, 80, 170, 212], "etiquette": [1100, 130] }
+      "actions": [
+        "examiner",
+        "fouiller"
+      ],
+      "carte": {
+        "zone": [
+          782,
+          80,
+          170,
+          212
+        ],
+        "etiquette": [
+          1100,
+          130
+        ]
+      },
+      "trouvailles": [
+        {
+          "id": "offrandes-oreille",
+          "action": "examiner",
+          "indices": [
+            "fragment-oreille"
+          ],
+          "texte": "Sous une table, un homme gravé, la main à l'oreille. Il écoute, immobile."
+        },
+        {
+          "id": "offrandes-cocarde",
+          "action": "fouiller",
+          "objets": [
+            "cocarde",
+            "amulette"
+          ],
+          "indices": [
+            "cocarde"
+          ],
+          "apaise": true,
+          "texte": "Sous un vase renversé, une cocarde aux trois couleurs. Au revers, brodé : « À mon Lucien ». Près d'elle, une amulette de faïence bleue."
+        }
+      ]
     },
     {
-      "id": "hathor", "numero": 6, "nom": "Sanctuaire d'Hathor", "titre": "Le sanctuaire d'Hathor", "strate": "egypte",
-      "lieu": "Cryptes, salle VI", "aller": "au sanctuaire d'Hathor",
+      "id": "hathor",
+      "numero": 6,
+      "nom": "Sanctuaire d'Hathor",
+      "titre": "Le sanctuaire d'Hathor",
+      "strate": "egypte",
+      "lieu": "Cryptes, salle VI",
+      "aller": "au sanctuaire d'Hathor",
       "legende": "Pl. VI – Sanctuaire d'Hathor.",
       "recit": "Le visage d'Hathor, immense, sourit dans la pénombre. Ses yeux suivent ma torche. Derrière elle, un escalier monte vers une lumière grise.",
-      "actions": ["examiner", "dechiffrer"],
-      "carte": { "zone": [880, 300, 262, 166], "etiquette": [1010, 486] }
+      "actions": [
+        "examiner",
+        "dechiffrer"
+      ],
+      "carte": {
+        "zone": [
+          880,
+          300,
+          262,
+          166
+        ],
+        "etiquette": [
+          1010,
+          486
+        ]
+      },
+      "trouvailles": [
+        {
+          "id": "hathor-chapelet",
+          "action": "examiner",
+          "objets": [
+            "chapelet"
+          ],
+          "texte": "Au pied de la statue, un chapelet de buis. Quelqu'un a prié ici."
+        }
+      ]
     },
     {
-      "id": "marais", "numero": 7, "nom": "Le marais", "titre": "Le marais", "strate": "italie",
-      "lieu": "Sous la faille", "aller": "au marais",
+      "id": "marais",
+      "numero": 7,
+      "nom": "Le marais",
+      "titre": "Le marais",
+      "strate": "italie",
+      "lieu": "Sous la faille",
+      "aller": "au marais",
       "legende": "Pl. VII – Le marais.",
       "recit": "La pierre cède sous mes bottes et devient boue. L'air sent la poudre et l'eau croupie. Des roseaux, partout, et quelque part un tambour qui bat, très loin.",
-      "actions": ["examiner", "fouiller"],
-      "carte": { "zone": [30, 100, 270, 320], "etiquette": [150, 248] }
+      "actions": [
+        "examiner",
+        "fouiller"
+      ],
+      "carte": {
+        "zone": [
+          30,
+          100,
+          270,
+          320
+        ],
+        "etiquette": [
+          150,
+          248
+        ]
+      },
+      "trouvailles": [
+        {
+          "id": "marais-tambour",
+          "action": "arrivee",
+          "indices": [
+            "tambour"
+          ],
+          "fauxIndice": "tambour-faux",
+          "texte": "Le tambour bat, quelque part dans les roseaux. Je note le rythme."
+        },
+        {
+          "id": "marais-plaque",
+          "action": "examiner",
+          "objets": [
+            "plaque"
+          ],
+          "indices": [
+            "plaque"
+          ],
+          "apaise": true,
+          "texte": "Dans la boue, une plaque de cuivre arrachée à une giberne. On ne lit plus que « …ADIER »."
+        },
+        {
+          "id": "marais-tabac",
+          "action": "fouiller",
+          "objets": [
+            "tabac"
+          ],
+          "texte": "Entre les roseaux, une blague à tabac et une pipe en terre."
+        }
+      ]
     },
     {
-      "id": "tente", "numero": 8, "nom": "La tente", "titre": "La tente", "strate": "italie",
-      "lieu": "Sous la faille", "aller": "à la tente",
+      "id": "tente",
+      "numero": 8,
+      "nom": "La tente",
+      "titre": "La tente",
+      "strate": "italie",
+      "lieu": "Sous la faille",
+      "aller": "à la tente",
       "legende": "Pl. VIII – La tente.",
       "recit": "Une tente d'officier, plantée de travers dans la boue. Une lanterne éteinte, une table pliante, un coffre. J'ai déjà dormi ici. Je ne sais plus quand.",
-      "actions": ["examiner", "fouiller"],
-      "carte": { "zone": [290, 200, 150, 330], "etiquette": [352, 300] }
+      "actions": [
+        "examiner",
+        "fouiller"
+      ],
+      "carte": {
+        "zone": [
+          290,
+          200,
+          150,
+          330
+        ],
+        "etiquette": [
+          352,
+          300
+        ]
+      },
+      "trouvailles": [
+        {
+          "id": "tente-chanson",
+          "action": "examiner",
+          "objets": [
+            "chanson"
+          ],
+          "texte": "Sur la table pliante, une feuille de chanson, tachée de boue."
+        },
+        {
+          "id": "tente-lettre",
+          "action": "fouiller",
+          "objets": [
+            "lettre-lucien",
+            "huile"
+          ],
+          "indices": [
+            "lettre-lucien"
+          ],
+          "apaise": true,
+          "texte": "Sous la lanterne, une lettre de ma main, jamais envoyée. Et une fiole d'huile."
+        },
+        {
+          "id": "tente-coffre",
+          "action": "fouiller",
+          "profil": "serrurier",
+          "objets": [
+            "huile"
+          ],
+          "texte": "Le coffre ne résiste pas longtemps à mes doigts. Dedans, une autre fiole d'huile."
+        }
+      ]
     },
     {
-      "id": "pont", "numero": 9, "nom": "Le pont", "titre": "Le pont", "strate": "italie",
-      "lieu": "Sous la faille", "aller": "au pont",
+      "id": "pont",
+      "numero": 9,
+      "nom": "Le pont",
+      "titre": "Le pont",
+      "strate": "italie",
+      "lieu": "Sous la faille",
+      "aller": "au pont",
       "legende": "Pl. IX – Le pont.",
       "recit": "Un pont de bois au-dessus d'un fossé noir. De l'autre côté, la fumée. Quelqu'un m'appelle, en bas, mais je ne distingue pas les mots.",
-      "actions": ["examiner"],
-      "carte": { "zone": [30, 400, 310, 356], "etiquette": [220, 520] }
+      "actions": [
+        "examiner"
+      ],
+      "carte": {
+        "zone": [
+          30,
+          400,
+          310,
+          356
+        ],
+        "etiquette": [
+          220,
+          520
+        ]
+      },
+      "trouvailles": []
     },
     {
-      "id": "sortie", "numero": 10, "nom": "Sortie", "titre": "La sortie", "strate": "les-deux",
-      "lieu": "La sortie", "aller": "vers la sortie", "sortie": true,
+      "id": "sortie",
+      "numero": 10,
+      "nom": "Sortie",
+      "titre": "La sortie",
+      "strate": "les-deux",
+      "lieu": "La sortie",
+      "aller": "vers la sortie",
+      "sortie": true,
       "legende": "Pl. X – La sortie.",
       "recit": "",
       "actions": [],
-      "carte": { "zone": [1128, 296, 216, 176], "etiquette": [1190, 338] }
+      "carte": {
+        "zone": [
+          1128,
+          296,
+          216,
+          176
+        ],
+        "etiquette": [
+          1190,
+          338
+        ]
+      },
+      "trouvailles": []
     }
   ]
 }
