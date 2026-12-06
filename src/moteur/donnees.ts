@@ -15,5 +15,11 @@ export const donneesDuJeu: Donnees = {
   caracteristiques: profilsJson.caracteristiques,
   profils: profilsJson.profils as Donnees['profils'],
   actions: actionsJson.actions as Donnees['actions'],
+  textes: {
+    ecrire: actionsJson.ecrire,
+    regle: actionsJson.regle,
+    hallucinations: actionsJson.hallucinations,
+    etatsProfil: actionsJson.etatsProfil,
+  },
   reglages: reglagesJson as Donnees['reglages'],
 };

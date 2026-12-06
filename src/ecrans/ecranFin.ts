@@ -10,7 +10,9 @@ export function afficherEcranFin(racine: HTMLElement, fin: Fin, rejouer: () => v
   ]);
   if (fin.avertissement) bloc.append(el('p', { class: 'fin-avertissement' }, [fin.avertissement]));
   for (const p of fin.paragraphes) bloc.append(el('p', { class: 'fin-texte' }, [p]));
-  if (fin.ecriture) bloc.append(el('p', { class: 'fin-ecriture' }, [fin.ecriture]));
+  if (fin.ecriture) {
+    bloc.append(el('p', { class: fin.ecritureHallucination ? 'fin-ecriture hallucination' : 'fin-ecriture' }, [fin.ecriture]));
+  }
   bloc.append(el('div', { class: 'fin-boutons' }, [bouton]));
   racine.replaceChildren(
     el('main', { class: `ecran-fin fin-${fin.ambiance}`, 'data-test': `fin-${fin.id}` }, [bloc]),

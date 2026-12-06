@@ -1,8 +1,10 @@
 {
-  "_note": "Actions d'enquête de l'étape 2. Ce qu'elles font trouver (objets, indices) arrive à l'étape 4. Textes : premier jet.",
+  "_note": "Actions d'enquête. Ce qu'elles font trouver (objets, indices) arrive à l'étape 4. Textes : premier jet. Règle d'ouverture et hallucinations : bible.",
   "actions": [
     {
-      "id": "examiner", "libelle": "Examiner la salle", "caracteristique": "intelligence",
+      "id": "examiner",
+      "libelle": "Examiner la salle",
+      "caracteristique": "intelligence",
       "textes": {
         "critique": "Mes yeux s'habituent à la pénombre : je vois tout, jusqu'aux plus petites marques sur la pierre.",
         "reussite": "J'examine chaque recoin avec soin. Rien qui m'aide, pour l'instant.",
@@ -11,7 +13,9 @@
       }
     },
     {
-      "id": "fouiller", "libelle": "Fouiller", "caracteristique": "habilete",
+      "id": "fouiller",
+      "libelle": "Fouiller",
+      "caracteristique": "habilete",
       "textes": {
         "critique": "Mes mains trouvent d'elles-mêmes chaque fente, chaque pierre descellée.",
         "reussite": "Je fouille la poussière et les gravats. Rien, cette fois.",
@@ -20,7 +24,9 @@
       }
     },
     {
-      "id": "dechiffrer", "libelle": "Déchiffrer les inscriptions", "caracteristique": "occultisme",
+      "id": "dechiffrer",
+      "libelle": "Déchiffrer les inscriptions",
+      "caracteristique": "occultisme",
       "textes": {
         "critique": "Les signes s'ordonnent sous mes yeux, comme si quelqu'un me les dictait.",
         "reussite": "Je recopie quelques signes dans mon carnet. Leur sens m'échappe encore.",
@@ -28,5 +34,20 @@
         "grave": "Un signe semble me regarder. Je recule et ma torche frôle la paroi humide : la flamme faiblit."
       }
     }
-  ]
+  ],
+  "ecrire": {
+    "libelle": "Écrire dans le carnet",
+    "texte": "J'écris quelques lignes, lentement. Ma propre écriture me tient compagnie."
+  },
+  "regle": "Le silence et la solitude rongent l'esprit. Les traces humaines apaisent.",
+  "hallucinations": [
+    "Je n'ai vu personne depuis des heures… et pourtant j'entends des pas.",
+    "Une voix appelle mon nom, tout près. Il n'y a personne.",
+    "Une silhouette, au bout du couloir. Elle disparaît quand je lève la torche."
+  ],
+  "etatsProfil": {
+    "lucide": "je suis encore lucide",
+    "trouble": "je me sens troublé",
+    "delirant": "je ne sais plus ce qui est vrai"
+  }
 }

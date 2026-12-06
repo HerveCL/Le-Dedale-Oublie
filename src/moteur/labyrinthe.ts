@@ -1,5 +1,5 @@
 // Règles de déplacement, de temps et de torche. Aucun texte affiché ici.
-import type { Donnees, Etat, Passage } from './types';
+import type { Donnees, EtatFolie, Etat, Passage } from './types';
 import { lancerD100, type Hasard } from './hasard';
 import { resoudreJet } from './de';
 
@@ -9,9 +9,12 @@ export function nouvellePartie(d: Donnees, profil: string): Etat {
     salle: d.depart,
     tour: 0,
     torche: d.reglages.torche.departTours,
+    esprit: d.reglages.esprit.depart,
+    isolement: 0,
     visitees: [d.depart],
     dernierTrajet: 0,
     dernierJet: null,
+    aEcrit: false,
     faites: [],
     fin: null,
   };
@@ -92,10 +95,64 @@ export function chemin(etat: Etat, cible: string, d: Donnees): Chemin | null {
   return { etapes, tours: distance.get(cible) as number };
 }
 
-/** Fait passer un tour : le temps avance, la torche baisse. */
+/** La fin que donnent les jauges (l'Esprit passe avant la torche), ou celle déjà acquise. */
+export function finSelonJauges(e: Etat): Etat {
+  if (e.fin) return e;
+  if (e.esprit <= 0) return { ...e, esprit: 0, fin: 'folie' };
+  if (e.torche <= 0) return { ...e, torche: 0, fin: 'abandon' };
+  return e;
+}
+
+/** La torche est-elle sous le seuil d'alerte ? */
+export function torcheBasse(e: Etat, d: Donnees): boolean {
+  return (e.torche / d.reglages.torche.departTours) * 100 < d.reglages.seuilAlertePourcent;
+}
+
+/** Retire de l'Esprit (jamais sous zéro) et vérifie la fin. */
+export function perdreEsprit(e: Etat, perte: number): Etat {
+  return finSelonJauges({ ...e, esprit: Math.max(0, e.esprit - perte) });
+}
+
+/**
+ * Fait passer un tour : le temps avance, la torche baisse, la solitude pèse (Isolement caché),
+ * et l'Esprit s'use selon l'Isolement et le noir.
+ */
 export function passerUnTour(etat: Etat, d: Donnees): Etat {
-  const torche = Math.max(0, etat.torche - d.reglages.torche.parTour);
-  return { ...etat, tour: etat.tour + 1, torche, fin: torche === 0 ? 'abandon' : etat.fin };
+  const r = d.reglages;
+  let e: Etat = {
+    ...etat,
+    tour: etat.tour + 1,
+    torche: Math.max(0, etat.torche - r.torche.parTour),
+    isolement: etat.isolement + r.isolement.parTour,
+  };
+  const perte = Math.floor(e.isolement / r.isolement.palier) + (torcheBasse(e, d) ? r.esprit.noirParTour : 0);
+  e = { ...e, esprit: Math.max(0, e.esprit - perte) };
+  return finSelonJauges(e);
+}
+
+/** État de folie selon l'Esprit : lucide, troublé, délirant. */
+export function etatFolie(e: Etat, d: Donnees): EtatFolie {
+  if (e.esprit < d.reglages.folie.delirantSous) return 'delirant';
+  if (e.esprit < d.reglages.folie.troubleSous) return 'trouble';
+  return 'lucide';
+}
+
+/** L'Isolement est-il assez haut pour provoquer des hallucinations ? */
+export function hallucine(e: Etat, d: Donnees): boolean {
+  return e.isolement >= d.reglages.isolement.seuilHallucinations;
+}
+
+/** Écrire dans le carnet : un tour, sans dé ; l'Isolement baisse. Une fois par salle. */
+export function ecrire(etat: Etat, d: Donnees): Etat {
+  if (!peutEcrire(etat)) return etat;
+  let e: Etat = { ...etat, dernierTrajet: 0, dernierJet: null, faites: [...etat.faites, `${etat.salle}:ecrire`] };
+  e = passerUnTour(e, d);
+  e = { ...e, isolement: Math.max(0, e.isolement - d.reglages.isolement.ecrire), aEcrit: true };
+  return e;
+}
+
+export function peutEcrire(etat: Etat): boolean {
+  return !etat.fin && !etat.faites.includes(`${etat.salle}:ecrire`);
 }
 
 /**
@@ -107,7 +164,7 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
   if (etat.fin) return etat;
   const trajet = chemin(etat, cible, d);
   if (!trajet) return etat;
-  let e: Etat = { ...etat, dernierTrajet: 0, dernierJet: null };
+  let e: Etat = { ...etat, dernierTrajet: 0, dernierJet: null, aEcrit: false };
   for (const salle of trajet.etapes) {
     const pas = voisins(e.salle, d).find((v) => v.salle === salle) as Voisin;
     for (let t = 0; t < pas.tours; t++) {
@@ -115,8 +172,14 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
       e.dernierTrajet += 1;
       if (e.fin) return e;
     }
+    const dejaSousLaFaille = e.visitees.some((v) => d.salles.find((s) => s.id === v)?.strate === 'italie');
     e.salle = salle;
     if (!e.visitees.includes(salle)) e.visitees = [...e.visitees, salle];
+    // L'impossible : la pierre devient boue, la première fois qu'il passe sous la faille.
+    if (!dejaSousLaFaille && d.salles.find((s) => s.id === salle)?.strate === 'italie') {
+      e = perdreEsprit(e, d.reglages.esprit.impossible);
+      if (e.fin) return e;
+    }
     if (d.salles.find((s) => s.id === salle)?.sortie) return { ...e, fin: 'sortir-ignorant' };
   }
   return e;
@@ -142,15 +205,18 @@ export function agir(etat: Etat, actionId: string, d: Donnees, hasard: Hasard): 
   if (!actionsPossibles(etat, d).includes(actionId)) return etat;
   const action = d.actions.find((a) => a.id === actionId);
   if (!action) return etat;
-  let e: Etat = { ...etat, dernierTrajet: 0, faites: [...etat.faites, `${etat.salle}:${actionId}`] };
+  let e: Etat = { ...etat, dernierTrajet: 0, aEcrit: false, faites: [...etat.faites, `${etat.salle}:${actionId}`] };
   for (let t = 0; t < d.reglages.actions.tours; t++) e = passerUnTour(e, d);
   const valeur = valeurCaracteristique(etat, action.caracteristique, d);
   const de = lancerD100(hasard);
   const resultat = resoudreJet(valeur, de, d.reglages);
   e.dernierJet = { action: actionId, caracteristique: action.caracteristique, valeur, de, resultat };
-  if (resultat === 'grave' && !e.fin) {
-    const torche = Math.max(0, e.torche - d.reglages.de.echecGraveTorche);
-    e = { ...e, torche, fin: torche === 0 ? 'abandon' : e.fin };
+  if (e.fin) return e;
+  // L'occulte abîme toujours un peu ; un échec grave coûte de l'esprit et affaiblit la torche.
+  let perte = actionId === 'dechiffrer' ? d.reglages.esprit.dechiffrer[resultat] : 0;
+  if (resultat === 'grave') {
+    perte = Math.max(perte, d.reglages.esprit.echecGrave);
+    e = { ...e, torche: Math.max(0, e.torche - d.reglages.de.echecGraveTorche) };
   }
-  return e;
+  return perdreEsprit(e, perte);
 }

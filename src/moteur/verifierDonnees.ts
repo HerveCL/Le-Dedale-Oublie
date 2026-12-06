@@ -54,7 +54,7 @@ export function verifierDonnees(d: Donnees): string[] {
       if (!caracs.has(c)) problemes.push(`Le profil « ${p.id} » cite une caractéristique inconnue : « ${c} »`);
     }
   }
-  for (const id of ['abandon', 'sortir-ignorant']) {
+  for (const id of ['folie', 'abandon', 'sortir-ignorant']) {
     if (!d.fins.some((f) => f.id === id)) problemes.push(`Fin manquante : « ${id} »`);
   }
   return problemes;

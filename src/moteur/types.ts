@@ -31,10 +31,20 @@ export interface Fin {
   avertissement?: string;
   paragraphes: string[];
   ecriture?: string;
+  ecritureHallucination?: boolean;
 }
 
 export interface Reglages {
-  esprit: { depart: number; maximum: number };
+  esprit: {
+    depart: number;
+    maximum: number;
+    impossible: number;
+    noirParTour: number;
+    echecGrave: number;
+    dechiffrer: Record<Resultat, number>;
+  };
+  isolement: { parTour: number; palier: number; ecrire: number; seuilHallucinations: number };
+  folie: { troubleSous: number; delirantSous: number };
   torche: { departTours: number; huileTours: number; parTour: number };
   seuilAlertePourcent: number;
   motsAlerte: { esprit: string; torche: string };
@@ -88,19 +98,32 @@ export interface Donnees {
   caracteristiques: Caracteristique[];
   profils: Profil[];
   actions: Action[];
+  textes: TextesDuJeu;
   reglages: Reglages;
 }
 
-export type IdFin = 'abandon' | 'sortir-ignorant';
+export interface TextesDuJeu {
+  ecrire: { libelle: string; texte: string };
+  regle: string;
+  hallucinations: string[];
+  etatsProfil: Record<EtatFolie, string>;
+}
+
+export type EtatFolie = 'lucide' | 'trouble' | 'delirant';
+
+export type IdFin = 'folie' | 'abandon' | 'sortir-ignorant';
 
 export interface Etat {
   profil: string;
   salle: string;
   tour: number; // tours écoulés depuis le début
   torche: number; // tours de lumière restants
+  esprit: number;
+  isolement: number; // caché, jamais affiché
   visitees: string[];
   dernierTrajet: number; // tours du dernier déplacement (0 si la dernière action n'était pas une marche)
   dernierJet: Jet | null;
+  aEcrit: boolean; // la dernière action était « écrire dans le carnet »
   faites: string[]; // actions déjà tentées, sous la forme « salle:action »
   fin: IdFin | null;
 }

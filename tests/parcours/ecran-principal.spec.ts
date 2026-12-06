@@ -9,8 +9,11 @@ test("l'écran principal s'ouvre à l'éveil, sans erreur, comme la maquette", a
   await expect(page.getByTestId('ecran-principal')).toBeVisible();
   await expect(page.getByTestId('titre-salle')).toHaveText("La salle de l'éveil");
   await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 0');
-  await expect(page.getByTestId('jauge-esprit')).toContainText('100 %');
-  await expect(page.getByTestId('jauge-torche')).toContainText('100 %');
+  // Jauges sans chiffre (décision d'Hervé)
+  await expect(page.getByTestId('jauge-esprit')).not.toContainText('%');
+  await expect(page.getByTestId('jauge-torche')).not.toContainText('%');
+  await expect(page.getByTestId('regle')).toHaveText("Le silence et la solitude rongent l'esprit. Les traces humaines apaisent.");
+  await expect(page.getByTestId('ecran-principal')).toHaveAttribute('data-folie', 'lucide');
   await expect(page.getByTestId('planche')).toContainText('Pl. I – Salle de l');
   await expect(page.getByTestId('aller-hypostyle')).toContainText('2 tours');
   for (const id of ['recit', 'carte', 'indices', 'inventaire', 'profil']) {

@@ -1,5 +1,5 @@
 import type { Donnees, Etat } from '../moteur/types';
-import { agir, allerVers, nouvellePartie } from '../moteur/labyrinthe';
+import { agir, allerVers, ecrire, nouvellePartie } from '../moteur/labyrinthe';
 import type { Hasard } from '../moteur/hasard';
 import { afficherEcranPrincipal, type Rubrique } from './ecranPrincipal';
 import { afficherEcranFin } from './ecranFin';
@@ -40,6 +40,11 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
         if (!etat) return;
         etat = agir(etat, action, d, hasard);
         dessiner(!rapide);
+      },
+      ecrire: () => {
+        if (!etat) return;
+        etat = ecrire(etat, d);
+        dessiner();
       },
       ouvrirRubrique: (r) => {
         rubrique = r;

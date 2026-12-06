@@ -39,12 +39,14 @@ test('choisir un profil, voir ses chances, lancer le dé', async ({ page }) => {
   await expect(page.getByTestId('resultat-jet')).toHaveText(attendu);
   await expect(page.getByTestId('texte-jet')).not.toBeEmpty();
   await expect(page.getByTestId('agir-examiner')).toHaveCount(0); // déjà tenté ici
+  await expect(page.getByTestId('etat-profil')).toHaveCount(0);
   await verifierMiseEnPage(page);
   await capturer(page, '12-jet-de-de');
 
   // Rubrique Profil : métier et caractéristiques, jamais l'atout
   await page.getByTestId('signet-profil').click();
   await expect(page.getByTestId('nom-profil')).toHaveText('Agent de police');
+  await expect(page.getByTestId('etat-profil')).toContainText('je suis encore lucide');
   await expect(page.getByTestId('carac-intelligence')).toContainText('Intelligence ✶');
   await expect(page.getByTestId('carac-intelligence')).toContainText('65 %');
   await expect(page.getByTestId('carac-occultisme')).toContainText('Occultisme ▾');
@@ -54,14 +56,14 @@ test('choisir un profil, voir ses chances, lancer le dé', async ({ page }) => {
   surveillance.verifier();
 });
 
-test('la même graine donne le même jet ; la salle hypostyle tient sur la page avec 7 choix', async ({ page }) => {
+test('la même graine donne le même jet ; la salle hypostyle tient sur la page avec 8 choix', async ({ page }) => {
   const jets: string[] = [];
   for (let i = 0; i < 2; i++) {
     await page.goto('/?graine=11&rapide');
     await page.getByTestId('choisir-copiste').click();
     await page.getByTestId('descendre').click();
     await page.getByTestId('aller-hypostyle').click();
-    await expect(page.locator('.liste-choix .choix')).toHaveCount(7);
+    await expect(page.locator('.liste-choix .choix')).toHaveCount(8); // 3 actions, écrire, 4 passages
     await verifierMiseEnPage(page);
     await page.getByTestId('agir-dechiffrer').click();
     jets.push((await page.getByTestId('dernier-jet').textContent()) ?? '');

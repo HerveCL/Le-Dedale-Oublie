@@ -2,16 +2,32 @@
   "_note": "Textes des maquettes (premier jet). « Saint-Rémy, 1807 » remplacé par « Charenton, 1805 » pour suivre la bible.",
   "fins": [
     {
-      "id": "abandon", "ambiance": "noir",
-      "surtitre": "Fin · l'abandon", "titre": "La torche s'est éteinte",
+      "id": "folie",
+      "ambiance": "abime",
+      "surtitre": "Fin · folie",
+      "titre": "Le dédale l'a gardé",
+      "paragraphes": [
+        "Charenton, 1805. Le lieutenant ne reconnaît plus personne.",
+        "Il compte les colonnes de sa chambre. Il y en a toujours une de trop."
+      ],
+      "ecriture": "les têtes d'Hathor me regardent elles me regardent elles",
+      "ecritureHallucination": true
+    },
+    {
+      "id": "abandon",
+      "ambiance": "noir",
+      "surtitre": "Fin · l'abandon",
+      "titre": "La torche s'est éteinte",
       "paragraphes": [
         "Charenton, 1805. Le lieutenant reste assis dans le noir de sa cellule et ne lutte plus.",
         "On laisse une bougie près de lui. Il ne la regarde pas."
       ]
     },
     {
-      "id": "sortir-ignorant", "ambiance": "nuit",
-      "surtitre": "Fin · sortir ignorant", "titre": "Une rémission fragile",
+      "id": "sortir-ignorant",
+      "ambiance": "nuit",
+      "surtitre": "Fin · sortir ignorant",
+      "titre": "Une rémission fragile",
       "avertissement": "Votre carnet n'a pas réuni tous les indices clés. Une autre vérité vous attend.",
       "paragraphes": [
         "Charenton, 1805. Le lieutenant mange, dort, répond poliment. Le docteur note une amélioration.",
