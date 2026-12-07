@@ -1,5 +1,5 @@
 // Règles de déplacement, de temps et de torche. Aucun texte affiché ici.
-import type { Donnees, EtatFolie, Etat, Passage } from './types';
+import type { Donnees, EtatFolie, Etat, Fin, Passage, VarianteFin } from './types';
 import { lancerD100, type Hasard } from './hasard';
 import { resoudreJet } from './de';
 import { apaisement, effacerFauxIndices, peutUtiliser, trouvaillesRestantes, trouver } from './objets';
@@ -26,19 +26,39 @@ export function nouvellePartie(d: Donnees, profil: string): Etat {
     nouvelles: [],
     restesAuSol: [],
     objetUtilise: null,
+    enigmes: [],
+    essais: {},
+    derniereEnigme: null,
   };
 }
 
 /** Au début de chaque action, on oublie ce que racontait la précédente. */
-function nouvelleAction(e: Etat): Etat {
-  return { ...e, dernierTrajet: 0, dernierJet: null, aEcrit: false, nouvelles: [], restesAuSol: [], objetUtilise: null };
+export function nouvelleAction(e: Etat): Etat {
+  return {
+    ...e, dernierTrajet: 0, dernierJet: null, aEcrit: false, nouvelles: [], restesAuSol: [], objetUtilise: null,
+    derniereEnigme: null,
+  };
 }
 
-/** Un passage est-il praticable ? La faille s'ouvre si le lieutenant porte la cocarde (énigmes et clé : étape 5). */
-export function passageOuvert(p: Passage, d: Donnees, e: Etat): boolean {
+/** Variantes d'une fin selon ce qu'il porte ou a trouvé (l'amulette gardée, la lettre lue). */
+export function variantesFin(e: Etat, fin: Fin): VarianteFin[] {
+  return (fin.variantes ?? []).filter((v) => e.inventaire.includes(v.si) || e.indices.includes(v.si));
+}
+
+/** A-t-il la vérité ? Les 4 indices des énigmes et au moins une des deux traces (bible). */
+export function aLaVerite(e: Etat, d: Donnees): boolean {
+  const v = d.reglages.verite;
+  return v.indices.every((i) => e.indices.includes(i)) && v.traces.some((i) => e.indices.includes(i));
+}
+
+/**
+ * Un passage est-il praticable ? La faille s'ouvre avec la cocarde, la porte de bronze avec la clé,
+ * les autres passages quand leur énigme est résolue.
+ */
+export function passageOuvert(p: Passage, _d: Donnees, e: Etat): boolean {
   if (p.condition === 'libre') return true;
-  if (p.condition === 'cocarde') return e.inventaire.includes('cocarde');
-  return d.reglages.provisoire.passagesFermesOuverts;
+  if (p.condition === 'cocarde' || p.condition === 'cle-bronze') return e.inventaire.includes(p.condition);
+  return e.enigmes.includes(p.condition);
 }
 
 export interface Voisin {
@@ -195,7 +215,7 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
       e = perdreEsprit(e, d.reglages.esprit.impossible);
       if (e.fin) return e;
     }
-    if (d.salles.find((s) => s.id === salle)?.sortie) return { ...e, fin: 'sortir-ignorant' };
+    if (d.salles.find((s) => s.id === salle)?.sortie) return { ...e, fin: aLaVerite(e, d) ? 'verite' : 'sortir-ignorant' };
     // Ce qu'on entend ou voit en arrivant (le tambour du marais).
     e = trouver(e, d, 'arrivee');
   }

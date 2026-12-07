@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { donneesDuJeu } from '../../src/moteur/donnees';
 import { allerVers, chemin, ecrire, nouvellePartie, passerUnTour, sallesConnues, voisins } from '../../src/moteur/labyrinthe';
-import type { Donnees } from '../../src/moteur/types';
 
 const d = donneesDuJeu;
 const sansCocarde = nouvellePartie(d, 'antiquaire');
-const avecCocarde = { ...sansCocarde, inventaire: ['cocarde'] };
-const fermes: Donnees = { ...d, reglages: { ...d.reglages, provisoire: { passagesFermesOuverts: false } } };
+const avecCocarde = { ...sansCocarde, inventaire: ['cocarde', 'cle-bronze'], enigmes: ['enigme-1', 'enigme-2', 'enigme-3', 'enigme-4'] };
 
 describe('début de partie', () => {
   it("commence à l'éveil, tour 0, torche à 30 tours", () => {
@@ -27,11 +25,18 @@ describe('plan du labyrinthe (bible)', () => {
   it('les scribes ne se rejoignent que par le zodiaque', () => {
     expect(voisins('scribes', d, avecCocarde).map((x) => x.salle)).toEqual(['zodiaque']);
   });
-  it("les passages fermés (bronze, faille, pont, sorties) restent fermés quand l'option provisoire est coupée", () => {
-    expect(voisins('hypostyle', fermes, sansCocarde).map((x) => x.salle).sort()).toEqual(['eveil', 'hathor', 'zodiaque']);
-    expect(voisins('hathor', fermes, avecCocarde).map((x) => x.salle)).toEqual(['hypostyle']);
-    expect(voisins('zodiaque', fermes, avecCocarde).map((x) => x.salle).sort()).toEqual(['hypostyle', 'scribes']);
-    expect(voisins('tente', fermes, avecCocarde).map((x) => x.salle)).toEqual(['marais']);
+  it('au début, les passages fermés (bronze, faille, pont, sorties) restent fermés', () => {
+    expect(voisins('hypostyle', d, sansCocarde).map((x) => x.salle).sort()).toEqual(['eveil', 'hathor', 'zodiaque']);
+    expect(voisins('hathor', d, sansCocarde).map((x) => x.salle)).toEqual(['hypostyle']);
+    expect(voisins('zodiaque', d, sansCocarde).map((x) => x.salle).sort()).toEqual(['hypostyle', 'scribes']);
+    expect(voisins('tente', d, sansCocarde).map((x) => x.salle)).toEqual(['marais']);
+  });
+  it('chaque énigme ouvre son passage ; la clé de bronze ouvre la porte des offrandes', () => {
+    const avec = (enigmes: string[], inventaire: string[] = []) => ({ ...sansCocarde, enigmes, inventaire });
+    expect(voisins('zodiaque', d, avec([], ['cle-bronze'])).map((x) => x.salle)).toContain('offrandes');
+    expect(voisins('hathor', d, avec(['enigme-2'])).map((x) => x.salle)).toContain('sortie');
+    expect(voisins('tente', d, avec(['enigme-3'])).map((x) => x.salle)).toContain('pont');
+    expect(voisins('pont', d, avec(['enigme-4'])).map((x) => x.salle)).toContain('sortie');
   });
   it('la faille vers le marais ne s\'ouvre que si le lieutenant porte la cocarde', () => {
     expect(voisins('hypostyle', d, sansCocarde).map((x) => x.salle)).not.toContain('marais');
@@ -62,7 +67,7 @@ describe('déplacement et temps', () => {
     expect(e).toMatchObject({ salle: 'eveil', tour: 8, torche: 22, dernierTrajet: 4 });
   });
   it('on ne traverse pas une salle jamais visitée pour aller plus loin', () => {
-    let e = allerVers(nouvellePartie(d, 'antiquaire'), 'hypostyle', d);
+    let e = allerVers({ ...nouvellePartie(d, 'antiquaire'), enigmes: ['enigme-2'] }, 'hypostyle', d);
     expect(chemin(e, 'scribes', d)).toBeNull(); // il faut d'abord passer par le zodiaque
     e = allerVers(e, 'hathor', d);
     expect(chemin(e, 'sortie', d)).toEqual({ etapes: ['sortie'], tours: 2 });
@@ -95,7 +100,7 @@ describe('torche et fin « L’abandon »', () => {
     expect(passerUnTour(e, d).torche).toBe(0);
   });
   it('en écrivant dans le carnet à chaque salle, la torche s’éteint au tour 30 : « L’abandon »', () => {
-    let e = ecrire(nouvellePartie(d, 'chirurgien'), d);
+    let e = ecrire({ ...nouvellePartie(d, 'chirurgien'), inventaire: ['cle-bronze'] }, d);
     const route = ['hypostyle', 'zodiaque', 'scribes', 'zodiaque', 'offrandes', 'zodiaque', 'hypostyle', 'hathor',
       'hypostyle', 'eveil', 'hypostyle', 'eveil', 'hypostyle', 'eveil', 'hypostyle'];
     for (const s of route) {
@@ -111,17 +116,24 @@ describe('torche et fin « L’abandon »', () => {
 
 describe('sortie', () => {
   it('atteindre la sortie sans indices clés : fin « Sortir ignorant »', () => {
-    let e = nouvellePartie(d, 'antiquaire');
+    let e = { ...nouvellePartie(d, 'antiquaire'), enigmes: ['enigme-2'] };
     for (const s of ['hypostyle', 'hathor', 'sortie']) e = allerVers(e, s, d);
     expect(e.fin).toBe('sortir-ignorant');
     expect(e.tour).toBe(6);
     expect(e.torche).toBe(24);
   });
   it('si la torche s’éteint au dernier pas avant la sortie, c’est l’abandon', () => {
-    let e = nouvellePartie(d, 'antiquaire');
+    let e = { ...nouvellePartie(d, 'antiquaire'), enigmes: ['enigme-2'] };
     for (const s of ['hypostyle', 'hathor']) e = allerVers(e, s, d);
     e = { ...e, torche: 2 };
     e = allerVers(e, 'sortie', d);
     expect(e.fin).toBe('abandon');
+  });
+  it('atteindre la sortie avec les 4 indices des énigmes et une trace : « Sortir avec la vérité »', () => {
+    const base = { ...nouvellePartie(d, 'antiquaire'), enigmes: ['enigme-2'], indices: ['date', 'voix', 'nom', 'pont'] };
+    const aller = (e: typeof base) => ['hypostyle', 'hathor', 'sortie'].reduce((x, s) => allerVers(x, s, d), e);
+    expect(aller(base).fin).toBe('sortir-ignorant'); // sans trace
+    expect(aller({ ...base, indices: [...base.indices, 'cocarde'] }).fin).toBe('verite');
+    expect(aller({ ...base, indices: ['date', 'voix', 'nom', 'lettre-lucien'] }).fin).toBe('sortir-ignorant'); // sans V4
   });
 });

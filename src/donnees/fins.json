@@ -1,5 +1,5 @@
 {
-  "_note": "Textes des maquettes (premier jet). « Saint-Rémy, 1807 » remplacé par « Charenton, 1805 » pour suivre la bible.",
+  "_note": "Textes des maquettes (premier jet). « Saint-Rémy, 1807 » remplacé par « Charenton, 1805 » pour suivre la bible. Fin vérité : texte de la maquette (Saint-Rémy 1807 → Charenton 1805). Variantes : paragraphe ajouté si la lettre a été trouvée (premier jet), amulette seulement s'il l'a gardée (bible).",
   "fins": [
     {
       "id": "folie",
@@ -34,6 +34,26 @@
         "La nuit, il entend encore un tambour qu'il ne sait pas nommer."
       ],
       "ecriture": "Il y a un nom que je n'ose pas écrire…"
+    },
+    {
+      "id": "verite",
+      "ambiance": "aube",
+      "surtitre": "Fin · sortir avec la vérité",
+      "titre": "Le tambour s'est tu",
+      "paragraphes": [
+        "Charenton, 1805. Au matin, le lieutenant a parlé pour la première fois. Il a dit un nom : Lucien Mercadier.",
+        "Il a eu peur, sur le pont. Il n'était pas un lâche. Il était un homme."
+      ],
+      "variantes": [
+        {
+          "si": "lettre-lucien",
+          "paragraphe": "Le soir, il a demandé une plume et du papier. Il a écrit à une mère, enfin."
+        },
+        {
+          "si": "amulette",
+          "ecriture": "Dans sa main fermée, une amulette de faïence bleue. Personne ne sait d'où elle vient."
+        }
+      ]
     }
   ]
 }

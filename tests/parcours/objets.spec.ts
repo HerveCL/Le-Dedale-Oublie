@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { capturer, surveiller } from './surveillance';
-import { aller, commencer, verifierMiseEnPage } from './aides';
+import { aller, commencer, ouvrirPorteDeBronze, verifierMiseEnPage } from './aides';
 
 /** Tente une action jusqu'à ce qu'elle réussisse (elle disparaît quand tout est trouvé). */
 async function reussir(page: Page, action: string): Promise<void> {
@@ -43,6 +43,7 @@ test('objets, traces et indices : trouver, noter, utiliser, laisser', async ({ p
   await reussir(page, 'fouiller');
   await reussir(page, 'dechiffrer');
   await aller(page, 'zodiaque');
+  await ouvrirPorteDeBronze(page);
   await aller(page, 'offrandes');
   await reussir(page, 'examiner');
   await reussir(page, 'fouiller');
@@ -53,7 +54,7 @@ test('objets, traces et indices : trouver, noter, utiliser, laisser', async ({ p
 
   // Notes : liste à gauche, détail à droite ; le plus récent est montré d'abord
   await page.getByTestId('signet-indices').click();
-  await expect(page.getByTestId('liste-indices').locator('button')).toHaveCount(5);
+  await expect(page.getByTestId('liste-indices').locator('button')).toHaveCount(6); // dont « La date » du zodiaque
   await expect(page.getByTestId('titre-indice')).toHaveText('La cocarde');
   await page.getByTestId('indice-initiales').click();
   await expect(page.getByTestId('titre-indice')).toHaveText('Initiales L. M.');
@@ -64,10 +65,10 @@ test('objets, traces et indices : trouver, noter, utiliser, laisser', async ({ p
   await expect(page.getByTestId('page-droite').getByTestId('planche')).toContainText('Feuillet manuscrit');
   await verifierMiseEnPage(page);
 
-  // Paquetage : lettre, huile, cocarde, amulette
+  // Paquetage : lettre, huile, clé de bronze, cocarde, amulette
   await page.getByTestId('signet-inventaire').click();
-  await expect(page.getByTestId('place-libre')).toHaveCount(2);
-  await expect(page.getByTestId('places')).toHaveText('Quatre places sur six.');
+  await expect(page.getByTestId('place-libre')).toHaveCount(1);
+  await expect(page.getByTestId('places')).toHaveText('Cinq places sur six. Pour prendre autre chose, il faudra laisser quelque chose.');
   await page.getByTestId('objet-amulette').click();
   await expect(page.getByTestId('titre-objet')).toHaveText("Amulette d'Hathor");
   await expect(page.getByTestId('utiliser')).toHaveCount(0);
@@ -114,6 +115,7 @@ test('Esprit bas au marais : le faux rythme du tambour, sur un feuillet taché',
   await aller(page, 'hypostyle');
   await reussir(page, 'fouiller'); // une fiole d'huile
   await aller(page, 'zodiaque');
+  await ouvrirPorteDeBronze(page);
   await aller(page, 'offrandes');
   await reussir(page, 'fouiller'); // la cocarde
   await aller(page, 'zodiaque');

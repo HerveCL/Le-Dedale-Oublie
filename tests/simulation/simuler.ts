@@ -1,88 +1,146 @@
-// Parties simulées : un joueur automatique joue des parties au hasard (avec graine), pour chaque profil,
-// et vérifie qu'aucune ne se bloque et que les fins prévues à cette étape sont atteignables.
+// Parties simulées, pour chaque profil :
+// - un joueur au hasard (500 parties) : aucune partie ne doit se bloquer, les fins folie, abandon et
+//   sortie ignorante doivent arriver ;
+// - un joueur appliqué (500 parties) : il enquête, résout les énigmes et doit sortir avec la vérité,
+//   en un nombre de tours proche des repères de reglages.json.
 import { donneesDuJeu } from '../../src/moteur/donnees';
 import { actionsPossibles, agir, allerVers, ecrire, nouvellePartie, peutEcrire, utiliser, voisins } from '../../src/moteur/labyrinthe';
 import { laisser, peutLaisser, peutUtiliser, placesLibres, prendre } from '../../src/moteur/objets';
-import { creerHasard } from '../../src/moteur/hasard';
+import { coutVision, enigmeDeLaSalle, optionsReflexion, placesFixes, reponseJouable, tenterDe, tenterReflexion, tenterVision } from '../../src/moteur/enigmes';
+import { creerHasard, type Hasard } from '../../src/moteur/hasard';
 import type { Etat } from '../../src/moteur/types';
 
 const d = donneesDuJeu;
 const PARTIES_PAR_PROFIL = 500;
-const LIMITE_ACTIONS = 500;
+const LIMITE_ACTIONS = 600;
+const TOLERANCE = 0.25; // écart permis autour des repères de durée
 const erreurs: string[] = [];
+const moyenne = (l: number[]) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0);
 
+/** Ramasse ce qui est au sol (gratuit), en laissant parfois un objet pour faire de la place. */
+function ranger(e: Etat, hasard: Hasard, toujours = false): Etat {
+  const auSol = e.sol[e.salle] ?? [];
+  if (auSol.length > 0 && placesLibres(e, d) === 0 && (toujours || hasard() < 0.5)) {
+    const lacher = e.inventaire.find((o) => e.utilises.includes(o)) ?? (toujours ? undefined : e.inventaire.find((o) => peutLaisser(e, d, o)));
+    if (lacher) e = laisser(e, d, lacher);
+  }
+  for (const o of [...(e.sol[e.salle] ?? [])]) e = prendre(e, d, o);
+  return e;
+}
+
+// ---------- Joueur au hasard ----------
+function partieAuHasard(profil: string, n: number): { e: Etat; erreur?: string } {
+  const hasard = creerHasard(n + 1);
+  const deDuJeu = creerHasard(100000 + n);
+  let e: Etat = nouvellePartie(d, profil);
+  for (let actions = 0; !e.fin; actions++) {
+    if (actions > LIMITE_ACTIONS) return { e, erreur: 'ne se termine jamais' };
+    e = ranger(e, hasard);
+    const en = enigmeDeLaSalle(e, d);
+    const choix = [
+      ...actionsPossibles(e, d).map((a) => ({ type: 'agir' as const, id: a })),
+      ...voisins(e.salle, d, e).map((v) => ({ type: 'aller' as const, id: v.salle })),
+      ...(peutEcrire(e) ? [{ type: 'ecrire' as const, id: 'ecrire' }] : []),
+      ...[...new Set(e.inventaire)].filter((o) => peutUtiliser(e, d, o)).map((o) => ({ type: 'utiliser' as const, id: o })),
+      ...(en ? (['reflexion', 'de', 'vision'] as const).map((v) => ({ type: v, id: en.id })) : []),
+    ];
+    if (choix.length === 0) return { e, erreur: `bloquée dans « ${e.salle} »` };
+    const c = choix[Math.floor(hasard() * choix.length)];
+    const avant = e;
+    if (c.type === 'reflexion' && en) {
+      const options = optionsReflexion(e, en);
+      const reponse = en.type === 'zodiaque'
+        ? [options[Math.floor(hasard() * options.length)], String(1 + Math.floor(hasard() * 3))]
+        : en.solution.map((s, i) => (placesFixes(e, en).includes(i) ? s : options[Math.floor(hasard() * options.length)]));
+      if (!reponseJouable(e, en, reponse)) continue;
+      e = tenterReflexion(e, en.id, reponse, d);
+    } else if (c.type === 'de') e = tenterDe(e, c.id, d, deDuJeu);
+    else if (c.type === 'vision') e = tenterVision(e, c.id, d);
+    else if (c.type === 'agir') e = agir(e, c.id, d, deDuJeu);
+    else if (c.type === 'ecrire') e = ecrire(e, d);
+    else if (c.type === 'utiliser') e = utiliser(e, c.id, d);
+    else e = allerVers(e, c.id, d);
+    if (e === avant || e.tour <= avant.tour) return { e, erreur: `le choix « ${c.type} ${c.id} » ne fait rien` };
+  }
+  return { e };
+}
+
+// ---------- Joueur appliqué ----------
+// Ce qu'il cherche dans chaque salle (il ne fouille pas tout : la torche ne le permet pas).
+const CHERCHE: Record<string, string[]> = {
+  eveil: ['examiner', 'fouiller'], hypostyle: ['fouiller', 'dechiffrer', 'examiner'], scribes: ['examiner', 'fouiller', 'dechiffrer'],
+  offrandes: ['fouiller', 'examiner'], marais: ['fouiller'], tente: ['fouiller'],
+};
+const ROUTE = ['eveil', 'hypostyle', 'zodiaque', 'scribes', 'zodiaque', 'offrandes', 'zodiaque', 'hypostyle', 'hathor',
+  'hypostyle', 'marais', 'tente', 'pont', 'sortie'];
+
+function soigner(e: Etat): Etat {
+  for (const o of [...new Set(e.inventaire)]) {
+    if (e.fin) return e;
+    if (o === 'huile' && e.torche <= d.reglages.torche.maximum - d.reglages.torche.huileTours && peutUtiliser(e, d, o)) e = utiliser(e, o, d);
+    else if (o !== 'huile' && e.esprit < 70 && peutUtiliser(e, d, o)) e = utiliser(e, o, d);
+  }
+  return e;
+}
+
+function partieAppliquee(profil: string, n: number): Etat {
+  const hasard = creerHasard(200000 + n);
+  let e = nouvellePartie(d, profil);
+  for (const salle of ROUTE) {
+    if (e.fin) break;
+    if (salle !== e.salle) e = allerVers(e, salle, d);
+    for (const action of CHERCHE[salle] ?? []) {
+      for (let essais = 0; !e.fin && essais < (action === 'dechiffrer' ? 2 : 6) && actionsPossibles(e, d).includes(action); essais++) {
+        e = soigner(ranger(agir(e, action, d, hasard), hasard, true));
+      }
+    }
+    if (!e.fin && e.isolement >= 8 && peutEcrire(e)) e = ecrire(e, d);
+    for (let essais = 0; !e.fin && enigmeDeLaSalle(e, d) && essais < 20; essais++) {
+      const en = enigmeDeLaSalle(e, d)!;
+      // Il connaît la réponse s'il a les indices ; sinon la vision s'il a l'Esprit pour, ou le dé.
+      const sait = en.type === 'zodiaque' ? e.indices.includes('note-datee') && (e.indices.includes('almanach') || profil === 'copiste')
+        : en.type === 'tambour' ? e.indices.includes('tambour') || e.indices.includes('lettre-lucien')
+        : reponseJouable(e, en, en.solution);
+      if (sait) e = tenterReflexion(e, en.id, en.solution, d);
+      else if (e.esprit < coutVision(e, en) + 30 && essais < 2) e = tenterDe(e, en.id, d, hasard);
+      else e = tenterVision(e, en.id, d);
+      e = soigner(ranger(e, hasard, true));
+    }
+  }
+  return e;
+}
+
+// ---------- Rapport ----------
 for (const profil of d.profils) {
-  const fins: Record<string, number> = {};
-  const durees: Record<string, number[]> = {};
-  const resultats: Record<string, number> = {};
-  const indicesTrouves: number[] = [];
-  let sousLaFaille = 0;
+  const fins: Record<string, number[]> = {};
   for (let n = 0; n < PARTIES_PAR_PROFIL; n++) {
-    const hasard = creerHasard(n + 1);
-    const deDuJeu = creerHasard(100000 + n);
-    let e: Etat = nouvellePartie(d, profil.id);
-    let actions = 0;
-    while (!e.fin) {
-      const choix = [
-        ...actionsPossibles(e, d).map((a) => ({ type: 'agir' as const, id: a })),
-        ...voisins(e.salle, d, e).map((v) => ({ type: 'aller' as const, id: v.salle })),
-        ...(peutEcrire(e) ? [{ type: 'ecrire' as const, id: 'ecrire' }] : []),
-        ...[...new Set(e.inventaire)].filter((o) => peutUtiliser(e, d, o)).map((o) => ({ type: 'utiliser' as const, id: o })),
-      ];
-      // Prendre et laisser ne coûtent pas de tour : le joueur automatique ramasse quand il peut,
-      // et fait parfois de la place en laissant un objet.
-      const auSol = e.sol[e.salle] ?? [];
-      if (auSol.length > 0 && placesLibres(e, d) === 0 && hasard() < 0.5) {
-        const lacher = e.inventaire.find((o) => peutLaisser(e, d, o));
-        if (lacher) e = laisser(e, d, lacher);
-      }
-      for (const o of [...(e.sol[e.salle] ?? [])]) e = prendre(e, d, o);
-      if (choix.length === 0) {
-        erreurs.push(`${profil.id}, partie ${n + 1} : bloquée dans « ${e.salle} »`);
-        break;
-      }
-      const c = choix[Math.floor(hasard() * choix.length)];
-      const avant = e;
-      e = c.type === 'agir' ? agir(e, c.id, d, deDuJeu)
-        : c.type === 'ecrire' ? ecrire(e, d)
-        : c.type === 'utiliser' ? utiliser(e, c.id, d)
-        : allerVers(e, c.id, d);
-      if (e === avant || e.tour <= avant.tour) {
-        erreurs.push(`${profil.id}, partie ${n + 1} : le choix « ${c.id} » ne fait rien`);
-        break;
-      }
-      if (e.dernierJet && c.type === 'agir') resultats[e.dernierJet.resultat] = (resultats[e.dernierJet.resultat] ?? 0) + 1;
-      if (++actions > LIMITE_ACTIONS) {
-        erreurs.push(`${profil.id}, partie ${n + 1} : ne se termine jamais`);
-        break;
-      }
-    }
-    if (e.fin) {
-      indicesTrouves.push(e.indices.filter((i) => !d.indices.find((x) => x.id === i)?.faux).length);
-      if (e.visitees.includes('marais')) sousLaFaille++;
-      fins[e.fin] = (fins[e.fin] ?? 0) + 1;
-      (durees[e.fin] ??= []).push(e.tour);
-    }
+    const { e, erreur } = partieAuHasard(profil.id, n);
+    if (erreur) erreurs.push(`${profil.id}, partie au hasard ${n + 1} : ${erreur}`);
+    if (e.fin) (fins[e.fin] ??= []).push(e.tour);
   }
   for (const attendue of ['folie', 'abandon', 'sortir-ignorant']) {
-    if (!fins[attendue]) erreurs.push(`${profil.id} : la fin « ${attendue} » n'est jamais atteinte`);
+    if (!fins[attendue]) erreurs.push(`${profil.id} : la fin « ${attendue} » n'est jamais atteinte au hasard`);
   }
-  for (const t of [...(durees['abandon'] ?? []), ...(durees['folie'] ?? [])]) {
-    const lumiereMax = d.reglages.torche.departTours + 4 * d.reglages.torche.huileTours;
-    if (t > lumiereMax) erreurs.push(`${profil.id} : fin au tour ${t}, après la fin de la torche`);
+  const appliquees: Record<string, number[]> = {};
+  for (let n = 0; n < PARTIES_PAR_PROFIL; n++) {
+    const e = partieAppliquee(profil.id, n);
+    (appliquees[e.fin ?? 'aucune'] ??= []).push(e.tour);
   }
-  const moyenne = (l: number[]) => (l.reduce((a, b) => a + b, 0) / l.length).toFixed(1);
-  const total = Object.values(resultats).reduce((a, b) => a + b, 0);
-  const part = (k: string) => `${Math.round(((resultats[k] ?? 0) / total) * 100)} %`;
-  console.log(
-    `${profil.nom.padEnd(16)} folie ${fins['folie'] ?? 0} (${moyenne(durees['folie'] ?? [0])} tours) · abandon ${fins['abandon'] ?? 0} (${moyenne(durees['abandon'] ?? [0])} tours) · ` +
-      `sortie ${fins['sortir-ignorant'] ?? 0} (${moyenne(durees['sortir-ignorant'] ?? [0])} tours) · ` +
-      `indices ${moyenne(indicesTrouves)} (max ${Math.max(...indicesTrouves)}) · sous la faille ${sousLaFaille} · ` +
-      `jets : critique ${part('critique')}, réussite ${part('reussite')}, échec ${part('echec')}, grave ${part('grave')}`,
-  );
+  const verite = appliquees['verite'] ?? [];
+  if (verite.length < PARTIES_PAR_PROFIL / 2) {
+    erreurs.push(`${profil.id} : le joueur appliqué ne sort avec la vérité que ${verite.length} fois sur ${PARTIES_PAR_PROFIL}`);
+  }
+  const repere = d.reglages.dureesReperes.sortieVerite;
+  if (verite.length && Math.abs(moyenne(verite) - repere) > repere * TOLERANCE) {
+    erreurs.push(`${profil.id} : vérité en ${moyenne(verite).toFixed(1)} tours en moyenne, loin du repère (${repere})`);
+  }
+  const resume = (f: Record<string, number[]>) =>
+    Object.entries(f).map(([k, l]) => `${k} ${l.length} (${moyenne(l).toFixed(1)} t.)`).join(' · ');
+  console.log(`${profil.nom.padEnd(16)} au hasard : ${resume(fins)}`);
+  console.log(`${''.padEnd(16)} appliqué  : ${resume(appliquees)}`);
 }
-console.log(`Parties simulées : ${PARTIES_PAR_PROFIL} par profil, ${PARTIES_PAR_PROFIL * d.profils.length} au total.`);
-console.log('(Durées à comparer aux repères de reglages.json à partir de l’étape 5, quand les énigmes existeront.)');
+console.log(`Parties simulées : ${PARTIES_PAR_PROFIL * 2} par profil, ${PARTIES_PAR_PROFIL * 2 * d.profils.length} au total.`);
+console.log(`Repères : sortie ignorante ~${d.reglages.dureesReperes.sortieIgnorant} tours, vérité ~${d.reglages.dureesReperes.sortieVerite} tours (tolérance ${TOLERANCE * 100} %).`);
 if (erreurs.length > 0) {
   console.error(`ÉCHEC :\n${[...new Set(erreurs)].slice(0, 20).join('\n')}`);
   process.exit(1);

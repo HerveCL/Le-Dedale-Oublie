@@ -39,8 +39,8 @@ describe('données des objets et indices', () => {
     const places = d.salles.flatMap((s) => s.trouvailles).flatMap((t) => t.objets ?? []);
     for (const o of ['lettre-mere', 'tabac', 'chapelet', 'chanson']) expect(places).toContain(o);
   });
-  it("aucun objet ni indice ne nomme Arcole ni l'asile, ni le nom complet de Lucien", () => {
-    const textes = JSON.stringify([d.objets, d.indices, d.salles.map((s) => s.trouvailles)]);
+  it("aucun objet ni indice ne nomme Arcole ni l'asile, ni le nom complet de Lucien (sauf les révélations V3 et V4)", () => {
+    const textes = JSON.stringify([d.objets, d.indices.filter((i) => !['nom', 'pont'].includes(i.id)), d.salles.map((s) => s.trouvailles)]);
     expect(textes).not.toMatch(/Arcole|Charenton|asile|Mercadier/i);
   });
 });
@@ -190,11 +190,12 @@ describe('tout est trouvable', () => {
         ranger();
       };
       for (const salle of ['eveil', 'hypostyle', 'zodiaque', 'scribes', 'offrandes', 'hathor', 'marais', 'tente']) {
+        if (salle === 'offrandes') e = { ...e, inventaire: [...e.inventaire, 'cle-bronze'] }; // (énigme 1 : voir enigmes.test.ts)
         e = allerVers(e, salle, d);
         enqueter();
       }
       expect(e.fin, profil).toBeNull();
-      const vrais = d.indices.filter((i) => !i.faux).map((i) => i.id);
+      const vrais = d.indices.filter((i) => !i.faux && !d.enigmes.some((en) => en.revelation.indice === i.id)).map((i) => i.id);
       expect([...e.indices].sort(), profil).toEqual([...vrais].sort());
     }
   });

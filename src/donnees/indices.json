@@ -1,6 +1,40 @@
 {
-  "_note": "Indices notés dans le carnet. Textes des maquettes quand ils existent (date, cocarde, bouche, initiales, tambour) ; les autres sont un premier jet. Les indices V1 à V4 (énigmes) arrivent à l'étape 5. « faux » : indice de la folie, ne compte jamais, s'efface quand l'Esprit remonte.",
+  "_note": "Indices notés dans le carnet. V1 date, V2 voix, V3 nom, V4 pont viennent des énigmes ; V5 cocarde et V6 lettre-lucien sont des traces. Textes des maquettes quand ils existent ; les autres sont un premier jet. « faux » : indice de la folie, ne compte jamais, s'efface quand l'Esprit remonte.",
   "indices": [
+    {
+      "id": "date",
+      "titre": "La date",
+      "resume": "Le zodiaque marque la nuit du 4 pluviôse an VII : « nous sommes descendus ».",
+      "image": "img/planche-date.png",
+      "legende": "Pl. VII, fig. 3 – Zodiaque de Dendérah, segment du Capricorne.",
+      "description": "Segment du zodiaque relevé dans les cryptes. Entre le Capricorne et le Verseau, le ciel d'une nuit d'hiver : celle du 4 pluviôse an VII.",
+      "note": "Nous sommes descendus cette nuit-là. Nous étions deux."
+    },
+    {
+      "id": "voix",
+      "titre": "La voix",
+      "resume": "Celui d'en bas appelle avec la voix de l'autre.",
+      "legende": "Pl. XIII – Frise du sanctuaire d'Hathor.",
+      "description": "La frise d'Hathor, complétée : « Celui d'en bas appelle avec la voix de l'autre. Celui qui entend reste. »",
+      "note": "Ce qui m'a appelé dans les cryptes avait une voix que je connaissais."
+    },
+    {
+      "id": "nom",
+      "titre": "Le nom",
+      "resume": "« Mercadier, Lucien, tambour ».",
+      "legende": "Pl. XVII – Registre d'appel de la demi-brigade.",
+      "description": "Dans le registre de l'unité, la ligne effacée est revenue : « Mercadier, Lucien, tambour ».",
+      "note": "Lucien. Je n'avais plus prononcé ce nom."
+    },
+    {
+      "id": "pont",
+      "titre": "Le pont",
+      "resume": "Arcole. Le tambour s'est tu.",
+      "image": "img/planche-tambour.png",
+      "legende": "Pl. XV – Caisse d'infanterie.",
+      "description": "Le pont d'Arcole, dans les marais. Lucien battait la charge. Il est tombé à quelques pas. Le lieutenant, lui, s'est figé.",
+      "note": "Le pont d'Arcole. Le tambour s'est tu. C'était Lucien. Je n'ai pas avancé."
+    },
     {
       "id": "note-datee",
       "titre": "La note datée",
@@ -41,7 +75,7 @@
       "resume": "Couloir des scribes. « Pluviôse : le Soleil entre dans le Verseau. »",
       "image": "img/objet-almanach.png",
       "legende": "Pl. III, fig. 4 – Almanach républicain, an VII.",
-      "description": "Une page d'almanach républicain, pliée en quatre : « Pluviôse : le Soleil entre dans le Verseau. Chaque mois a trois décades, chaque signe trois décans. »",
+      "description": "Une page d'almanach républicain, pliée en quatre : « Pluviôse : le Soleil entre dans le Verseau, le porteur d'eau. Chaque mois a trois décades, chaque signe trois décans. »",
       "note": "Un savant de l'expédition a dû la perdre ici. Ou moi."
     },
     {

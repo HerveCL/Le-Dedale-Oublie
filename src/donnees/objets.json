@@ -61,7 +61,8 @@
       "etiquette": "ouvre une porte",
       "image": "img/objet-cle.png",
       "description": "Une lourde clé de bronze, verdie par les siècles. Elle ouvre une porte de ces cryptes.",
-      "note": "Elle est chaude, comme si quelqu'un venait de la lâcher."
+      "note": "Elle est chaude, comme si quelqu'un venait de la lâcher. Je la garde : la porte pourrait se refermer.",
+      "garde": true
     },
     {
       "id": "amulette",

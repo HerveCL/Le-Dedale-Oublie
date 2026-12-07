@@ -28,10 +28,6 @@
     "sortieIgnorant": 30,
     "sortieVerite": 51
   },
-  "provisoire": {
-    "_note": "Les énigmes et la clé de bronze arrivent à l'étape 5 : en attendant, les passages qu'elles ferment sont ouverts. La faille (cocarde) est déjà réelle depuis l'étape 4.",
-    "passagesFermesOuverts": true
-  },
   "de": {
     "critiqueJusqua": 5,
     "echecGraveDes": 96,
@@ -69,5 +65,26 @@
   "indices": {
     "fauxSous": 60,
     "_note": "Sous cet Esprit, le tambour donne le faux rythme. Les faux indices s'effacent dès que l'Esprit remonte au-dessus."
+  },
+  "enigmes": {
+    "tours": 1,
+    "deEchecEsprit": 5,
+    "deGraveEsprit": 10,
+    "tambourEssais": 3,
+    "tambourAtteintEsprit": 20,
+    "_note": "Chaque essai coûte un tour. Dé raté : −5 Esprit ; échec grave : −10 Esprit et la torche faiblit (de.echecGraveTorche). Vision : coût propre à chaque énigme (enigmes.json). Tambour : au 3e essai raté, le camarade sans visage l'atteint (−20 Esprit) et les essais repartent."
+  },
+  "verite": {
+    "indices": [
+      "date",
+      "voix",
+      "nom",
+      "pont"
+    ],
+    "traces": [
+      "cocarde",
+      "lettre-lucien"
+    ],
+    "_note": "Fin vérité : les 4 indices des énigmes et au moins une des deux traces."
   }
 }
