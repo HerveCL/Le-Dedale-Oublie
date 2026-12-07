@@ -16,7 +16,12 @@ test('parcours vers la sortie : fin « Sortir ignorant »', async ({ page }) => 
 
   await aller(page, 'hathor');
   await expect(page.getByTestId('titre-salle')).toHaveText("Le sanctuaire d'Hathor");
+  await expect(page.getByTestId('aller-sortie')).toHaveCount(0); // l'escalier attend la frise
   await capturer(page, '03-hathor');
+  await page.getByTestId('enigme-enigme-2').click();
+  await page.getByTestId('enigme-vision').click();
+  await expect(page.getByTestId('revelation')).toContainText('Celui d');
+  await page.getByTestId('fermer-enigme').click();
 
   await aller(page, 'sortie');
   await expect(page.getByTestId('fin-sortir-ignorant')).toBeVisible();
@@ -43,20 +48,29 @@ test('la torche baisse puis s’éteint : fin « L’abandon »', async ({ page 
   const route = ['hypostyle', 'zodiaque', 'scribes', 'zodiaque', 'offrandes', 'zodiaque', 'hypostyle', 'hathor',
     'hypostyle', 'eveil', 'hypostyle', 'eveil'];
   for (const salle of route) {
+    if (salle === 'offrandes') {
+      // La porte de bronze : la date du zodiaque donne la clé (Verseau, premier décan)
+      await page.getByTestId('enigme-enigme-1').click();
+      await page.getByTestId('anneau-signe-moins').click();
+      await page.getByTestId('anneau-signe-moins').click();
+      await expect(page.getByTestId('valeur-signe')).toHaveText('un homme qui verse l\'eau de deux vases');
+      await page.getByTestId('reflechir').click();
+      await expect(page.getByTestId('revelation')).toContainText('clé de bronze');
+      await page.getByTestId('fermer-enigme').click();
+    }
     await aller(page, salle);
     if (await page.getByTestId('ecrire').count()) await page.getByTestId('ecrire').click();
   }
-  await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 24');
-  await expect(page.getByTestId('jauge-torche')).not.toHaveClass(/alerte/);
+  await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 25');
 
-  await aller(page, 'hypostyle'); // tour 26 : 4 tours de torche (13 %)
+  await aller(page, 'hypostyle'); // tour 27 : 3 tours de torche (10 %)
   await expect(page.getByTestId('jauge-torche')).toHaveClass(/alerte/);
   await expect(page.getByTestId('jauge-torche')).toContainText('presque éteinte');
   await expect(page.getByTestId('ecran-principal')).toHaveClass(/torche-basse/);
   await capturer(page, '05-torche-presque-eteinte');
 
-  await aller(page, 'eveil'); // tour 28
-  await aller(page, 'hypostyle'); // tour 30 : éteinte
+  await aller(page, 'eveil'); // tour 29
+  await aller(page, 'hypostyle'); // tour 30 : éteinte en chemin
   await expect(page.getByTestId('fin-abandon')).toBeVisible();
   await expect(page.getByTestId('titre-fin')).toHaveText("La torche s'est éteinte");
   await verifierMiseEnPage(page);

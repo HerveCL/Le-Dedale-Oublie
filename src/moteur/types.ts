@@ -63,8 +63,15 @@ export interface Passage {
   condition: string;
 }
 
+export interface VarianteFin {
+  si: string; // indice ou objet qui ajoute la variante
+  paragraphe?: string;
+  ecriture?: string;
+}
+
 export interface Fin {
   id: string;
+  variantes?: VarianteFin[];
   ambiance: string;
   surtitre: string;
   titre: string;
@@ -93,7 +100,8 @@ export interface Reglages {
   seuilAlertePourcent: number;
   motsAlerte: { esprit: string; torche: string };
   dureesReperes: { sortieIgnorant: number; sortieVerite: number };
-  provisoire: { passagesFermesOuverts: boolean };
+  enigmes: { tours: number; deEchecEsprit: number; deGraveEsprit: number; tambourEssais: number; tambourAtteintEsprit: number };
+  verite: { indices: string[]; traces: string[] };
   de: { critiqueJusqua: number; echecGraveDes: number; echecGraveTorche: number };
   actions: { tours: number };
 }
@@ -144,6 +152,8 @@ export interface Donnees {
   actions: Action[];
   objets: Objet[];
   indices: Indice[];
+  enigmes: Enigme[];
+  fiches: Fiche[];
   textes: TextesDuJeu;
   reglages: Reglages;
 }
@@ -157,7 +167,50 @@ export interface TextesDuJeu {
 
 export type EtatFolie = 'lucide' | 'trouble' | 'delirant';
 
-export type IdFin = 'folie' | 'abandon' | 'sortir-ignorant';
+export type IdFin = 'folie' | 'abandon' | 'sortir-ignorant' | 'verite';
+
+export type TypeEnigme = 'zodiaque' | 'frise' | 'registre' | 'tambour';
+
+export interface Enigme {
+  id: string;
+  type: TypeEnigme;
+  salle: string;
+  choix: string;
+  titre: string;
+  legende: string;
+  intro: string;
+  solution: string[];
+  signes?: { id: string; nom: string; figure: string }[];
+  scenes?: { texte: string; detail: string }[];
+  fragments?: { id: string; nom: string }[];
+  noms?: { id: string; nom: string }[];
+  ecartes?: Record<string, string[]>; // noms écartés d'office, par profil
+  fixes?: Record<string, number[]>; // places déjà remplies d'office, par profil
+  de: { caracteristique: string; profils?: Record<string, string> };
+  vision: { esprit: number; profils?: Record<string, number>; texte: string };
+  echec: { esprit: number; texte: string };
+  atteint?: { texte: string };
+  aides: Record<string, string>;
+  revelation: { indice: string; objet?: string; texte: string; texteSiIndice?: { indice: string; texte: string } };
+}
+
+export type Voie = 'reflexion' | 'de' | 'vision';
+
+export interface TentativeEnigme {
+  enigme: string;
+  voie: Voie;
+  resultat: 'reussie' | 'ratee' | 'grave' | 'atteint';
+  de?: number;
+  valeur?: number;
+  caracteristique?: string;
+}
+
+export interface Fiche {
+  id: string;
+  titre: string;
+  verdict: string;
+  texte: string;
+}
 
 export interface Etat {
   profil: string;
@@ -180,4 +233,7 @@ export interface Etat {
   nouvelles: string[]; // trouvailles de la dernière action (pour le récit)
   restesAuSol: string[]; // objets trouvés à la dernière action mais laissés faute de place
   objetUtilise: string | null; // objet utilisé à la dernière action
+  enigmes: string[]; // énigmes résolues
+  essais: Record<string, number>; // essais ratés en cours (le tambour en compte 3)
+  derniereEnigme: TentativeEnigme | null; // dernière tentative, pour l'affichage
 }

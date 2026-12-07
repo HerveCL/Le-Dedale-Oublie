@@ -1,0 +1,271 @@
+{
+  "_note": "Les 4 énigmes (docs/enigmes.md). Trois voies : réfléchir (gratuit, 1 tour par essai), le dé, la vision (Esprit). Aides des profils : textes du carnet, jamais présentées comme des atouts. Textes des révélations : docs/enigmes.md ; le reste est un premier jet. Chiffres communs : reglages.json (enigmes).",
+  "enigmes": [
+    {
+      "id": "enigme-1",
+      "type": "zodiaque",
+      "salle": "zodiaque",
+      "choix": "Étudier le grand zodiaque",
+      "titre": "Le zodiaque",
+      "legende": "Pl. VII – Zodiaque de Dendérah, plafond de la chapelle.",
+      "intro": "Deux anneaux de pierre tournent sous mes doigts : les douze figures du ciel, et autour d'elles des crans plus fins. Une étoile gravée marque le haut. Il faut retrouver le ciel d'une nuit précise.",
+      "solution": [
+        "verseau",
+        "1"
+      ],
+      "signes": [
+        {
+          "id": "belier",
+          "nom": "le Bélier",
+          "figure": "un bélier couché"
+        },
+        {
+          "id": "taureau",
+          "nom": "le Taureau",
+          "figure": "un taureau qui charge"
+        },
+        {
+          "id": "gemeaux",
+          "nom": "les Gémeaux",
+          "figure": "deux enfants qui se tiennent"
+        },
+        {
+          "id": "cancer",
+          "nom": "le Cancer",
+          "figure": "un scarabée"
+        },
+        {
+          "id": "lion",
+          "nom": "le Lion",
+          "figure": "un lion sur un serpent"
+        },
+        {
+          "id": "vierge",
+          "nom": "la Vierge",
+          "figure": "une femme tenant un épi"
+        },
+        {
+          "id": "balance",
+          "nom": "la Balance",
+          "figure": "une balance à deux plateaux"
+        },
+        {
+          "id": "scorpion",
+          "nom": "le Scorpion",
+          "figure": "un scorpion"
+        },
+        {
+          "id": "sagittaire",
+          "nom": "le Sagittaire",
+          "figure": "un archer ailé"
+        },
+        {
+          "id": "capricorne",
+          "nom": "le Capricorne",
+          "figure": "une chèvre à queue de poisson"
+        },
+        {
+          "id": "verseau",
+          "nom": "le Verseau",
+          "figure": "un homme qui verse l'eau de deux vases"
+        },
+        {
+          "id": "poissons",
+          "nom": "les Poissons",
+          "figure": "deux poissons liés"
+        }
+      ],
+      "de": {
+        "caracteristique": "intelligence",
+        "profils": {
+          "serrurier": "habilete"
+        }
+      },
+      "vision": {
+        "esprit": 10,
+        "texte": "Le ciel de cette nuit-là s'allume au plafond. Les anneaux tournent seuls et s'arrêtent avec un bruit sourd."
+      },
+      "echec": {
+        "esprit": 0,
+        "texte": "Rien ne bouge. Ce n'est pas le bon ciel."
+      },
+      "aides": {
+        "antiquaire": "Je lis les figures comme un livre : chaque signe, chaque décan porte son nom.",
+        "copiste": "Le calendrier de la République, je le connais par cœur : pluviôse, c'est le Verseau ; le 4 tombe dans la première décade, donc le premier décan.",
+        "agent": "Sur l'anneau extérieur, un seul cran est rayé, comme si on l'avait souvent tourné jusque-là."
+      },
+      "revelation": {
+        "indice": "date",
+        "objet": "cle-bronze",
+        "texte": "La chapelle s'éclaire. La nuit du 4 pluviôse, nous sommes descendus. Je n'ai pas compté qui remontait. Dans le socle, un tiroir s'ouvre : une clé de bronze."
+      }
+    },
+    {
+      "id": "enigme-2",
+      "type": "frise",
+      "salle": "hathor",
+      "choix": "Compléter la frise d'Hathor",
+      "titre": "La tête d'Hathor",
+      "legende": "Pl. XIII – Frise du sanctuaire d'Hathor, trois scènes.",
+      "intro": "Sous le visage d'Hathor, une frise de trois scènes. Sous chacune, une place vide pour un signe. Les fragments que j'ai relevés dans les salles pourraient s'y loger.",
+      "solution": [
+        "fragment-bouche",
+        "fragment-autre",
+        "fragment-oreille"
+      ],
+      "scenes": [
+        {
+          "texte": "Une figure sombre ouvre la bouche.",
+          "detail": "Ses lèvres sont peintes en rouge, plus vives que le reste."
+        },
+        {
+          "texte": "Deux soldats côte à côte ; l'un s'efface.",
+          "detail": "Le second soldat a été gratté, mais son contour est le même que celui du premier."
+        },
+        {
+          "texte": "Un homme écoute, sans bouger.",
+          "detail": "Ses pieds sont pris dans la pierre, comme enracinés."
+        }
+      ],
+      "fragments": [
+        {
+          "id": "fragment-bouche",
+          "nom": "la bouche"
+        },
+        {
+          "id": "fragment-autre",
+          "nom": "l'autre"
+        },
+        {
+          "id": "fragment-oreille",
+          "nom": "l'oreille"
+        }
+      ],
+      "de": {
+        "caracteristique": "occultisme"
+      },
+      "vision": {
+        "esprit": 15,
+        "profils": {
+          "copiste": 5
+        },
+        "texte": "La tête s'anime et prononce la phrase entière. Sa voix reste dans la pierre longtemps après."
+      },
+      "echec": {
+        "esprit": 0,
+        "texte": "Les yeux d'Hathor se tournent vers moi. Ce n'est pas le bon ordre."
+      },
+      "aides": {
+        "antiquaire": "Je reconnais le premier signe : celui de la bouche, de l'appel. Je l'ai placé.",
+        "copiste": "Je pourrais lire l'inscription sans les fragments. Mais ces signes-là font mal à regarder.",
+        "agent": "Je regarde chaque scène de près, comme une pièce à conviction."
+      },
+      "revelation": {
+        "indice": "voix",
+        "texte": "La tête parle avec une voix jeune et familière : « Celui d'en bas appelle avec la voix de l'autre. Celui qui entend reste. » Je connais cette voix. Je ne veux pas savoir d'où. Derrière la statue, l'escalier s'ouvre.",
+        "texteSiIndice": {
+          "indice": "nom",
+          "texte": "La tête parle avec une voix jeune et familière : « Celui d'en bas appelle avec la voix de l'autre. Celui qui entend reste. » C'était sa voix. Celle de Lucien. Derrière la statue, l'escalier s'ouvre."
+        }
+      },
+      "fixes": {
+        "antiquaire": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "enigme-3",
+      "type": "registre",
+      "salle": "tente",
+      "choix": "Ouvrir le registre de l'unité",
+      "titre": "L'appel des absents",
+      "legende": "Pl. XVII – Registre d'appel de la demi-brigade.",
+      "intro": "Sur la table, le registre de l'unité. Des voix font l'appel, dehors, dans la brume. Une ligne est effacée : six lettres, puis neuf. Quatre noms commencent par les mêmes initiales.",
+      "solution": [
+        "lucien-mercadier"
+      ],
+      "noms": [
+        {
+          "id": "laurent-marchand",
+          "nom": "Laurent Marchand"
+        },
+        {
+          "id": "louis-mercier",
+          "nom": "Louis Mercier"
+        },
+        {
+          "id": "leon-martel",
+          "nom": "Léon Martel"
+        },
+        {
+          "id": "lucien-mercadier",
+          "nom": "Lucien Mercadier"
+        }
+      ],
+      "ecartes": {
+        "copiste": [
+          "laurent-marchand",
+          "leon-martel"
+        ]
+      },
+      "de": {
+        "caracteristique": "sang-froid"
+      },
+      "vision": {
+        "esprit": 15,
+        "texte": "Je vois le registre avant que l'encre ne coule. Un nom brille."
+      },
+      "echec": {
+        "esprit": 5,
+        "texte": "« Présent », répond une voix. Mais ce n'est pas lui."
+      },
+      "aides": {
+        "agent": "En inclinant la page, je lis l'empreinte de l'écriture effacée : « …cad… »."
+      },
+      "revelation": {
+        "indice": "nom",
+        "texte": "Le nom réapparaît sur la page : « Mercadier, Lucien, tambour ». Lucien. Je n'avais plus prononcé ce nom. Au loin, dans la fumée, un pont se dessine."
+      }
+    },
+    {
+      "id": "enigme-4",
+      "type": "tambour",
+      "salle": "pont",
+      "choix": "Battre la charge sur le tambour",
+      "titre": "Le tambour",
+      "legende": "Pl. XV – Caisse d'infanterie, abandonnée sur le pont.",
+      "intro": "Un tambour gît au milieu du pont, ses baguettes posées en croix. Dans la fumée, quelque chose s'approche. Il faut battre la charge, quatre frappes, avant qu'il n'arrive.",
+      "solution": [
+        "coup",
+        "coup",
+        "roulement",
+        "coup"
+      ],
+      "de": {
+        "caracteristique": "sang-froid",
+        "profils": {
+          "serrurier": "habilete"
+        }
+      },
+      "vision": {
+        "esprit": 20,
+        "texte": "Je vois Lucien battre la charge, et je frappe avec lui."
+      },
+      "echec": {
+        "esprit": 0,
+        "texte": "Le rythme se brise. Dans la fumée, la silhouette fait un pas de plus."
+      },
+      "atteint": {
+        "texte": "Il est sur moi : un camarade sans visage, l'uniforme déchiré. Je recule jusqu'au bout du pont, le cœur fou. Il s'éloigne. Le tambour attend toujours."
+      },
+      "aides": {
+        "agent": "Une note de mon carnet me paraît douteuse. Le rythme du feuillet taché ne tient pas debout."
+      },
+      "revelation": {
+        "indice": "pont",
+        "texte": "Le pont d'Arcole. Le tambour s'est tu. C'était Lucien. Je n'ai pas avancé."
+      }
+    }
+  ]
+}

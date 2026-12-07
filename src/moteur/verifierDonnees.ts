@@ -86,8 +86,31 @@ export function verifierDonnees(d: Donnees): string[] {
       if (t.profil && !profils.has(t.profil)) problemes.push(`La trouvaille « ${t.id} » cite un profil inconnu : « ${t.profil} »`);
     }
   }
+  for (const e of d.enigmes) {
+    if (!salles.has(e.salle)) problemes.push(`L'énigme « ${e.id} » cite une salle inconnue : « ${e.salle} »`);
+    if (!indices.has(e.revelation.indice)) problemes.push(`L'énigme « ${e.id} » révèle un indice inconnu : « ${e.revelation.indice} »`);
+    if (e.revelation.objet && !objets.has(e.revelation.objet)) problemes.push(`L'énigme « ${e.id} » donne un objet inconnu : « ${e.revelation.objet} »`);
+    for (const c of [e.de.caracteristique, ...Object.values(e.de.profils ?? {})]) {
+      if (!caracs.has(c)) problemes.push(`L'énigme « ${e.id} » cite une caractéristique inconnue : « ${c} »`);
+    }
+    for (const p of [...Object.keys(e.aides), ...Object.keys(e.de.profils ?? {}), ...Object.keys(e.vision.profils ?? {})]) {
+      if (!profils.has(p)) problemes.push(`L'énigme « ${e.id} » cite un profil inconnu : « ${p} »`);
+    }
+    for (const f of e.fragments ?? []) if (!indices.has(f.id)) problemes.push(`L'énigme « ${e.id} » cite un fragment inconnu : « ${f.id} »`);
+    if (!d.passages.some((p) => p.condition === e.id) && !e.revelation.objet) {
+      problemes.push(`L'énigme « ${e.id} » n'ouvre aucun passage`);
+    }
+  }
+  for (const p of d.passages) {
+    if (p.condition.startsWith('enigme-') && !d.enigmes.some((e) => e.id === p.condition)) {
+      problemes.push(`Le passage « ${p.id} » attend une énigme inconnue : « ${p.condition} »`);
+    }
+  }
+  for (const i of [...d.reglages.verite.indices, ...d.reglages.verite.traces]) {
+    if (!indices.has(i)) problemes.push(`La fin vérité cite un indice inconnu : « ${i} »`);
+  }
   if (!objets.has('cocarde')) problemes.push('Objet manquant : « cocarde » (ouvre la faille)');
-  for (const id of ['folie', 'abandon', 'sortir-ignorant']) {
+  for (const id of ['folie', 'abandon', 'sortir-ignorant', 'verite']) {
     if (!d.fins.some((f) => f.id === id)) problemes.push(`Fin manquante : « ${id} »`);
   }
   return problemes;

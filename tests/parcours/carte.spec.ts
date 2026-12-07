@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { capturer, surveiller } from './surveillance';
-import { aller, commencer, verifierMiseEnPage } from './aides';
+import { aller, commencer, ouvrirPorteDeBronze, verifierMiseEnPage } from './aides';
 
 test('la carte voile les salles non visitées et emmène le lieutenant au clic', async ({ page }) => {
   const surveillance = surveiller(page);
@@ -36,6 +36,7 @@ test('la carte voile les salles non visitées et emmène le lieutenant au clic',
   await aller(page, 'hypostyle');
   await expect(page.getByTestId('aller-marais')).toHaveCount(0);
   await aller(page, 'zodiaque');
+  await ouvrirPorteDeBronze(page);
   await aller(page, 'offrandes');
   while (await page.getByTestId('agir-fouiller').count()) await page.getByTestId('agir-fouiller').click();
   await aller(page, 'zodiaque');

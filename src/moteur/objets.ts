@@ -16,7 +16,7 @@ export function trouvaillesRestantes(e: Etat, d: Donnees, action: string, salle 
 }
 
 /** Ajoute un objet au paquetage s'il reste de la place, sinon le laisse au sol de la salle. */
-function ramasser(e: Etat, d: Donnees, objet: string): Etat {
+export function ramasser(e: Etat, d: Donnees, objet: string): Etat {
   if (placesLibres(e, d) > 0) return { ...e, inventaire: [...e.inventaire, objet] };
   return {
     ...e,

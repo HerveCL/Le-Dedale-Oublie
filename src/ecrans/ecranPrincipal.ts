@@ -9,6 +9,8 @@ import { boutonChoix, tours } from './choix';
 import { creerPageIndices } from './indices';
 import { creerPageInventaire } from './inventaire';
 import { placesLibres } from '../moteur/objets';
+import { enigmeDeLaSalle } from '../moteur/enigmes';
+import { creerPageEnigme, type ActionsEnigme } from './enigme';
 
 export type Rubrique = 'recit' | 'carte' | 'indices' | 'inventaire' | 'profil';
 
@@ -31,12 +33,16 @@ export interface Actions {
   laisser: (objet: string) => void;
   choisirIndice: (id: string) => void;
   choisirObjet: (position: number) => void;
+  ouvrirEnigme: (id: string) => void;
+  enigme: ActionsEnigme;
 }
 
 /** Ce que l'interface retient entre deux dessins : l'indice et l'objet regardés. */
 export interface Selection {
   indice: string | null;
   objet: number;
+  enigme: string | null; // énigme ouverte (page d'énigme à la place de la rubrique)
+  brouillon: string[]; // réponse en cours de construction
 }
 
 function liste(noms: string[]): string {
@@ -60,8 +66,9 @@ export function choixDePassage(etat: Etat, d: Donnees, actions: Actions, depuis 
 const NOMS_RESULTATS = { critique: 'Réussite critique', reussite: 'Réussite', echec: 'Échec', grave: 'Échec grave' };
 
 /** Les actions d'enquête de la salle, avec la caractéristique et sa valeur (le risque). */
-function choixDAction(etat: Etat, d: Donnees, actions: Actions): HTMLElement[] {
-  return actionsPossibles(etat, d).map((id, i) => {
+function choixDAction(etat: Etat, d: Donnees, actions: Actions, depuis = 0): HTMLElement[] {
+  return actionsPossibles(etat, d).map((id, j) => {
+    const i = depuis + j;
     const a = d.actions.find((x) => x.id === id);
     if (!a) throw new Error(`Action inconnue : ${id}`);
     const carac = d.caracteristiques.find((c) => c.id === a.caracteristique)?.nom ?? a.caracteristique;
@@ -96,7 +103,8 @@ function blocDernierJet(etat: Etat, d: Donnees, animer: boolean): HTMLElement | 
 function barreDuHaut(etat: Etat, d: Donnees): HTMLElement {
   const r = d.reglages;
   const salle = d.salles.find((s) => s.id === etat.salle);
-  const lieu = salle?.strate === 'italie' ? 'Sous la faille' : 'Cryptes de Dendérah';
+  // « Arcole » n'apparaît qu'avec l'indice du pont (V4).
+  const lieu = salle?.strate === 'italie' ? (etat.indices.includes('pont') ? 'Arcole' : 'Sous la faille') : 'Cryptes de Dendérah';
   return el('header', { class: 'barre' }, [
     el('div', { class: 'barre-titre' }, [
       el('span', { class: 'titre-jeu' }, ['Le Dédale oublié']),
@@ -148,7 +156,11 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
     const h = d.textes.hallucinations[etat.tour % d.textes.hallucinations.length];
     gauche.append(el('p', { class: 'ecriture note-hallucination', 'data-test': 'hallucination' }, [h]));
   }
-  const choixActions = choixDAction(etat, d, actions);
+  const en = enigmeDeLaSalle(etat, d);
+  const choixActions: HTMLElement[] = en
+    ? [boutonChoix(0, en.choix, `${tours(d.reglages.enigmes.tours)} par essai`, `enigme-${en.id}`, () => actions.ouvrirEnigme(en.id))]
+    : [];
+  choixActions.push(...choixDAction(etat, d, actions, choixActions.length));
   if (peutEcrire(etat)) {
     choixActions.push(
       boutonChoix(choixActions.length, d.textes.ecrire.libelle, tours(d.reglages.actions.tours), 'ecrire', actions.ecrire),
@@ -189,10 +201,12 @@ export function afficherEcranPrincipal(
   rubrique: Rubrique,
   actions: Actions,
   animerDe = false,
-  selection: Selection = { indice: null, objet: 0 },
+  selection: Selection = { indice: null, objet: 0, enigme: null, brouillon: [] },
 ): void {
+  const enigmeOuverte = d.enigmes.find((x) => x.id === selection.enigme);
   const contenu =
-    rubrique === 'recit' ? pagesRecit(etat, d, actions, animerDe)
+    enigmeOuverte ? creerPageEnigme(etat, enigmeOuverte, d, selection.brouillon, actions.enigme)
+    : rubrique === 'recit' ? pagesRecit(etat, d, actions, animerDe)
     : rubrique === 'carte' ? creerCarte(etat, d, actions)
     : rubrique === 'profil' ? creerPageProfil(etat, d)
     : rubrique === 'indices' ? creerPageIndices(etat, d, selection.indice, actions.choisirIndice)
@@ -204,10 +218,11 @@ export function afficherEcranPrincipal(
 
   const signets = el('nav', { class: 'signets', 'aria-label': 'Sections du carnet' });
   for (const r of RUBRIQUES) {
-    const bouton = el('button', { class: r.id === rubrique ? 'signet actif' : 'signet', 'data-test': `signet-${r.id}` }, [
+    const actif = r.id === rubrique && !enigmeOuverte;
+    const bouton = el('button', { class: actif ? 'signet actif' : 'signet', 'data-test': `signet-${r.id}` }, [
       r.nom,
     ]);
-    if (r.id === rubrique) bouton.setAttribute('aria-current', 'page');
+    if (actif) bouton.setAttribute('aria-current', 'page');
     bouton.addEventListener('click', () => actions.ouvrirRubrique(r.id));
     signets.append(bouton);
   }

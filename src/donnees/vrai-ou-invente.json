@@ -1,0 +1,59 @@
+{
+  "_note": "Les 9 fiches de docs/bible-historique.md, accessibles depuis les 4 fins.",
+  "fiches": [
+    {
+      "id": "arcole",
+      "titre": "Arcole",
+      "verdict": "Vrai",
+      "texte": "En novembre 1796, l'armée de Bonaparte se bat trois jours dans les marais d'Arcole pour un pont sur l'Alpone."
+    },
+    {
+      "id": "tambour",
+      "titre": "Le tambour d'Arcole",
+      "verdict": "Vrai",
+      "texte": "Un vrai tambour, André Estienne, est resté célèbre pour cette bataille. Lucien Mercadier, lui, est inventé."
+    },
+    {
+      "id": "egypte",
+      "titre": "L'expédition d'Égypte",
+      "verdict": "Vrai",
+      "texte": "De 1798 à 1801, l'armée française occupe l'Égypte avec des savants chargés de tout décrire."
+    },
+    {
+      "id": "denderah",
+      "titre": "Dendérah",
+      "verdict": "Vrai, date arrangée",
+      "texte": "La division Desaix passe au temple d'Hathor fin janvier 1799. Le jour exact du drame est un choix du jeu."
+    },
+    {
+      "id": "zodiaque",
+      "titre": "Le zodiaque",
+      "verdict": "Vrai, mais déplacé",
+      "texte": "Il ornait une chapelle sur le toit du temple, pas les cryptes. Découpé en 1821, il est aujourd'hui au Louvre."
+    },
+    {
+      "id": "cryptes",
+      "titre": "Les cryptes",
+      "verdict": "Vrai",
+      "texte": "Le temple cache des cryptes étroites couvertes de reliefs. Leur plan dans le jeu est inventé."
+    },
+    {
+      "id": "charenton",
+      "titre": "Charenton",
+      "verdict": "Vrai",
+      "texte": "Le marquis de Sade y vit interné de 1803 à 1814 et y monte des pièces jouées par les malades."
+    },
+    {
+      "id": "calendrier",
+      "titre": "Le calendrier républicain",
+      "verdict": "Vrai",
+      "texte": "Il date les jours de 1793 à fin 1805. Le 4 pluviôse an VII, c'est le 23 janvier 1799."
+    },
+    {
+      "id": "nyarlathotep",
+      "titre": "Nyarlathotep",
+      "verdict": "Inventé",
+      "texte": "C'est une créature de H. P. Lovecraft (1920), comme le gardien à tête de chacal est une créature du jeu."
+    }
+  ]
+}

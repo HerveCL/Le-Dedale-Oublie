@@ -1,6 +1,8 @@
 import type { Donnees, Etat } from '../moteur/types';
 import { agir, allerVers, ecrire, nouvellePartie, utiliser } from '../moteur/labyrinthe';
 import { laisser, prendre } from '../moteur/objets';
+import { tenterDe, tenterReflexion, tenterVision } from '../moteur/enigmes';
+import { brouillonInitial } from './enigme';
 import type { Hasard } from '../moteur/hasard';
 import { afficherEcranPrincipal, type Rubrique, type Selection } from './ecranPrincipal';
 import { afficherEcranFin } from './ecranFin';
@@ -10,13 +12,13 @@ import { afficherChoixProfil } from './choixProfil';
 export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapide: boolean): void {
   let etat: Etat | null = null;
   let rubrique: Rubrique = 'recit';
-  let selection: Selection = { indice: null, objet: 0 };
+  let selection: Selection = { indice: null, objet: 0, enigme: null, brouillon: [] };
 
   const choisirProfil = () =>
     afficherChoixProfil(racine, d, (profil) => {
       etat = nouvellePartie(d, profil);
       rubrique = 'recit';
-      selection = { indice: null, objet: 0 };
+      selection = { indice: null, objet: 0, enigme: null, brouillon: [] };
       dessiner();
     });
 
@@ -25,7 +27,7 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
     if (etat.fin) {
       const fin = d.fins.find((f) => f.id === etat?.fin);
       if (fin) {
-        afficherEcranFin(racine, fin, () => {
+        afficherEcranFin(racine, fin, etat, d, () => {
           etat = null;
           choisirProfil();
         });
@@ -37,6 +39,7 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
         if (!etat) return;
         etat = allerVers(etat, salle, d);
         rubrique = 'recit';
+        selection.enigme = null;
         dessiner();
       },
       agir: (action) => {
@@ -51,6 +54,7 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
       },
       ouvrirRubrique: (r) => {
         rubrique = r;
+        selection.enigme = null;
         if (r === 'indices') selection.indice = null; // le plus récent d'abord
         dessiner();
       },
@@ -77,6 +81,41 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
       choisirObjet: (position) => {
         selection.objet = position;
         dessiner();
+      },
+      ouvrirEnigme: (id) => {
+        const en = d.enigmes.find((x) => x.id === id);
+        if (!etat || !en) return;
+        selection.enigme = id;
+        selection.brouillon = brouillonInitial(etat, en);
+        dessiner();
+      },
+      enigme: {
+        changer: (brouillon) => {
+          selection.brouillon = brouillon;
+          dessiner();
+        },
+        reflechir: (reponse) => {
+          if (!etat || !selection.enigme) return;
+          etat = tenterReflexion(etat, selection.enigme, reponse, d);
+          const en = d.enigmes.find((x) => x.id === selection.enigme);
+          if (en?.type === 'tambour') selection.brouillon = [];
+          dessiner();
+        },
+        lancerDe: () => {
+          if (!etat || !selection.enigme) return;
+          etat = tenterDe(etat, selection.enigme, d, hasard);
+          dessiner();
+        },
+        vision: () => {
+          if (!etat || !selection.enigme) return;
+          etat = tenterVision(etat, selection.enigme, d);
+          dessiner();
+        },
+        fermer: () => {
+          selection.enigme = null;
+          rubrique = 'recit';
+          dessiner();
+        },
       },
     }, animerDe, selection);
   };
