@@ -10,6 +10,7 @@ import enigmesJson from '../donnees/enigmes.json';
 import fichesJson from '../donnees/vrai-ou-invente.json';
 import creaturesJson from '../donnees/creatures.json';
 import generiqueJson from '../donnees/generique.json';
+import recitJson from '../donnees/recit.json';
 import type { Donnees } from './types';
 
 /** Toutes les données du jeu, telles qu'écrites dans src/donnees/. */
@@ -32,6 +33,7 @@ export const donneesDuJeu: Donnees = {
     hallucinations: actionsJson.hallucinations,
     etatsProfil: actionsJson.etatsProfil,
     generique: generiqueJson,
+    recit: recitJson,
   },
   reglages: reglagesJson as Donnees['reglages'],
 };

@@ -115,6 +115,9 @@ export function verifierDonnees(d: Donnees): string[] {
     for (const s of c.ronde) if (!salles.has(s)) problemes.push(`La créature « ${c.id} » passe par une salle inconnue : « ${s} »`);
     if (c.ronde.includes(d.depart)) problemes.push(`La créature « ${c.id} » ne doit pas passer par la salle de départ`);
   }
+  for (const o of d.textes.recit.objectifs) {
+    if (o.apres !== null && !indices.has(o.apres)) problemes.push(`Un objectif suit un indice inconnu : « ${o.apres} »`);
+  }
   if (!objets.has('cocarde')) problemes.push('Objet manquant : « cocarde » (ouvre la faille)');
   for (const id of ['folie', 'abandon', 'sortir-ignorant', 'verite']) {
     if (!d.fins.some((f) => f.id === id)) problemes.push(`Fin manquante : « ${id} »`);

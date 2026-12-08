@@ -52,6 +52,7 @@ export interface Indice {
   legende: string;
   description: string;
   note: string;
+  deduction?: string; // phrase de la page « Ce que je sais »
   faux?: boolean;
   marge?: string;
 }
@@ -61,6 +62,7 @@ export interface Passage {
   entre: string[];
   tours: number;
   condition: string;
+  texteFerme?: string; // ce que le lieutenant voit d'un passage encore fermé
 }
 
 export interface VarianteFin {
@@ -165,6 +167,11 @@ export interface TextesDuJeu {
   regle: string;
   hallucinations: string[];
   etatsProfil: Record<EtatFolie, string>;
+  recit: {
+    objectifs: { apres: string | null; texte: string }[];
+    ceQueJeSais: { titre: string; vide: string };
+    sortieSansVerite: { texte: string; confirmer: string; rester: string; cout: string };
+  };
   generique: { titre: string; sousTitre: string; lieu: string; lignes: string[]; ecriture: string; entrer: string; passer: string };
 }
 

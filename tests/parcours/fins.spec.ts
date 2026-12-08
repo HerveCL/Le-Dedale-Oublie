@@ -11,6 +11,9 @@ test('parcours vers la sortie : fin « Sortir ignorant »', async ({ page }) => 
   await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 2');
   await expect(page.getByTestId('dernier-trajet')).toContainText('2 tours de marche');
   await expect(page.getByTestId('aller-eveil')).toContainText('Retourner');
+  // Piste A : la faille se voit, l'objectif est écrit
+  await expect(page.getByTestId('ferme-hypostyle-marais')).toContainText('un tambour');
+  await expect(page.getByTestId('objectif')).toHaveText('Objectif · Trouver la sortie');
   await verifierMiseEnPage(page);
   await capturer(page, '02-hypostyle');
 
@@ -22,8 +25,25 @@ test('parcours vers la sortie : fin « Sortir ignorant »', async ({ page }) => 
   await page.getByTestId('enigme-vision').click();
   await expect(page.getByTestId('revelation')).toContainText('Celui d');
   await page.getByTestId('fermer-enigme').click();
+  await expect(page.getByTestId('objectif')).toHaveText("Objectif · Comprendre qui m'appelle");
 
+  // « Ce que je sais » : la déduction de la frise
+  await page.getByTestId('signet-savoir').click();
+  await expect(page.getByTestId('deduction-voix')).toHaveText("Quelque chose, en bas, a pris la voix d'un homme que je connaissais.");
+  await expect(page.getByTestId('objectif-carnet')).toHaveText("Comprendre qui m'appelle");
+  await verifierMiseEnPage(page);
+  await capturer(page, '24-ce-que-je-sais');
+  await page.getByTestId('signet-recit').click();
+
+  // Sortir sans la vérité : le lieutenant hésite ; on reste, puis on sort quand même
   await aller(page, 'sortie');
+  await expect(page.getByTestId('avertissement-sortie')).toContainText('je ne saurai jamais');
+  await verifierMiseEnPage(page);
+  await capturer(page, '25-avertissement-sortie');
+  await page.getByTestId('rester').click();
+  await expect(page.getByTestId('titre-salle')).toHaveText("Le sanctuaire d'Hathor");
+  await aller(page, 'sortie');
+  await page.getByTestId('confirmer-sortie').click();
   await expect(page.getByTestId('fin-sortir-ignorant')).toBeVisible();
   await expect(page.getByTestId('titre-fin')).toHaveText('Une rémission fragile');
   await verifierMiseEnPage(page);
