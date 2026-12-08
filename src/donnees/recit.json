@@ -1,0 +1,19 @@
+{
+  "_note": "Aides de lecture (piste A, choisie par Hervé le 8 déc.) : objectif écrit en haut du carnet, page « Ce que je sais », avertissement avant de sortir sans la vérité. Textes : premier jet.",
+  "objectifs": [
+    { "apres": null, "texte": "Trouver la sortie" },
+    { "apres": "voix", "texte": "Comprendre qui m'appelle" },
+    { "apres": "nom", "texte": "Retrouver le pont" },
+    { "apres": "pont", "texte": "Remonter vers la sortie" }
+  ],
+  "ceQueJeSais": {
+    "titre": "Ce que je sais",
+    "vide": "Je ne sais rien encore. Seulement que je dois sortir d'ici."
+  },
+  "sortieSansVerite": {
+    "texte": "Si je sors maintenant, je ne saurai jamais.",
+    "confirmer": "Sortir quand même",
+    "rester": "Rester encore",
+    "cout": "la partie s'achève"
+  }
+}

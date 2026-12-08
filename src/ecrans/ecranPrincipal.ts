@@ -10,15 +10,18 @@ import { creerPageIndices } from './indices';
 import { creerPageInventaire } from './inventaire';
 import { placesLibres } from '../moteur/objets';
 import { enigmeDeLaSalle } from '../moteur/enigmes';
+import { objectifActuel, passagesFermesVisibles, sortieSansVerite } from '../moteur/recit';
+import { creerPageSavoir } from './savoir';
 import { creerPageEnigme, type ActionsEnigme } from './enigme';
 import { bruitsProches, creerPageRencontre, jetDeRencontre, texteIssueRencontre, type ActionsRencontre } from './rencontre';
 
-export type Rubrique = 'recit' | 'carte' | 'indices' | 'inventaire' | 'profil';
+export type Rubrique = 'recit' | 'carte' | 'indices' | 'savoir' | 'inventaire' | 'profil';
 
 const RUBRIQUES: { id: Rubrique; nom: string }[] = [
   { id: 'recit', nom: 'Récit' },
   { id: 'carte', nom: 'Carte' },
   { id: 'indices', nom: 'Indices' },
+  { id: 'savoir', nom: 'Ce que je sais' },
   { id: 'inventaire', nom: 'Inventaire' },
   { id: 'profil', nom: 'Profil' },
 ];
@@ -38,6 +41,7 @@ export interface Actions {
   enigme: ActionsEnigme;
   rencontre: ActionsRencontre;
   ouvrirOptions: () => void;
+  demanderSortie: (salle: string | null) => void; // sortir sans la vérité : le jeu demande confirmation
 }
 
 /** Ce que l'interface retient entre deux dessins : l'indice et l'objet regardés. */
@@ -46,6 +50,7 @@ export interface Selection {
   objet: number;
   enigme: string | null; // énigme ouverte (page d'énigme à la place de la rubrique)
   brouillon: string[]; // réponse en cours de construction
+  sortie?: string | null; // sortie sans la vérité en attente de confirmation
 }
 
 function liste(noms: string[]): string {
@@ -61,7 +66,7 @@ export function choixDePassage(etat: Etat, d: Donnees, actions: Actions, depuis 
     const salle = d.salles.find((s) => s.id === v.salle);
     const verbe = etat.visitees.includes(v.salle) ? 'Retourner' : 'Aller';
     return boutonChoix(i, `${verbe} ${salle?.aller ?? v.salle}`, tours(v.tours), `aller-${v.salle}`, () =>
-      actions.allerVers(v.salle),
+      sortieSansVerite(etat, d, v.salle) ? actions.demanderSortie(v.salle) : actions.allerVers(v.salle),
     );
   });
 }
@@ -117,7 +122,12 @@ function barreDuHaut(etat: Etat, d: Donnees, ouvrirOptions: () => void): HTMLEle
   return el('header', { class: 'barre' }, [
     el('div', { class: 'barre-titre' }, [
       el('span', { class: 'titre-jeu' }, ['Le Dédale oublié']),
-      el('span', { class: 'lieu', 'data-test': 'lieu' }, [`${lieu} · tour ${etat.tour}`]),
+      el('div', { class: 'barre-lieux' }, [
+        el('span', { class: 'lieu', 'data-test': 'lieu' }, [`${lieu} · tour ${etat.tour}`]),
+        el('span', { class: 'objectif', 'data-test': 'objectif' }, [
+          el('span', { class: 'objectif-nom' }, ['Objectif']), ` · ${objectifActuel(etat, d)}`,
+        ]),
+      ]),
     ]),
     el('div', { class: 'jauges', role: 'group', 'aria-label': 'État du lieutenant' }, [
       creerJauge({
@@ -133,7 +143,19 @@ function barreDuHaut(etat: Etat, d: Donnees, ouvrirOptions: () => void): HTMLEle
   ]);
 }
 
-function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): HTMLElement {
+/** Avant de sortir sans la vérité, le lieutenant hésite : le joueur confirme ou reste. */
+function avertissementSortie(d: Donnees, salle: string, actions: Actions): HTMLElement {
+  const t = d.textes.recit.sortieSansVerite;
+  return el('div', { class: 'avertissement-sortie', 'data-test': 'avertissement-sortie' }, [
+    el('p', { class: 'ecriture' }, [t.texte]),
+    el('div', { class: 'liste-choix' }, [
+      boutonChoix(0, t.confirmer, t.cout, 'confirmer-sortie', () => actions.allerVers(salle)),
+      boutonChoix(1, t.rester, 'aucun tour', 'rester', () => actions.demanderSortie(null)),
+    ]),
+  ]);
+}
+
+function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean, sortie: string | null = null): HTMLElement {
   const salle = d.salles.find((s) => s.id === etat.salle);
   if (!salle) throw new Error(`Salle inconnue : ${etat.salle}`);
   const gauche = el('section', { class: 'page page-gauche', 'data-test': 'page-gauche' }, [
@@ -167,6 +189,9 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
     gauche.append(el('p', { class: 'ecriture note-hallucination', 'data-test': 'hallucination' }, [h]));
   }
   gauche.append(...bruitsProches(etat, d));
+  for (const p of passagesFermesVisibles(etat, d)) {
+    gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': `ferme-${p.id}` }, [p.texteFerme ?? '']));
+  }
   const en = enigmeDeLaSalle(etat, d);
   const choixActions: HTMLElement[] = en
     ? [boutonChoix(0, en.choix, `${tours(d.reglages.enigmes.tours)} par essai`, `enigme-${en.id}`, () => actions.ouvrirEnigme(en.id))]
@@ -187,7 +212,8 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
     el('h1', { class: 'titre-page', 'data-test': 'titre-salle' }, [salle.titre]),
     el('p', { class: 'ecriture', 'data-test': 'recit' }, [salle.recit]),
     ...(etat.tour === 0 ? [el('p', { class: 'indication regle', 'data-test': 'regle' }, [d.textes.regle])] : []),
-    el('div', { class: 'liste-choix' }, [...choixActions, ...choixDePassage(etat, d, actions, choixActions.length)]),
+    sortie ? avertissementSortie(d, sortie, actions)
+      : el('div', { class: 'liste-choix' }, [...choixActions, ...choixDePassage(etat, d, actions, choixActions.length)]),
   ]);
   if (!libre && auSol.length) {
     droite.append(el('p', { class: 'indication', 'data-test': 'au-sol' }, [`Ici : ${liste([...new Set(auSol)].map(nomObjet))}. Paquetage plein.`]));
@@ -220,9 +246,10 @@ export function afficherEcranPrincipal(
   const contenu =
     etat.rencontre ? creerPageRencontre(etat, d, actions.rencontre)
     : enigmeOuverte ? creerPageEnigme(etat, enigmeOuverte, d, selection.brouillon, actions.enigme)
-    : rubrique === 'recit' ? pagesRecit(etat, d, actions, animerDe)
+    : rubrique === 'recit' ? pagesRecit(etat, d, actions, animerDe, selection.sortie ?? null)
     : rubrique === 'carte' ? creerCarte(etat, d, actions)
     : rubrique === 'profil' ? creerPageProfil(etat, d)
+    : rubrique === 'savoir' ? creerPageSavoir(etat, d)
     : rubrique === 'indices' ? creerPageIndices(etat, d, selection.indice, actions.choisirIndice)
     : creerPageInventaire(etat, d, selection.objet, {
         choisir: actions.choisirObjet, utiliser: actions.utiliser, laisser: actions.laisser,

@@ -47,6 +47,7 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
       allerVers: (salle) => {
         if (!etat) return;
         etat = allerVers(etat, salle, d);
+        selection.sortie = null;
         rubrique = 'recit';
         selection.enigme = null;
         dessiner();
@@ -64,6 +65,7 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
       ouvrirRubrique: (r) => {
         rubrique = r;
         selection.enigme = null;
+        selection.sortie = null;
         if (r === 'indices') selection.indice = null; // le plus récent d'abord
         dessiner();
       },
@@ -96,6 +98,10 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
         if (!etat || !en) return;
         selection.enigme = id;
         selection.brouillon = brouillonInitial(etat, en);
+        dessiner();
+      },
+      demanderSortie: (salle) => {
+        selection.sortie = salle;
         dessiner();
       },
       ouvrirOptions: () => {

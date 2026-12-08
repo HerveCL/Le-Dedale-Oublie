@@ -7,7 +7,7 @@
     { "id": "zodiaque-offrandes", "entre": ["zodiaque", "offrandes"], "tours": 1, "condition": "cle-bronze" },
     { "id": "hypostyle-hathor", "entre": ["hypostyle", "hathor"], "tours": 2, "condition": "libre" },
     { "id": "hathor-sortie", "entre": ["hathor", "sortie"], "tours": 2, "condition": "enigme-2" },
-    { "id": "hypostyle-marais", "entre": ["hypostyle", "marais"], "tours": 2, "condition": "cocarde" },
+    { "id": "hypostyle-marais", "entre": ["hypostyle", "marais"], "tours": 2, "condition": "cocarde", "texteFerme": "Une fissure court dans le mur du fond. De l'autre côté, de la boue, et un tambour… Il me manque quelque chose pour passer." },
     { "id": "marais-tente", "entre": ["marais", "tente"], "tours": 1, "condition": "libre" },
     { "id": "tente-pont", "entre": ["tente", "pont"], "tours": 2, "condition": "enigme-3" },
     { "id": "pont-sortie", "entre": ["pont", "sortie"], "tours": 2, "condition": "enigme-4" }
