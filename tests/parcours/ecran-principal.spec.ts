@@ -42,3 +42,32 @@ test("l'écran principal s'ouvre à l'éveil, sans erreur, comme la maquette", a
   await capturer(page, '01-eveil');
   surveillance.verifier();
 });
+
+test('le bouton Options : reprendre, revoir le générique, nouvelle partie', async ({ page }) => {
+  const surveillance = surveiller(page);
+  await commencer(page, '/?graine=1&rapide');
+  await page.getByTestId('agir-examiner').click();
+  await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 1');
+
+  await page.getByTestId('options').click();
+  await expect(page.getByTestId('options-panneau')).toBeVisible();
+  await expect(page.getByTestId('options-panneau')).toContainText('ne sauvegarde pas');
+  await capturer(page, '17-options');
+  await page.getByTestId('options-reprendre').click();
+  await expect(page.getByTestId('options-panneau')).toHaveCount(0);
+  await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 1'); // la partie continue
+
+  await page.getByTestId('options').click();
+  await page.getByTestId('options-generique').click();
+  await expect(page.getByTestId('generique')).toBeVisible();
+  await page.getByTestId('passer-generique').click();
+  await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 1'); // toujours la même partie
+
+  await page.getByTestId('options').click();
+  await page.getByTestId('options-nouvelle-partie').click();
+  await expect(page.getByTestId('choix-profil')).toBeVisible();
+  await page.getByTestId('choisir-agent').click();
+  await page.getByTestId('descendre').click();
+  await expect(page.getByTestId('lieu')).toHaveText('Cryptes de Dendérah · tour 0');
+  surveillance.verifier();
+});
