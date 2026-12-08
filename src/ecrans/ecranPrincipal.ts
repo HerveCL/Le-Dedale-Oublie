@@ -37,6 +37,7 @@ export interface Actions {
   ouvrirEnigme: (id: string) => void;
   enigme: ActionsEnigme;
   rencontre: ActionsRencontre;
+  ouvrirOptions: () => void;
 }
 
 /** Ce que l'interface retient entre deux dessins : l'indice et l'objet regardés. */
@@ -102,7 +103,13 @@ function blocDernierJet(etat: Etat, d: Donnees, animer: boolean): HTMLElement | 
   return el('div', { class: 'pied-page', 'data-test': 'dernier-jet' }, [chiffre, ligne]);
 }
 
-function barreDuHaut(etat: Etat, d: Donnees): HTMLElement {
+function boutonOptions(ouvrir: () => void): HTMLElement {
+  const b = el('button', { class: 'bouton-nuit', 'data-test': 'options' }, ['Options']);
+  b.addEventListener('click', ouvrir);
+  return b;
+}
+
+function barreDuHaut(etat: Etat, d: Donnees, ouvrirOptions: () => void): HTMLElement {
   const r = d.reglages;
   const salle = d.salles.find((s) => s.id === etat.salle);
   // « Arcole » n'apparaît qu'avec l'indice du pont (V4).
@@ -122,7 +129,7 @@ function barreDuHaut(etat: Etat, d: Donnees): HTMLElement {
         seuilPourcent: r.seuilAlertePourcent, motAlerte: r.motsAlerte.torche, largeur: 170,
       }),
     ]),
-    el('div', {}, [el('button', { class: 'bouton-nuit', 'data-test': 'options' }, ['Options'])]),
+    el('div', {}, [boutonOptions(ouvrirOptions)]),
   ]);
 }
 
@@ -240,7 +247,7 @@ export function afficherEcranPrincipal(
       'data-test': 'ecran-principal',
       'data-folie': etatFolie(etat, d),
     }, [
-      barreDuHaut(etat, d),
+      barreDuHaut(etat, d, actions.ouvrirOptions),
       el('div', { class: 'carnet-zone' }, [contenu, signets]),
     ]),
   );

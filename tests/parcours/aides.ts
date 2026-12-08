@@ -26,6 +26,7 @@ export async function aller(page: Page, salle: string): Promise<void> {
 /** Ouvre le jeu, choisit un profil et descend dans les cryptes. */
 export async function commencer(page: Page, adresse: string, profil = 'antiquaire'): Promise<void> {
   await page.goto(adresse);
+  await page.getByTestId('entrer').click(); // le générique d'ouverture
   await page.getByTestId(`choisir-${profil}`).click();
   await page.getByTestId('descendre').click();
   await expect(page.getByTestId('ecran-principal')).toBeVisible();

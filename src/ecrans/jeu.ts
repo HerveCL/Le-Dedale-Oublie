@@ -8,12 +8,15 @@ import type { Hasard } from '../moteur/hasard';
 import { afficherEcranPrincipal, type Rubrique, type Selection } from './ecranPrincipal';
 import { afficherEcranFin } from './ecranFin';
 import { afficherChoixProfil } from './choixProfil';
+import { afficherGenerique } from './generique';
+import { creerPanneauOptions } from './options';
 
 /** Tient la partie en cours (en mémoire, pas de sauvegarde) et redessine l'écran. */
 export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapide: boolean): void {
   let etat: Etat | null = null;
   let rubrique: Rubrique = 'recit';
   let selection: Selection = { indice: null, objet: 0, enigme: null, brouillon: [] };
+  let optionsOuvertes = false;
 
   const choisirProfil = () =>
     afficherChoixProfil(racine, d, (profil) => {
@@ -95,6 +98,10 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
         selection.brouillon = brouillonInitial(etat, en);
         dessiner();
       },
+      ouvrirOptions: () => {
+        optionsOuvertes = true;
+        dessiner();
+      },
       rencontre: {
         fuir: () => {
           if (!etat) return;
@@ -141,6 +148,24 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
         },
       },
     }, animerDe, selection);
+    if (optionsOuvertes) {
+      racine.append(creerPanneauOptions({
+        reprendre: () => {
+          optionsOuvertes = false;
+          dessiner();
+        },
+        generique: () => {
+          optionsOuvertes = false;
+          afficherGenerique(racine, d, () => dessiner());
+        },
+        nouvellePartie: () => {
+          optionsOuvertes = false;
+          etat = null;
+          choisirProfil();
+        },
+      }));
+    }
   };
-  dessiner();
+  // Le générique s'affiche à l'ouverture ; « Rejouer » ramène directement au choix du profil.
+  afficherGenerique(racine, d, () => dessiner());
 }

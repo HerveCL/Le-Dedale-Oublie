@@ -165,6 +165,7 @@ export interface TextesDuJeu {
   regle: string;
   hallucinations: string[];
   etatsProfil: Record<EtatFolie, string>;
+  generique: { titre: string; sousTitre: string; lieu: string; lignes: string[]; ecriture: string; entrer: string; passer: string };
 }
 
 export type EtatFolie = 'lucide' | 'trouble' | 'delirant';

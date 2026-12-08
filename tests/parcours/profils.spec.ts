@@ -6,6 +6,17 @@ test('choisir un profil, voir ses chances, lancer le dé', async ({ page }) => {
   const surveillance = surveiller(page);
   await page.goto('/?graine=4&rapide');
 
+  // Générique d'ouverture : titre, contexte (an XIII), puis « Entrer dans le dédale »
+  await expect(page.getByTestId('generique')).toBeVisible();
+  await expect(page.getByTestId('generique')).toContainText('Le Dédale oublié');
+  await expect(page.getByTestId('generique')).toContainText('an XIII');
+  await expect(page.getByTestId('generique')).not.toContainText('an XIV');
+  await expect(page.getByTestId('generique')).toContainText("Cette nuit, j'irai jusqu'au bout.");
+  await expect(page.getByTestId('entrer')).toBeVisible();
+  await verifierMiseEnPage(page);
+  await capturer(page, '09-generique');
+  await page.getByTestId('entrer').click();
+
   // Écran d'ouverture : 5 métiers, rien de choisi, on ne peut pas descendre
   await expect(page.getByTestId('choix-profil')).toBeVisible();
   await expect(page.locator('.carte-profil')).toHaveCount(5);
@@ -61,6 +72,7 @@ test('la même graine donne le même jet ; la salle hypostyle tient sur la page 
   const jets: string[] = [];
   for (let i = 0; i < 2; i++) {
     await page.goto('/?graine=11&rapide');
+    await page.getByTestId('passer-generique').click();
     await page.getByTestId('choisir-copiste').click();
     await page.getByTestId('descendre').click();
     await page.getByTestId('aller-hypostyle').click();
