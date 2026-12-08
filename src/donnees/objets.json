@@ -5,7 +5,7 @@
       "id": "huile",
       "nom": "Huile de torche",
       "categorie": "huile",
-      "etiquette": "+12 tours",
+      "etiquette": "+17 tours",
       "image": "img/objet-huile.png",
       "description": "Une fiole d'huile épaisse, bouchée à la cire. De quoi nourrir la flamme encore un moment.",
       "note": "Tant que la flamme tient, je tiens.",

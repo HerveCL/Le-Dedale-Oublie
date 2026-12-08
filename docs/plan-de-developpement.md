@@ -41,7 +41,7 @@ tests/           Vitest, simulation/, parcours/ (Playwright), captures/
 
 | Fichier | Contenu |
 | --- | --- |
-| `reglages.json` | Tous les chiffres : torche 30 tours, huile 12 tours, seuil 20 %, coûts en Esprit, critiques et échecs graves, créatures 1 pas tous les 2 tours, taille d'inventaire |
+| `reglages.json` | Tous les chiffres : torche 30 tours, huile 17 tours, seuil 20 %, coûts en Esprit, critiques et échecs graves, créatures 1 pas tous les 2 tours, taille d'inventaire |
 | `salles.json` | 10 salles : nom, strate, récit, planche, note du lieutenant, objets, actions, position sur la carte |
 | `passages.json` | 10 passages : salles reliées, durée en tours, condition d'ouverture |
 | `profils.json` | 5 métiers : 6 caractéristiques en %, atout (caché), image |

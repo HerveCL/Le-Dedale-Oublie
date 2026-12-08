@@ -183,8 +183,8 @@ Le labyrinthe du MVP compte 10 salles et 10 passages autour de la salle hypostyl
 | 9 · Le pont | Italie | Énigme 4 | Tente (2), Sortie (2, après l'énigme 4) |
 | 10 · Sortie | Les deux | Fin | Hathor (2), Pont (2) |
 
-- **Torche :** 30 tours au départ, 3 fioles d'huile de 12 tours (une quatrième pour le Serrurier). Sortie ignorante : environ 30 tours ; sortie avec la vérité : environ 51 tours, soit 17 à 25 minutes.
-- **Créatures :** chacune reste dans sa strate et avance d'un pas tous les 2 tours. Gardien : hypostyle, Hathor, zodiaque. Camarade sans visage : marais et tente, et sur le pont pendant l'énigme du tambour.
+- **Torche :** 30 tours au départ, 3 fioles d'huile de 17 tours (une quatrième pour le Serrurier ; 12 au départ, porté à 17 le 8 déc. 2026 pour absorber le coût des créatures). Sortie ignorante : environ 30 tours ; sortie avec la vérité : environ 51 tours, soit 17 à 25 minutes.
+- **Créatures :** chacune reste dans sa strate et avance d'un pas tous les 2 tours. Gardien : hypostyle, Hathor, zodiaque. Camarade sans visage : marais et tente, et sur le pont pendant l'énigme du tambour. Après une rencontre, la créature laisse le lieutenant en paix 16 tours ; être atteint coûte 15 d'Esprit (réglages du 8 déc.).
 - Tous ces chiffres vont dans le fichier de réglages et seront équilibrés en test.
 
 ## Folie et fins

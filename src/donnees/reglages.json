@@ -15,9 +15,10 @@
   },
   "torche": {
     "departTours": 30,
-    "huileTours": 12,
+    "huileTours": 17,
     "parTour": 1,
-    "maximum": 30
+    "maximum": 30,
+    "_note": "Huile : 17 tours par fiole (bible : 12 au départ), décidé par Hervé le 8 déc. pour absorber le coût des créatures."
   },
   "seuilAlertePourcent": 20,
   "motsAlerte": {

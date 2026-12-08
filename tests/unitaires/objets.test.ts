@@ -115,10 +115,11 @@ describe('paquetage limité à six places', () => {
 });
 
 describe('utiliser un objet', () => {
-  it("l'huile rend 12 tours de torche (sans dépasser le plein) et disparaît ; cela coûte un tour", () => {
+  it("l'huile rend 17 tours de torche (sans dépasser le plein) et disparaît ; cela coûte un tour", () => {
+    // 17 tours : décision d'Hervé du 8 déc. (12 au départ)
     const e = { ...partie(), torche: 10, inventaire: ['huile', 'huile'] };
     const f = utiliser(e, 'huile', d);
-    expect(f.torche).toBe(10 - 1 + 12);
+    expect(f.torche).toBe(Math.min(d.reglages.torche.maximum, 10 - 1 + 17));
     expect(f.inventaire).toEqual(['huile']);
     expect(f.tour).toBe(1);
     expect(utiliser({ ...e, torche: 28 }, 'huile', d).torche).toBe(d.reglages.torche.maximum);
