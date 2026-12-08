@@ -1,0 +1,31 @@
+{
+  "_note": "Les 2 créatures du MVP (bible). Chacune reste dans sa strate et avance d'un pas tous les 2 tours (reglages.creatures), en suivant sa ronde. Textes : premier jet.",
+  "creatures": [
+    {
+      "id": "gardien",
+      "nom": "Le gardien à tête de chacal",
+      "ronde": ["hypostyle", "hathor", "zodiaque"],
+      "legende": "Pl. XIX – Gardien à tête de chacal, d'après un relief des cryptes.",
+      "apparition": "Une silhouette haute comme deux hommes se détache des colonnes. Une tête de chacal, des yeux qui renvoient ma torche. Elle tourne la tête vers moi.",
+      "proche": "J'entends des griffes sur la pierre, tout près. Quelque chose fait sa ronde.",
+      "cache": "Je me plaque contre une colonne, sans respirer. Le gardien passe à un pas de moi, et s'éloigne.",
+      "atteint": "Il est sur moi. Sa gueule s'ouvre et j'y vois la nuit du 4 pluviôse, et tous ceux que je n'ai pas comptés. Quand je reviens à moi, il est parti.",
+      "souffle": "Son souffle glacé passe sur ma torche. La flamme se couche et manque de mourir.",
+      "repousse": "Je brandis l'amulette. La faïence brûle ma paume ; le gardien recule et se fond dans l'ombre.",
+      "fuite": "Je cours, sans me retourner, jusqu'à la salle d'où je venais."
+    },
+    {
+      "id": "camarade",
+      "nom": "Le camarade sans visage",
+      "ronde": ["tente", "marais"],
+      "legende": "Pl. XX – Soldat d'infanterie, le visage effacé.",
+      "apparition": "Un soldat sort de la brume, l'uniforme déchiré. Là où devrait être son visage, il n'y a rien. Il tend la main vers moi.",
+      "proche": "Quelqu'un appelle à l'aide dans la brume, pas loin. Une voix que je voudrais ne pas reconnaître.",
+      "cache": "Je m'enfonce dans les roseaux. Il passe en appelant, puis sa voix se perd.",
+      "atteint": "Sa main se pose sur mon épaule. Je n'ai pas besoin de voir son visage pour savoir ce qu'il me reproche. Je tombe à genoux. Quand je relève la tête, il n'est plus là.",
+      "souffle": "Un souffle froid comme l'eau du marais passe sur ma torche. La flamme vacille et faiblit.",
+      "repousse": "Je brandis l'amulette. Il s'arrête, baisse la main, et la brume le reprend.",
+      "fuite": "Je recule, puis je cours dans la boue jusqu'à l'endroit d'où je venais."
+    }
+  ]
+}

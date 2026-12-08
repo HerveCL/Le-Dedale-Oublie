@@ -59,7 +59,7 @@ export function effacerFauxIndices(e: Etat, d: Donnees): Etat {
 export function prendre(etat: Etat, d: Donnees, objet: string): Etat {
   const sol = etat.sol[etat.salle] ?? [];
   const i = sol.indexOf(objet);
-  if (etat.fin || i < 0 || placesLibres(etat, d) <= 0) return etat;
+  if (etat.fin || etat.rencontre || i < 0 || placesLibres(etat, d) <= 0) return etat;
   return {
     ...etat,
     inventaire: [...etat.inventaire, objet],
@@ -70,7 +70,7 @@ export function prendre(etat: Etat, d: Donnees, objet: string): Etat {
 
 /** Peut-on laisser cet objet ? (la cocarde ne se laisse pas) */
 export function peutLaisser(etat: Etat, d: Donnees, objet: string): boolean {
-  return !etat.fin && etat.inventaire.includes(objet) && !d.objets.find((o) => o.id === objet)?.garde;
+  return !etat.fin && !etat.rencontre && etat.inventaire.includes(objet) && !d.objets.find((o) => o.id === objet)?.garde;
 }
 
 /** Laisser un objet dans la salle actuelle (gratuit) : on pourra revenir le prendre. */
@@ -87,7 +87,7 @@ export function laisser(etat: Etat, d: Donnees, objet: string): Etat {
 /** Un objet peut-il être utilisé maintenant ? (huile, réconfort pas encore utilisé) */
 export function peutUtiliser(etat: Etat, d: Donnees, objet: string): boolean {
   const o = d.objets.find((x) => x.id === objet);
-  if (etat.fin || !o || !etat.inventaire.includes(objet)) return false;
+  if (etat.fin || etat.rencontre || !o || !etat.inventaire.includes(objet)) return false;
   if (o.categorie === 'huile') return true;
   if (o.categorie === 'reconfort') return !etat.utilises.includes(objet);
   return false;

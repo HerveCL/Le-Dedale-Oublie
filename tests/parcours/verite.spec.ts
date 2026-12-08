@@ -1,10 +1,18 @@
 import { expect, test, type Page } from '@playwright/test';
 import { capturer, surveiller } from './surveillance';
-import { aller, commencer, ouvrirPorteDeBronze, verifierMiseEnPage } from './aides';
+import { aller as allerSeul, commencer, faireFace, ouvrirPorteDeBronze, verifierMiseEnPage } from './aides';
+
+/** Les créatures rôdent : ce parcours les affronte en chemin. */
+const rencontres: string[] = [];
+async function aller(page: Page, salle: string): Promise<void> {
+  await allerSeul(page, salle);
+  rencontres.push(...(await faireFace(page)));
+}
 
 async function reussir(page: Page, action: string): Promise<void> {
   for (let i = 0; i < 10 && (await page.getByTestId(`agir-${action}`).count()); i++) {
     await page.getByTestId(`agir-${action}`).click();
+    rencontres.push(...(await faireFace(page)));
   }
   await expect(page.getByTestId(`agir-${action}`)).toHaveCount(0);
 }
@@ -17,7 +25,7 @@ async function verserHuile(page: Page): Promise<void> {
 
 test('les 4 énigmes, puis « Sortir avec la vérité » et « Vrai ou inventé ? »', async ({ page }) => {
   const surveillance = surveiller(page);
-  await commencer(page, '/?graine=7&rapide', 'antiquaire');
+  await commencer(page, '/?graine=12&rapide', 'antiquaire');
   await reussir(page, 'examiner'); // la note datée
   await aller(page, 'hypostyle');
   await reussir(page, 'fouiller'); // huile
@@ -105,5 +113,6 @@ test('les 4 énigmes, puis « Sortir avec la vérité » et « Vrai ou inventé 
   await expect(page.getByTestId('fin-verite')).toBeVisible();
   await page.getByTestId('rejouer').click();
   await expect(page.getByTestId('choix-profil')).toBeVisible();
+  expect(rencontres, 'le parcours croise au moins une créature').not.toEqual([]);
   surveillance.verifier();
 });

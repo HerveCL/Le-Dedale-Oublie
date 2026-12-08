@@ -40,7 +40,7 @@ test('parcours vers la sortie : fin « Sortir ignorant »', async ({ page }) => 
 
 test('la torche baisse puis s’éteint : fin « L’abandon »', async ({ page }) => {
   const surveillance = surveiller(page);
-  await commencer(page, '/?graine=2&rapide', 'chirurgien');
+  await commencer(page, '/?graine=2&rapide&sanscreatures', 'chirurgien');
 
   // En écrivant dans le carnet à chaque salle, l'Esprit tient : c'est la torche qui lâche.
   await page.getByTestId('ecrire').click();
@@ -80,7 +80,7 @@ test('la torche baisse puis s’éteint : fin « L’abandon »', async ({ page 
 
 test('sans jamais écrire, la folie gagne : troublé, délirant, puis fin « Folie »', async ({ page }) => {
   const surveillance = surveiller(page);
-  await commencer(page, '/?graine=5&rapide', 'antiquaire');
+  await commencer(page, '/?graine=5&rapide&sanscreatures', 'antiquaire');
   const ecran = page.getByTestId('ecran-principal');
   let cible = 'hypostyle';
   const vus = new Set<string>();

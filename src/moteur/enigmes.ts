@@ -4,6 +4,7 @@ import { lancerD100, type Hasard } from './hasard';
 import { resoudreJet } from './de';
 import { nouvelleAction, passerUnTour, perdreEsprit, valeurCaracteristique } from './labyrinthe';
 import { effacerFauxIndices, ramasser } from './objets';
+import { verifierRencontre } from './rondes';
 
 export function enigme(d: Donnees, id: string): Enigme | undefined {
   return d.enigmes.find((x) => x.id === id);
@@ -11,7 +12,7 @@ export function enigme(d: Donnees, id: string): Enigme | undefined {
 
 /** L'énigme de la salle actuelle, si elle n'est pas encore résolue. */
 export function enigmeDeLaSalle(e: Etat, d: Donnees): Enigme | undefined {
-  if (e.fin) return undefined;
+  if (e.fin || e.rencontre) return undefined;
   return d.enigmes.find((x) => x.salle === e.salle && !e.enigmes.includes(x.id));
 }
 
@@ -87,7 +88,7 @@ export function tenterReflexion(etat: Etat, id: string, reponse: string[], d: Do
   if (e.fin) return { ...e, derniereEnigme: t };
   const juste = reponse.every((r, i) => r === en.solution[i]);
   e = juste ? { ...resoudre(e, en, d), derniereEnigme: t } : rater(e, en, d, en.echec.esprit, { ...t, resultat: 'ratee' });
-  return effacerFauxIndices(e, d);
+  return verifierRencontre(effacerFauxIndices(e, d), d);
 }
 
 /** Lancer le dé sur la caractéristique de l'énigme. Raté : −5 Esprit ; échec grave : −10 et la torche faiblit. */
@@ -108,7 +109,7 @@ export function tenterDe(etat: Etat, id: string, d: Donnees, hasard: Hasard): Et
     e = { ...e, torche: Math.max(0, e.torche - d.reglages.de.echecGraveTorche) };
     e = rater(e, en, d, r.deGraveEsprit, { ...t, resultat: 'grave' });
   }
-  return effacerFauxIndices(e, d);
+  return verifierRencontre(effacerFauxIndices(e, d), d);
 }
 
 /** La vision occulte : réussit toujours, mais coûte de l'Esprit. */
@@ -119,7 +120,7 @@ export function tenterVision(etat: Etat, id: string, d: Donnees): Etat {
   const t: TentativeEnigme = { enigme: id, voie: 'vision', resultat: 'reussie' };
   e = perdreEsprit({ ...e, derniereEnigme: t }, coutVision(etat, en));
   if (e.fin) return e;
-  return effacerFauxIndices(resoudre(e, en, d), d);
+  return verifierRencontre(effacerFauxIndices(resoudre(e, en, d), d), d);
 }
 
 /** Le texte de la révélation : variante si l'indice était connu avant (Lucien nommé avant la frise). */

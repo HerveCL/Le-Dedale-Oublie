@@ -152,6 +152,7 @@ button { font: inherit; cursor: pointer; border-radius: 0; }
 /* Règle d'ouverture et hallucinations */
 .regle { font-size: 17px; border-left: 2px solid var(--papier-filet); padding-left: 12px; }
 .note-hallucination { margin-top: 4px; }
+.note-proche { margin-top: 4px; }
 
 /* Torche basse : le noir gagne les bords du carnet */
 .torche-basse .carnet::after { box-shadow: inset 0 0 90px rgba(20, 17, 15, 0.55); }

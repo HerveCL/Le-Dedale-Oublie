@@ -41,3 +41,19 @@ export async function ouvrirPorteDeBronze(page: Page): Promise<void> {
   await expect(page.getByTestId('revelation')).toContainText('clé de bronze');
   await page.getByTestId('fermer-enigme').click();
 }
+
+/**
+ * Si une créature surgit : la repousse avec l'amulette s'il l'a, sinon se cache (jet prévisible avec ?graine).
+ * Renvoie les issues, pour que le parcours puisse les vérifier.
+ */
+export async function faireFace(page: Page): Promise<string[]> {
+  const issues: string[] = [];
+  for (let i = 0; i < 5 && (await page.getByTestId('page-rencontre').count()); i++) {
+    const titre = (await page.getByTestId('titre-creature').textContent()) ?? '';
+    const reaction = (await page.getByTestId('repousser').count()) ? 'repousser' : 'se-cacher';
+    await page.getByTestId(reaction).click();
+    issues.push(`${titre} : ${reaction}`);
+  }
+  await expect(page.getByTestId('page-rencontre')).toHaveCount(0);
+  return issues;
+}

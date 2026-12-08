@@ -11,6 +11,7 @@ import { creerPageInventaire } from './inventaire';
 import { placesLibres } from '../moteur/objets';
 import { enigmeDeLaSalle } from '../moteur/enigmes';
 import { creerPageEnigme, type ActionsEnigme } from './enigme';
+import { bruitsProches, creerPageRencontre, jetDeRencontre, texteIssueRencontre, type ActionsRencontre } from './rencontre';
 
 export type Rubrique = 'recit' | 'carte' | 'indices' | 'inventaire' | 'profil';
 
@@ -35,6 +36,7 @@ export interface Actions {
   choisirObjet: (position: number) => void;
   ouvrirEnigme: (id: string) => void;
   enigme: ActionsEnigme;
+  rencontre: ActionsRencontre;
 }
 
 /** Ce que l'interface retient entre deux dessins : l'indice et l'objet regardés. */
@@ -151,11 +153,13 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
   if (lignes.length) gauche.append(el('p', { class: 'indication trouvailles', 'data-test': 'trouvailles' }, [lignes.join(' ')]));
   const utilise = d.objets.find((o) => o.id === etat.objetUtilise);
   if (utilise?.texteUtilise) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-objet' }, [utilise.texteUtilise]));
+  gauche.append(...texteIssueRencontre(etat, d));
   if (etat.aEcrit) gauche.append(el('p', { class: 'ecriture note-jet', 'data-test': 'texte-ecrit' }, [d.textes.ecrire.texte]));
   if (hallucine(etat, d) && !etat.aEcrit) {
     const h = d.textes.hallucinations[etat.tour % d.textes.hallucinations.length];
     gauche.append(el('p', { class: 'ecriture note-hallucination', 'data-test': 'hallucination' }, [h]));
   }
+  gauche.append(...bruitsProches(etat, d));
   const en = enigmeDeLaSalle(etat, d);
   const choixActions: HTMLElement[] = en
     ? [boutonChoix(0, en.choix, `${tours(d.reglages.enigmes.tours)} par essai`, `enigme-${en.id}`, () => actions.ouvrirEnigme(en.id))]
@@ -181,7 +185,7 @@ function pagesRecit(etat: Etat, d: Donnees, actions: Actions, animer: boolean): 
   if (!libre && auSol.length) {
     droite.append(el('p', { class: 'indication', 'data-test': 'au-sol' }, [`Ici : ${liste([...new Set(auSol)].map(nomObjet))}. Paquetage plein.`]));
   }
-  const blocJet = blocDernierJet(etat, d, animer);
+  const blocJet = blocDernierJet(etat, d, animer) ?? jetDeRencontre(etat, d);
   if (blocJet) droite.append(blocJet);
   if (etat.dernierTrajet > 0) {
     droite.append(
@@ -203,9 +207,12 @@ export function afficherEcranPrincipal(
   animerDe = false,
   selection: Selection = { indice: null, objet: 0, enigme: null, brouillon: [] },
 ): void {
-  const enigmeOuverte = d.enigmes.find((x) => x.id === selection.enigme);
+  // Une créature face à lui passe avant tout le reste : rubriques et énigmes attendront.
+  const enigmeOuverte = etat.rencontre ? undefined : d.enigmes.find((x) => x.id === selection.enigme);
+  if (etat.rencontre) rubrique = 'recit';
   const contenu =
-    enigmeOuverte ? creerPageEnigme(etat, enigmeOuverte, d, selection.brouillon, actions.enigme)
+    etat.rencontre ? creerPageRencontre(etat, d, actions.rencontre)
+    : enigmeOuverte ? creerPageEnigme(etat, enigmeOuverte, d, selection.brouillon, actions.enigme)
     : rubrique === 'recit' ? pagesRecit(etat, d, actions, animerDe)
     : rubrique === 'carte' ? creerCarte(etat, d, actions)
     : rubrique === 'profil' ? creerPageProfil(etat, d)

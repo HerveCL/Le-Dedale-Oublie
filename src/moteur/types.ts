@@ -102,6 +102,7 @@ export interface Reglages {
   dureesReperes: { sortieIgnorant: number; sortieVerite: number };
   enigmes: { tours: number; deEchecEsprit: number; deGraveEsprit: number; tambourEssais: number; tambourAtteintEsprit: number };
   verite: { indices: string[]; traces: string[] };
+  creatures: { pasTous: number; fuirTours: number; atteintEsprit: number; repousserEsprit: number; souffleTorche: number; repitTours: number };
   de: { critiqueJusqua: number; echecGraveDes: number; echecGraveTorche: number };
   actions: { tours: number };
 }
@@ -154,6 +155,7 @@ export interface Donnees {
   indices: Indice[];
   enigmes: Enigme[];
   fiches: Fiche[];
+  creatures: Creature[];
   textes: TextesDuJeu;
   reglages: Reglages;
 }
@@ -205,6 +207,30 @@ export interface TentativeEnigme {
   caracteristique?: string;
 }
 
+export interface Creature {
+  id: string;
+  nom: string;
+  ronde: string[]; // salles parcourues en boucle, un pas tous les reglages.creatures.pasTous tours
+  legende: string;
+  image?: string; // planche gravée (absente : cadre vide avec sa légende)
+  apparition: string;
+  proche: string;
+  cache: string;
+  atteint: string;
+  souffle: string;
+  repousse: string;
+  fuite: string;
+}
+
+export type IssueRencontre = 'cache' | 'atteint' | 'souffle' | 'repousse' | 'fuite';
+
+export interface IssueDeRencontre {
+  creature: string;
+  issue: IssueRencontre;
+  de?: number;
+  valeur?: number;
+}
+
 export interface Fiche {
   id: string;
   titre: string;
@@ -236,4 +262,8 @@ export interface Etat {
   enigmes: string[]; // énigmes résolues
   essais: Record<string, number>; // essais ratés en cours (le tambour en compte 3)
   derniereEnigme: TentativeEnigme | null; // dernière tentative, pour l'affichage
+  precedente: string | null; // salle d'où il vient (pour fuir)
+  rencontre: string | null; // créature face à lui : il faut fuir, se cacher ou la repousser
+  ecartees: Record<string, number>; // créature écartée : elle ne revient pas avant ce tour
+  derniereRencontre: IssueDeRencontre | null; // comment s'est finie la dernière rencontre
 }

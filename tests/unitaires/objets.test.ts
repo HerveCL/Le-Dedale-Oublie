@@ -5,7 +5,8 @@ import { laisser, peutLaisser, peutUtiliser, placesLibres, prendre } from '../..
 import { verifierDonnees } from '../../src/moteur/verifierDonnees';
 import type { Etat } from '../../src/moteur/types';
 
-const d = donneesDuJeu;
+// Ces règles se testent sans les créatures, qui ont leurs propres tests (creatures.test.ts).
+const d = { ...donneesDuJeu, creatures: [] };
 // Dés forcés : 0 → 1 (réussite critique), 0.995 → 100 (échec grave), 0.3 → 31.
 const critique = () => 0;
 const reussite = () => 0.2; // 21 : réussi pour toute caractéristique de 30 % ou plus
