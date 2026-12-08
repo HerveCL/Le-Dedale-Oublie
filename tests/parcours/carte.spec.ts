@@ -4,7 +4,7 @@ import { aller, commencer, ouvrirPorteDeBronze, verifierMiseEnPage } from './aid
 
 test('la carte voile les salles non visitées et emmène le lieutenant au clic', async ({ page }) => {
   const surveillance = surveiller(page);
-  await commencer(page, '/?graine=3&rapide');
+  await commencer(page, '/?graine=3&rapide&sanscreatures');
 
   const jaugeDepart = await page.getByTestId('jauge-esprit').boundingBox();
   await page.getByTestId('signet-carte').click();

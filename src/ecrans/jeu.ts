@@ -2,6 +2,7 @@ import type { Donnees, Etat } from '../moteur/types';
 import { agir, allerVers, ecrire, nouvellePartie, utiliser } from '../moteur/labyrinthe';
 import { laisser, prendre } from '../moteur/objets';
 import { tenterDe, tenterReflexion, tenterVision } from '../moteur/enigmes';
+import { fuir, repousser, seCacher } from '../moteur/creatures';
 import { brouillonInitial } from './enigme';
 import type { Hasard } from '../moteur/hasard';
 import { afficherEcranPrincipal, type Rubrique, type Selection } from './ecranPrincipal';
@@ -33,6 +34,11 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
         });
         return;
       }
+    }
+    if (etat.rencontre) {
+      // La créature surgit : on revient au récit, l'énigme ouverte se referme.
+      rubrique = 'recit';
+      selection.enigme = null;
     }
     afficherEcranPrincipal(racine, etat, d, rubrique, {
       allerVers: (salle) => {
@@ -88,6 +94,23 @@ export function lancerJeu(racine: HTMLElement, d: Donnees, hasard: Hasard, rapid
         selection.enigme = id;
         selection.brouillon = brouillonInitial(etat, en);
         dessiner();
+      },
+      rencontre: {
+        fuir: () => {
+          if (!etat) return;
+          etat = fuir(etat, d);
+          dessiner();
+        },
+        seCacher: () => {
+          if (!etat) return;
+          etat = seCacher(etat, d, hasard);
+          dessiner();
+        },
+        repousser: () => {
+          if (!etat) return;
+          etat = repousser(etat, d);
+          dessiner();
+        },
       },
       enigme: {
         changer: (brouillon) => {

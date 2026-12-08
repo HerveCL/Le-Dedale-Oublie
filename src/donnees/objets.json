@@ -5,7 +5,7 @@
       "id": "huile",
       "nom": "Huile de torche",
       "categorie": "huile",
-      "etiquette": "+12 tours",
+      "etiquette": "+17 tours",
       "image": "img/objet-huile.png",
       "description": "Une fiole d'huile épaisse, bouchée à la cire. De quoi nourrir la flamme encore un moment.",
       "note": "Tant que la flamme tient, je tiens.",
@@ -71,7 +71,8 @@
       "etiquette": "objet rituel",
       "image": "img/objet-amulette.png",
       "description": "Faïence bleue, froide malgré la torche. Brandie face à une créature, elle la repousse, mais l'occulte abîme aussi l'esprit.",
-      "note": "Je ne sais pas pourquoi je la garde. Elle me regarde, elle aussi."
+      "note": "Je ne sais pas pourquoi je la garde. Elle me regarde, elle aussi.",
+      "utiliser": "Brandir l'amulette"
     },
     {
       "id": "cocarde",

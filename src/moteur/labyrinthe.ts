@@ -3,6 +3,7 @@ import type { Donnees, EtatFolie, Etat, Fin, Passage, VarianteFin } from './type
 import { lancerD100, type Hasard } from './hasard';
 import { resoudreJet } from './de';
 import { apaisement, effacerFauxIndices, peutUtiliser, trouvaillesRestantes, trouver } from './objets';
+import { verifierRencontre } from './rondes';
 
 export function nouvellePartie(d: Donnees, profil: string): Etat {
   return {
@@ -29,6 +30,10 @@ export function nouvellePartie(d: Donnees, profil: string): Etat {
     enigmes: [],
     essais: {},
     derniereEnigme: null,
+    precedente: null,
+    rencontre: null,
+    ecartees: {},
+    derniereRencontre: null,
   };
 }
 
@@ -36,7 +41,7 @@ export function nouvellePartie(d: Donnees, profil: string): Etat {
 export function nouvelleAction(e: Etat): Etat {
   return {
     ...e, dernierTrajet: 0, dernierJet: null, aEcrit: false, nouvelles: [], restesAuSol: [], objetUtilise: null,
-    derniereEnigme: null,
+    derniereEnigme: null, derniereRencontre: null,
   };
 }
 
@@ -183,11 +188,11 @@ export function ecrire(etat: Etat, d: Donnees): Etat {
   let e: Etat = { ...nouvelleAction(etat), faites: [...etat.faites, `${etat.salle}:ecrire`] };
   e = passerUnTour(e, d);
   e = { ...e, isolement: Math.max(0, e.isolement - d.reglages.isolement.ecrire), aEcrit: true };
-  return effacerFauxIndices(e, d);
+  return verifierRencontre(effacerFauxIndices(e, d), d);
 }
 
 export function peutEcrire(etat: Etat): boolean {
-  return !etat.fin && !etat.faites.includes(`${etat.salle}:ecrire`);
+  return !etat.fin && !etat.rencontre && !etat.faites.includes(`${etat.salle}:ecrire`);
 }
 
 /**
@@ -196,7 +201,7 @@ export function peutEcrire(etat: Etat): boolean {
  * S'il atteint la sortie, la partie se termine (sans les indices clés : « Sortir ignorant »).
  */
 export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
-  if (etat.fin) return etat;
+  if (etat.fin || etat.rencontre) return etat;
   const trajet = chemin(etat, cible, d);
   if (!trajet) return etat;
   let e: Etat = nouvelleAction(etat);
@@ -208,6 +213,7 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
       if (e.fin) return e;
     }
     const dejaSousLaFaille = e.visitees.some((v) => d.salles.find((s) => s.id === v)?.strate === 'italie');
+    e.precedente = e.salle;
     e.salle = salle;
     if (!e.visitees.includes(salle)) e.visitees = [...e.visitees, salle];
     // L'impossible : la pierre devient boue, la première fois qu'il passe sous la faille.
@@ -218,6 +224,9 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
     if (d.salles.find((s) => s.id === salle)?.sortie) return { ...e, fin: aLaVerite(e, d) ? 'verite' : 'sortir-ignorant' };
     // Ce qu'on entend ou voit en arrivant (le tambour du marais).
     e = trouver(e, d, 'arrivee');
+    // Une créature dans la salle l'arrête en chemin.
+    e = verifierRencontre(e, d);
+    if (e.rencontre) break;
   }
   return effacerFauxIndices(e, d);
 }
@@ -228,7 +237,7 @@ export function allerVers(etat: Etat, cible: string, d: Donnees): Etat {
  */
 export function actionsPossibles(etat: Etat, d: Donnees): string[] {
   const salle = d.salles.find((s) => s.id === etat.salle);
-  if (!salle || etat.fin) return [];
+  if (!salle || etat.fin || etat.rencontre) return [];
   return salle.actions.filter(
     (a) => !etat.faites.includes(`${etat.salle}:${a}`) || trouvaillesRestantes(etat, d, a).length > 0,
   );
@@ -262,7 +271,7 @@ export function agir(etat: Etat, actionId: string, d: Donnees, hasard: Hasard): 
     perte = Math.max(perte, d.reglages.esprit.echecGrave);
     e = { ...e, torche: Math.max(0, e.torche - d.reglages.de.echecGraveTorche) };
   }
-  return effacerFauxIndices(perdreEsprit(e, perte), d);
+  return verifierRencontre(effacerFauxIndices(perdreEsprit(e, perte), d), d);
 }
 
 /**
@@ -289,5 +298,5 @@ export function utiliser(etat: Etat, objet: string, d: Donnees): Etat {
       utilises: [...e.utilises, objet],
     };
   }
-  return effacerFauxIndices(e, d);
+  return verifierRencontre(effacerFauxIndices(e, d), d);
 }

@@ -18,7 +18,7 @@ async function jauge(page: Page, nom: 'esprit' | 'torche'): Promise<number> {
 
 test('objets, traces et indices : trouver, noter, utiliser, laisser', async ({ page }) => {
   const surveillance = surveiller(page);
-  await commencer(page, '/?graine=3&rapide', 'serrurier');
+  await commencer(page, '/?graine=3&rapide&sanscreatures', 'serrurier');
 
   // Les rubriques sont vides au début
   await page.getByTestId('signet-indices').click();
@@ -111,7 +111,7 @@ test('objets, traces et indices : trouver, noter, utiliser, laisser', async ({ p
 
 test('Esprit bas au marais : le faux rythme du tambour, sur un feuillet taché', async ({ page }) => {
   const surveillance = surveiller(page);
-  await commencer(page, '/?graine=4&rapide', 'serrurier');
+  await commencer(page, '/?graine=4&rapide&sanscreatures', 'serrurier');
   await aller(page, 'hypostyle');
   await reussir(page, 'fouiller'); // une fiole d'huile
   await aller(page, 'zodiaque');

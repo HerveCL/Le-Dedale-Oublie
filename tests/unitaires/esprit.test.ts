@@ -6,7 +6,8 @@ import {
 import type { Hasard } from '../../src/moteur/hasard';
 import type { Etat } from '../../src/moteur/types';
 
-const d = donneesDuJeu;
+// Ces règles se testent sans les créatures, qui ont leurs propres tests (creatures.test.ts).
+const d = { ...donneesDuJeu, creatures: [] };
 const deFixe = (n: number): Hasard => () => (n - 1) / 100;
 const partie = (): Etat => nouvellePartie(d, 'antiquaire');
 

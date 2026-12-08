@@ -4,10 +4,12 @@
 // - un joueur appliqué (500 parties) : il enquête, résout les énigmes et doit sortir avec la vérité,
 //   en un nombre de tours proche des repères de reglages.json.
 import { donneesDuJeu } from '../../src/moteur/donnees';
-import { actionsPossibles, agir, allerVers, ecrire, nouvellePartie, peutEcrire, utiliser, voisins } from '../../src/moteur/labyrinthe';
+import { actionsPossibles, agir, allerVers, ecrire, nouvellePartie, peutEcrire, utiliser, valeurCaracteristique, voisins } from '../../src/moteur/labyrinthe';
 import { laisser, peutLaisser, peutUtiliser, placesLibres, prendre } from '../../src/moteur/objets';
 import { coutVision, enigmeDeLaSalle, optionsReflexion, placesFixes, reponseJouable, tenterDe, tenterReflexion, tenterVision } from '../../src/moteur/enigmes';
 import { creerHasard, type Hasard } from '../../src/moteur/hasard';
+import { fuir, peutRepousser, repousser, seCacher } from '../../src/moteur/creatures';
+import { positionCreature } from '../../src/moteur/rondes';
 import type { Etat } from '../../src/moteur/types';
 
 const d = donneesDuJeu;
@@ -28,6 +30,20 @@ function ranger(e: Etat, hasard: Hasard, toujours = false): Etat {
   return e;
 }
 
+/** Le joueur appliqué face à une créature : l'amulette s'il en a les moyens, sinon se cacher s'il peut risquer l'Esprit, sinon fuir. */
+const rencontres: Record<string, number> = {};
+function affronter(e: Etat, hasard: Hasard): Etat {
+  for (let i = 0; e.rencontre && !e.fin && i < 10; i++) {
+    const cle = `${e.rencontre}@${e.salle}`;
+    if (peutRepousser(e) && e.esprit > 30) e = repousser(e, d);
+    else if (e.esprit - (100 - valeurCaracteristique(e, 'discretion', d)) * d.reglages.creatures.atteintEsprit / 100 > 45) e = seCacher(e, d, hasard);
+    else e = fuir(e, d);
+    const k = `${cle}:${e.derniereRencontre?.issue ?? 'fin'}`;
+    rencontres[k] = (rencontres[k] ?? 0) + 1;
+  }
+  return e;
+}
+
 // ---------- Joueur au hasard ----------
 function partieAuHasard(profil: string, n: number): { e: Etat; erreur?: string } {
   const hasard = creerHasard(n + 1);
@@ -37,7 +53,10 @@ function partieAuHasard(profil: string, n: number): { e: Etat; erreur?: string }
     if (actions > LIMITE_ACTIONS) return { e, erreur: 'ne se termine jamais' };
     e = ranger(e, hasard);
     const en = enigmeDeLaSalle(e, d);
-    const choix = [
+    const choix = e.rencontre
+      ? [{ type: 'fuir' as const, id: e.rencontre }, { type: 'cacher' as const, id: e.rencontre },
+        ...(peutRepousser(e) ? [{ type: 'repousser' as const, id: e.rencontre }] : [])]
+      : [
       ...actionsPossibles(e, d).map((a) => ({ type: 'agir' as const, id: a })),
       ...voisins(e.salle, d, e).map((v) => ({ type: 'aller' as const, id: v.salle })),
       ...(peutEcrire(e) ? [{ type: 'ecrire' as const, id: 'ecrire' }] : []),
@@ -54,7 +73,10 @@ function partieAuHasard(profil: string, n: number): { e: Etat; erreur?: string }
         : en.solution.map((s, i) => (placesFixes(e, en).includes(i) ? s : options[Math.floor(hasard() * options.length)]));
       if (!reponseJouable(e, en, reponse)) continue;
       e = tenterReflexion(e, en.id, reponse, d);
-    } else if (c.type === 'de') e = tenterDe(e, c.id, d, deDuJeu);
+    } else if (c.type === 'fuir') e = fuir(e, d);
+    else if (c.type === 'cacher') e = seCacher(e, d, deDuJeu);
+    else if (c.type === 'repousser') e = repousser(e, d);
+    else if (c.type === 'de') e = tenterDe(e, c.id, d, deDuJeu);
     else if (c.type === 'vision') e = tenterVision(e, c.id, d);
     else if (c.type === 'agir') e = agir(e, c.id, d, deDuJeu);
     else if (c.type === 'ecrire') e = ecrire(e, d);
@@ -88,13 +110,20 @@ function partieAppliquee(profil: string, n: number): Etat {
   let e = nouvellePartie(d, profil);
   for (const salle of ROUTE) {
     if (e.fin) break;
-    if (salle !== e.salle) e = allerVers(e, salle, d);
+    // Il entend la créature dans la salle voisine : il attend un peu (en écrivant, ou en fouillant encore) avant d'y entrer.
+    for (let attente = 0; attente < 2 && !e.fin && d.creatures.some((c) => positionCreature(c, e.tour, d) === salle && e.tour >= (e.ecartees[c.id] ?? 0)); attente++) {
+      const ici = actionsPossibles(e, d)[0];
+      if (peutEcrire(e)) e = affronter(ecrire(e, d), hasard);
+      else if (ici) e = affronter(agir(e, ici, d, hasard), hasard);
+      else break;
+    }
+    for (let essais = 0; salle !== e.salle && !e.fin && essais < 5; essais++) e = affronter(allerVers(e, salle, d), hasard);
     for (const action of CHERCHE[salle] ?? []) {
       for (let essais = 0; !e.fin && essais < (action === 'dechiffrer' ? 2 : 6) && actionsPossibles(e, d).includes(action); essais++) {
-        e = soigner(ranger(agir(e, action, d, hasard), hasard, true));
+        e = soigner(ranger(affronter(agir(e, action, d, hasard), hasard), hasard, true));
       }
     }
-    if (!e.fin && e.isolement >= 8 && peutEcrire(e)) e = ecrire(e, d);
+    if (!e.fin && e.isolement >= 8 && peutEcrire(e)) e = affronter(ecrire(e, d), hasard);
     for (let essais = 0; !e.fin && enigmeDeLaSalle(e, d) && essais < 20; essais++) {
       const en = enigmeDeLaSalle(e, d)!;
       // Il connaît la réponse s'il a les indices ; sinon la vision s'il a l'Esprit pour, ou le dé.
@@ -104,7 +133,7 @@ function partieAppliquee(profil: string, n: number): Etat {
       if (sait) e = tenterReflexion(e, en.id, en.solution, d);
       else if (e.esprit < coutVision(e, en) + 30 && essais < 2) e = tenterDe(e, en.id, d, hasard);
       else e = tenterVision(e, en.id, d);
-      e = soigner(ranger(e, hasard, true));
+      e = soigner(ranger(affronter(e, hasard), hasard, true));
     }
   }
   return e;
@@ -139,6 +168,7 @@ for (const profil of d.profils) {
   console.log(`${profil.nom.padEnd(16)} au hasard : ${resume(fins)}`);
   console.log(`${''.padEnd(16)} appliqué  : ${resume(appliquees)}`);
 }
+if (process.env.DIAG) console.log(Object.entries(rencontres).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${(v / (PARTIES_PAR_PROFIL * d.profils.length)).toFixed(2)}`).join("\n"));
 console.log(`Parties simulées : ${PARTIES_PAR_PROFIL * 2} par profil, ${PARTIES_PAR_PROFIL * 2 * d.profils.length} au total.`);
 console.log(`Repères : sortie ignorante ~${d.reglages.dureesReperes.sortieIgnorant} tours, vérité ~${d.reglages.dureesReperes.sortieVerite} tours (tolérance ${TOLERANCE * 100} %).`);
 if (erreurs.length > 0) {

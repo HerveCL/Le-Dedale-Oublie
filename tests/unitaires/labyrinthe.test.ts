@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { donneesDuJeu } from '../../src/moteur/donnees';
 import { allerVers, chemin, ecrire, nouvellePartie, passerUnTour, sallesConnues, voisins } from '../../src/moteur/labyrinthe';
 
-const d = donneesDuJeu;
+// Ces règles se testent sans les créatures, qui ont leurs propres tests (creatures.test.ts).
+const d = { ...donneesDuJeu, creatures: [] };
 const sansCocarde = nouvellePartie(d, 'antiquaire');
 const avecCocarde = { ...sansCocarde, inventaire: ['cocarde', 'cle-bronze'], enigmes: ['enigme-1', 'enigme-2', 'enigme-3', 'enigme-4'] };
 

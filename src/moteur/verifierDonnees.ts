@@ -109,6 +109,12 @@ export function verifierDonnees(d: Donnees): string[] {
   for (const i of [...d.reglages.verite.indices, ...d.reglages.verite.traces]) {
     if (!indices.has(i)) problemes.push(`La fin vérité cite un indice inconnu : « ${i} »`);
   }
+  for (const c of d.creatures) {
+    if (!IDENTIFIANT.test(c.id)) problemes.push(`Identifiant de créature mal formé : « ${c.id} »`);
+    if (c.ronde.length === 0) problemes.push(`La créature « ${c.id} » n'a pas de ronde`);
+    for (const s of c.ronde) if (!salles.has(s)) problemes.push(`La créature « ${c.id} » passe par une salle inconnue : « ${s} »`);
+    if (c.ronde.includes(d.depart)) problemes.push(`La créature « ${c.id} » ne doit pas passer par la salle de départ`);
+  }
   if (!objets.has('cocarde')) problemes.push('Objet manquant : « cocarde » (ouvre la faille)');
   for (const id of ['folie', 'abandon', 'sortir-ignorant', 'verite']) {
     if (!d.fins.some((f) => f.id === id)) problemes.push(`Fin manquante : « ${id} »`);

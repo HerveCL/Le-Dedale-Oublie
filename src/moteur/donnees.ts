@@ -8,6 +8,7 @@ import objetsJson from '../donnees/objets.json';
 import indicesJson from '../donnees/indices.json';
 import enigmesJson from '../donnees/enigmes.json';
 import fichesJson from '../donnees/vrai-ou-invente.json';
+import creaturesJson from '../donnees/creatures.json';
 import type { Donnees } from './types';
 
 /** Toutes les données du jeu, telles qu'écrites dans src/donnees/. */
@@ -23,6 +24,7 @@ export const donneesDuJeu: Donnees = {
   indices: indicesJson.indices as Donnees['indices'],
   enigmes: enigmesJson.enigmes as Donnees['enigmes'],
   fiches: fichesJson.fiches,
+  creatures: creaturesJson.creatures,
   textes: {
     ecrire: actionsJson.ecrire,
     regle: actionsJson.regle,

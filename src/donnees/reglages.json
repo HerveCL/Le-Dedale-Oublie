@@ -15,9 +15,10 @@
   },
   "torche": {
     "departTours": 30,
-    "huileTours": 12,
+    "huileTours": 17,
     "parTour": 1,
-    "maximum": 30
+    "maximum": 30,
+    "_note": "Huile : 17 tours par fiole (bible : 12 au départ), décidé par Hervé le 8 déc. pour absorber le coût des créatures."
   },
   "seuilAlertePourcent": 20,
   "motsAlerte": {
@@ -86,5 +87,14 @@
       "lettre-lucien"
     ],
     "_note": "Fin vérité : les 4 indices des énigmes et au moins une des deux traces."
+  },
+  "creatures": {
+    "pasTous": 2,
+    "fuirTours": 2,
+    "atteintEsprit": 15,
+    "repousserEsprit": 5,
+    "souffleTorche": 5,
+    "repitTours": 16,
+    "_note": "Une créature avance d'un pas tous les 2 tours. Fuir : 2 tours de course jusqu'à la salle précédente. Se cacher : jet de Discrétion (raté : atteint, −15 Esprit ; échec grave : en plus, le souffle glacé retire 5 tours de torche). Repousser avec l'amulette : −5 Esprit. Après une rencontre, la créature ne revient pas avant 16 tours."
   }
 }
